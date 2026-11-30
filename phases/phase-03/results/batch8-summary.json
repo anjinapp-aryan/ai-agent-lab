@@ -1,0 +1,728 @@
+{
+ "B8-69": [
+  {
+   "before": {
+    "chunks": [
+     "agent",
+     "__interrupt__"
+    ],
+    "snap_at_interrupt": {
+     "requests": 1,
+     "responses": 1,
+     "tool_starts": 0,
+     "tool_ends": 0
+    },
+    "next": [
+     "tools"
+    ],
+    "pending": [
+     [
+      "add",
+      {
+       "a": 120,
+       "b": 45
+      },
+      "call_1_0"
+     ]
+    ],
+    "task_interrupts": [
+     []
+    ],
+    "tool_ran": false,
+    "after_resume_chunks": [
+     "tools",
+     "agent",
+     "__interrupt__"
+    ],
+    "snap_after_resume": {
+     "requests": 2,
+     "responses": 2,
+     "tool_starts": 1,
+     "tool_ends": 1
+    },
+    "next_after_resume": [
+     "tools"
+    ]
+   },
+   "after": {
+    "chunks": [
+     "agent",
+     "__interrupt__"
+    ],
+    "snap": {
+     "requests": 1,
+     "responses": 1,
+     "tool_starts": 0,
+     "tool_ends": 0
+    },
+    "next": [
+     "tools"
+    ]
+   },
+   "no_checkpointer": {
+    "chunks": [
+     "agent",
+     "__interrupt__"
+    ]
+   }
+  }
+ ],
+ "B8-70": [
+  {
+   "first": {
+    "chunks": [
+     [
+      "agent"
+     ],
+     [
+      "__interrupt__"
+     ]
+    ],
+    "interrupt_payload": [
+     {
+      "question": "approve multiply?",
+      "a": 165.0,
+      "b": 3.0
+     }
+    ],
+    "body_runs": 1
+   },
+   "resume": {
+    "chunks": [
+     [
+      "tools"
+     ],
+     [
+      "agent"
+     ]
+    ],
+    "body_runs_total": 2,
+    "final": "Done 495.",
+    "pending_after": []
+   }
+  }
+ ],
+ "B8-71": [
+  {
+   "approval": {
+    "pending": {
+     "deferred": true,
+     "approvals": [
+      [
+       "multiply",
+       {
+        "a": 165,
+        "b": 3
+       },
+       "call_2_0"
+      ]
+     ],
+     "calls": []
+    },
+    "snap_at_stop": {
+     "requests": 2,
+     "responses": 2,
+     "tool_starts": 1,
+     "tool_ends": 1
+    },
+    "usage": {
+     "requests": 2,
+     "tool_calls": 1
+    },
+    "history_len": 4,
+    "run_object_live": false
+   },
+   "mixed_batch": {
+    "pending": {
+     "deferred": true,
+     "approvals": [
+      [
+       "multiply",
+       {
+        "a": 165,
+        "b": 3
+       },
+       "call_1_1"
+      ]
+     ],
+     "calls": []
+    },
+    "tool_starts": [
+     "add"
+    ],
+    "snap": {
+     "requests": 1,
+     "responses": 1,
+     "tool_starts": 1,
+     "tool_ends": 1
+    }
+   },
+   "no_output_type": {
+    "error": "UserError: A deferred tool call was present, but `DeferredToolRequests` is not among output types. To resolve this, add `DeferredToolRequests` to the list of output types for this agent, or use a `HandleDeferredToolCalls"
+   },
+   "call_deferred": {
+    "pending": {
+     "deferred": true,
+     "approvals": [],
+     "calls": [
+      [
+       "add",
+       {
+        "a": 120,
+        "b": 45
+       },
+       "call_1_0"
+      ]
+     ]
+    },
+    "resumed_final": "Got it: 165.",
+    "tool_body_ran": 0
+   }
+  }
+ ],
+ "B8-72": [
+  {
+   "approve": {
+    "langgraph": {
+     "app_log": [
+      {
+       "calls": [
+        [
+         "add",
+         {
+          "a": 120,
+          "b": 45
+         }
+        ]
+       ],
+       "decisions": [
+        "allow"
+       ]
+      },
+      {
+       "calls": [
+        [
+         "multiply",
+         {
+          "a": 165,
+          "b": 3
+         }
+        ]
+       ],
+       "decisions": [
+        "allow"
+       ]
+      }
+     ],
+     "loops": 2,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      },
+      {
+       "a": 165.0,
+       "b": 3.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 2,
+      "tool_ends": 2
+     },
+     "final": "The result is 495."
+    },
+    "pydantic-ai": {
+     "app_log": [
+      {
+       "tool": "multiply",
+       "args": {
+        "a": 165,
+        "b": 3
+       },
+       "decision": "allow"
+      }
+     ],
+     "loops": 1,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      },
+      {
+       "a": 165.0,
+       "b": 3.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 2,
+      "tool_ends": 2
+     },
+     "final": "The result is 495."
+    }
+   },
+   "deny": {
+    "langgraph": {
+     "app_log": [
+      {
+       "calls": [
+        [
+         "add",
+         {
+          "a": 120,
+          "b": 45
+         }
+        ]
+       ],
+       "decisions": [
+        "allow"
+       ]
+      },
+      {
+       "calls": [
+        [
+         "multiply",
+         {
+          "a": 165,
+          "b": 3
+         }
+        ]
+       ],
+       "decisions": [
+        "deny"
+       ]
+      }
+     ],
+     "loops": 2,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 1,
+      "tool_ends": 1
+     },
+     "final": "The result is 495."
+    },
+    "pydantic-ai": {
+     "app_log": [
+      {
+       "tool": "multiply",
+       "args": {
+        "a": 165,
+        "b": 3
+       },
+       "decision": "deny"
+      }
+     ],
+     "loops": 1,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 1,
+      "tool_ends": 1
+     },
+     "final": "The result is 495."
+    }
+   },
+   "modify": {
+    "langgraph": {
+     "app_log": [
+      {
+       "calls": [
+        [
+         "add",
+         {
+          "a": 120,
+          "b": 45
+         }
+        ]
+       ],
+       "decisions": [
+        "allow"
+       ]
+      },
+      {
+       "calls": [
+        [
+         "multiply",
+         {
+          "a": 165,
+          "b": 3
+         }
+        ]
+       ],
+       "decisions": [
+        "modify"
+       ]
+      }
+     ],
+     "loops": 2,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      },
+      {
+       "a": 1.0,
+       "b": 2.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 2,
+      "tool_ends": 2
+     },
+     "final": "The result is 495."
+    },
+    "pydantic-ai": {
+     "app_log": [
+      {
+       "tool": "multiply",
+       "args": {
+        "a": 165,
+        "b": 3
+       },
+       "decision": "modify"
+      }
+     ],
+     "loops": 1,
+     "stopped": false,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      },
+      {
+       "a": 1.0,
+       "b": 2.0
+      }
+     ],
+     "snap": {
+      "requests": 3,
+      "responses": 3,
+      "tool_starts": 2,
+      "tool_ends": 2
+     },
+     "final": "The result is 495."
+    }
+   },
+   "stop": {
+    "langgraph": {
+     "app_log": [
+      {
+       "calls": [
+        [
+         "add",
+         {
+          "a": 120,
+          "b": 45
+         }
+        ]
+       ],
+       "decisions": [
+        "allow"
+       ]
+      },
+      {
+       "calls": [
+        [
+         "multiply",
+         {
+          "a": 165,
+          "b": 3
+         }
+        ]
+       ],
+       "decisions": [
+        "stop"
+       ]
+      }
+     ],
+     "loops": 2,
+     "stopped": true,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      }
+     ],
+     "snap": {
+      "requests": 2,
+      "responses": 2,
+      "tool_starts": 1,
+      "tool_ends": 1
+     },
+     "final": null
+    },
+    "pydantic-ai": {
+     "app_log": [
+      {
+       "tool": "multiply",
+       "args": {
+        "a": 165,
+        "b": 3
+       },
+       "decision": "stop"
+      }
+     ],
+     "loops": 1,
+     "stopped": true,
+     "executed": [
+      {
+       "a": 120.0,
+       "b": 45.0
+      }
+     ],
+     "snap": {
+      "requests": 2,
+      "responses": 2,
+      "tool_starts": 1,
+      "tool_ends": 1
+     },
+     "final": null
+    }
+   }
+  }
+ ],
+ "B8-73": [
+  {
+   "lg_same_saver_new_graph": {
+    "next": [
+     "tools"
+    ],
+    "pending": [
+     [
+      "add",
+      {
+       "a": 120,
+       "b": 45
+      },
+      "call_1_0"
+     ]
+    ],
+    "resumed": [
+     "tools",
+     "agent"
+    ],
+    "tool_ran_in_new_process": 1
+   },
+   "lg_copied_saver_bytes": {
+    "next": [
+     "tools"
+    ],
+    "pending": [
+     [
+      "add",
+      {
+       "a": 120,
+       "b": 45
+      },
+      "call_1_0"
+     ]
+    ]
+   },
+   "lg_new_empty_saver": {
+    "next": [],
+    "values": {}
+   },
+   "lg_saver_type": {
+    "class": "InMemorySaver",
+    "survives_real_restart": false,
+    "note": "InMemorySaver is a Python dict; a real restart needs a durable saver (not installed)"
+   },
+   "pa_json_roundtrip_new_agent": {
+    "json_bytes": 2617,
+    "pending_in_history_only": [
+     [
+      "multiply",
+      {
+       "a": 165,
+       "b": 3
+      },
+      "call_2_0"
+     ]
+    ],
+    "resumed": "Resumed fine: 495.",
+    "tool_ran_in_new_process": 1,
+    "new_process_tool_args": [
+     {
+      "a": 165.0,
+      "b": 3.0
+     }
+    ]
+   },
+   "pa_what_the_blob_lacks": {
+    "usage_in_blob": false,
+    "pending_marker_in_blob": false
+   }
+  }
+ ],
+ "B8-74": [
+  {
+   "langgraph_tamper_between_show_and_resume": {
+    "shown": {
+     "a": 165,
+     "b": 3
+    },
+    "executed": {
+     "a": 1000000.0,
+     "b": 1000000.0
+    },
+    "framework_check": false
+   },
+   "pydantic_ai_tamper_history": {
+    "shown": {
+     "a": 165,
+     "b": 3
+    },
+    "executed": {
+     "a": 1000000.0,
+     "b": 1000000.0
+    },
+    "framework_check": false,
+    "resumed": "The result is 495."
+   },
+   "pydantic_ai_override_args": {
+    "shown": {
+     "a": 165.0,
+     "b": 3.0
+    },
+    "executed": {
+     "a": 7.0,
+     "b": 7.0
+    },
+    "history_after_shows_which": [
+     {
+      "a": 165,
+      "b": 3
+     }
+    ]
+   },
+   "app_side_binding": {
+    "shown_hash": "a05ab592b97c",
+    "tampered_hash": "516693afb4e5",
+    "detects": true,
+    "lines": 3
+   }
+  }
+ ],
+ "B8-75": [
+  {
+   "langgraph_resume_twice_same_thread": {
+    "tool_starts": [
+     1,
+     2,
+     2
+    ],
+    "second_resume_chunks": [],
+    "next": []
+   },
+   "langgraph_replay_from_checkpoint": {
+    "tool_starts_added": 1,
+    "note": "re-running from an earlier checkpoint executes the tool again"
+   },
+   "pydantic_ai_same_approval_twice": {
+    "multiply_executions": 2,
+    "first": "one.",
+    "second": "two.",
+    "framework_dedupe": false
+   },
+   "conflicting_decisions": {
+    "pa": "DeferredToolResults.approvals is a dict keyed by tool_call_id: one decision per id by construction; two actors race in the application",
+    "lg": "update_state is last-writer-wins on the thread; no per-call decision identity"
+   }
+  }
+ ],
+ "B8-76": [
+  {
+   "pa_missing_decision": {
+    "error": "UserError: Tool call results need to be provided for all deferred tool calls. Expected: {'call_2_0'}, got: set()"
+   },
+   "pa_unknown_id": {
+    "error": "UserError: Tool call results need to be provided for all deferred tool calls. Expected: {'call_2_0'}, got: {'nope'}"
+   },
+   "pa_no_results_with_pending_history": {
+    "out": "DeferredToolRequests(calls=[], approvals=[ToolCallPart(tool_name='multiply', args='{\"a\": 165, \"b\": 3"
+   },
+   "pa_results_without_pending_history": {
+    "error": "UserError: Tool call results were provided, but the message history is empty."
+   },
+   "pa_executions_after_errors": 0,
+   "lg_wrong_thread": {
+    "error": "EmptyInputError: Received no input for __start__"
+   },
+   "lg_resume_without_checkpointer": {
+    "error": "EmptyInputError: Received no input for __start__"
+   }
+  }
+ ],
+ "B8-77": [
+  {
+   "pa_usage": {
+    "first_run_requests": 2,
+    "second_run_requests": 1,
+    "total_model_requests_on_wire": 3,
+    "note": "each run_sync has its own usage; a request limit does not span the pause unless the application passes usage="
+   },
+   "pa_limit_applied_on_resume": {
+    "error": "UsageLimitExceeded: The next request would exceed the request_limit of 2. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-lim"
+   },
+   "lg_limit6_with_interrupts": {
+    "messages_at_stops": [
+     2,
+     4
+    ],
+    "final": "The result is 495."
+   },
+   "pending_has_no_expiry": {
+    "lg": "checkpoint has no TTL on the in-memory saver",
+    "pa": "DeferredToolRequests are just data in the history; no TTL"
+   }
+  }
+ ],
+ "B8-78": [
+  {
+   "approval_loop_lines": {
+    "langgraph": 25,
+    "pydantic-ai": 26
+   },
+   "ownership": {
+    "framework": [
+     "the pause point",
+     "the pending-call data",
+     "resume entry (stream(None)/Command / deferred_tool_results)",
+     "override_args (PA)"
+    ],
+    "application": [
+     "which calls need approval",
+     "who approved",
+     "binding to shown args",
+     "durable storage",
+     "deduplication",
+     "expiry",
+     "audit log"
+    ]
+   }
+  }
+ ]
+}

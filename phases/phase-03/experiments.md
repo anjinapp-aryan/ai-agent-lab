@@ -1078,3 +1078,22 @@ Full report: [batch7-results.md](batch7-results.md). Raw: `phase-03/results/batc
 | H7.10 comparison | confirmed; LangGraph modification only on a closed, checkpointed stream. |
 
 Tests: `tests/phase_03/test_batch7_stepping.py`, 47 offline, stable over 3 runs; full suite 593 passed.
+
+## Phase 3.1 Batch 8: interrupt and resume (B8-3.1.69 - .78)
+
+Evidence: offline, scripted, `[V]` on LangGraph 1.2.18 and Pydantic AI 2.62.0. Honesty note: the expectations below were held from the Batch 7 findings and framework docs before the runs, but this table was written after the first full run, so it is not an independently pre-registered record. Surprises are marked.
+
+| Hypothesis | Expected | Actual |
+|---|---|---|
+| H8.1 LangGraph `interrupt_before=["tools"]` | stops before the tool body; proposed call readable from the checkpoint | confirmed; `interrupt_after=["agent"]` is the same boundary. **Surprise:** the `__interrupt__` event is emitted even with no checkpointer, but resume then fails (`EmptyInputError`) |
+| H8.2 `interrupt()` in a tool | pause with payload, `Command(resume=)` continues | confirmed; **the tool body re-runs from the top on resume** (2 body executions for 1 call) |
+| H8.3 Pydantic AI `requires_approval` | run ends with `DeferredToolRequests`, no live object | confirmed; ordinary tools in the same response run first; `DeferredToolRequests` must be in `output_type` (`UserError` otherwise); `CallDeferred` skips the body |
+| H8.4 decisions | allow/deny/modify/stop work in both | confirmed, same executed calls and request counts; Pydantic AI pauses once for the whole run, LangGraph stops at every tool round (policy must auto-continue the rest) |
+| H8.5 process boundary | resumable if state is stored | confirmed for a new graph + same saver, a copied saver, and a Pydantic AI JSON round trip with a new agent; an empty saver has no state. Real restart not tested |
+| H8.6 binding | not bound | confirmed in both: edited args between show and resume are executed; Pydantic AI `override_args` run but **the history still shows the original args** (surprise) |
+| H8.7 duplicate decision | not deduplicated | LangGraph: second resume after completion is a no-op, but replay from an earlier checkpoint re-executes the tool; Pydantic AI: same approval on the same history executes twice |
+| H8.8 stale/missing | error | Pydantic AI missing, unknown or unexpected results raise `UserError` before anything runs; resuming with no results **re-surfaces the same request** (surprise, no execution); LangGraph unknown thread raises `EmptyInputError` |
+| H8.9 limits | pause is free | LangGraph: limit 6 survives two interrupts; Pydantic AI: usage is per run, a request limit spans the pause only if `usage=` is passed on |
+| H8.10 comparison | similar size | about 25 vs 26 lines for the approval loop; ownership as in Batch 7 |
+
+Tests: `tests/phase_03/test_batch8_interrupt_resume.py`, 39 offline, stable over 3 runs; full suite 632 passed.

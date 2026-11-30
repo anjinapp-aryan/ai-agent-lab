@@ -1,0 +1,45 @@
+ ▐▛███▛█   Claude Code v2.1.327
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   D:\WORK_SPACE\ai-agent-lab
+
+▎ [✻] [✻] [✻] · Share Claude Code and earn $10 in usage credits · /passes
+
+> /skill-doctor                                                                 
+
+> /run-skill-generator                                                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Offline path needs no key. Run the real offline driver pieces.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Skill created at .claude/skills/run-ai-agent-lab/ with two files, SKILL.md and
+  driver.py.
+
+  - What it covers: this repo is a Python lab with no GUI or server, so there is
+    nothing to screenshot. The driver runs four offline entry points, none of
+    which need a model key:
+    - the LangGraph trace demo
+    - the Pydantic AI bad-args trace demo
+    - the parallel-vs-sequential tools experiment
+    - the Phase 2 scripted/wire batch
+  - What I ran:
+    - driver.py quick passed all four steps in about 15 s.
+    - The offline pytest suite (-m "not live") gave 577 passed and 16
+      deselected, in about 4 minutes.
+    - driver.py full adds that pytest run, but I only ran pytest separately, not
+      through the driver.
+  - Not run: the live path (run_eval.py, live tests) is in SKILL.md but
+    unexercised, because it needs a model key and uses API quota.
+  - Gotchas recorded: PYTHONIOENCODING=utf-8, PYDANTIC_AI_NO_BANNER=1, run from
+    repo root, and the "don't start the next phase unprompted" rule from
+    CLAUDE.md.
+  - Troubleshooting: that section says none were hit, since every step passed on
+    the first run.
+
+  The .claude/ directory is untracked, and I haven't committed it.
+
+✻ Brewed for 4m 52s · done 10:09 PM
+
+※ recap: Goal was a run skill for ai-agent-lab; it's written at `.claude/skills/run-ai-agent-lab/` with an offline driver that passed all four smoke steps and 577 offline tests. Next action: you decide whether to commit the untracked `.claude/` directory. (turn off recaps in /config)
