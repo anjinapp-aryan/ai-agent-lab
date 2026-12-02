@@ -4,13 +4,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A learning lab for AI agents, not a framework. Governing rule (see `docs/reuse-policy.md`): **REUSE → ADAPT → COMPOSE → BUILD**. Before adding any capability or dependency, check the Phase 0 audit (`audits/phase-00/final-decision.md`) and do a focused license/maintenance check for anything not approved there. A BUILD needs a written decision record (see `phases/phase-01/decision-record.md` for the format). Do not build tracing, eval frameworks, agent frameworks, memory/vector stores, MCP/A2A implementations or tool registries. Phases are sequential; do not start the next phase unprompted (`ROADMAP.md`).
+A learning lab for AI agents, not a framework. The governing rule (see `docs/reuse-policy.md`) is **REUSE → ADAPT → COMPOSE → BUILD**.
 
-Docs state evidence levels (`[V]` verified, `[S]` secondary, `[K]` from memory). Keep that honesty: mark unobserved results as pending rather than inferring them, and prefer observed behavior over reading framework source.
+Before adding any capability or dependency:
+
+- check the Phase 0 audit (`audits/phase-00/final-decision.md`);
+- for anything not approved there, do a focused license and maintenance check.
+
+A BUILD needs a written decision record (see `phases/phase-01/decision-record.md` for the format). Do not build tracing, eval frameworks, agent frameworks, memory or vector stores, MCP or A2A implementations, or tool registries.
+
+**Work is gated.** Phases are sequential (`ROADMAP.md`), and within a phase, experiment batches run one at a time on explicit request. Never start the next phase or batch unprompted.
+
+Docs state evidence levels: `[V]` verified, `[S]` secondary, `[K]` from memory. Keep that honesty:
+
+- mark unobserved results as pending rather than inferring them;
+- prefer observed behavior over reading framework source.
 
 ## Commands
 
-Python 3.12, managed with `uv`. Run from repo root.
+Python 3.12, managed with `uv`. Run from the repo root.
 
 ```
 uv sync
@@ -18,33 +30,110 @@ uv run pytest tests -q                                   # offline; live tests a
 uv run pytest tests/phase_01/test_pydantic_ai_agent.py::test_unknown_tool_name_fed_back_not_crash   # single test
 uv run pytest tests -m live                              # real model, 6 scenarios x 2 frameworks
 uv run python phase-01/run_eval.py --only=langgraph --trace   # or --only=pydantic-ai; writes phase-01/results/live_results.json
-uv run python phase-01/experiments.py parallel-offline|parallel-live 3|timeout|timeout-trace langgraph   # instrumented-tool parallelism/timeout experiments -> results/experiments.json
+uv run python phase-01/experiments.py parallel-offline|parallel-live 3|timeout|timeout-trace langgraph   # tool parallelism/timeout experiments -> results/experiments.json
 uv run python phase-01/trace_demo.py langgraph|pydantic-ai seq|zero|badargs   # span trees, no key needed
 uv run python phase-01/langgraph-agent/lg_agent.py "question"
+uv run python phase-02/exp_batch1.py [exp...]            # phase-02/exp_batch{1..5}.py: scripted/wire-level, no API quota unless `live`
+uv run python -u phase-03/exp3_batch8.py [group ...]     # phase-03/exp3_batch{1..8}.py; groups listed in each script's docstring
 ```
 
 No linter or build step is configured. Set `PYDANTIC_AI_NO_BANNER=1` to silence Pydantic AI's startup banner.
 
+Live tests run whenever the active `.env.<APP_ENV>` has a provider configured, so plain `pytest` then uses real API quota. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
+
 ## Architecture
 
-**Same agent, two frameworks, one comparison harness.** Everything that must be identical lives in `phase-01/common/lab_common/` (tools, system instructions, `MAX_STEPS`, scenarios, scorer, config, tracing). `phase-01/langgraph-agent/lg_agent.py` and `phase-01/pydantic-ai-agent/pa_agent.py` only wrap those plain functions with each framework's native mechanism and both expose `run(question, model=None, ...) -> RunResult`. Never add framework-specific tools, prompts or scenarios; that contaminates the comparison.
+**Same agent, two frameworks, one comparison harness.**
 
-`RunResult`/`ToolCallRecord` (`dataset.py`) is the framework-neutral trajectory. Each agent has a `_fill` function that extracts it from native message types, so framework message-format changes break there (e.g. Pydantic AI v2 reports failed/retried tools as `ToolReturnPart.outcome != "success"`, not `RetryPromptPart`). Escaped exceptions are caught in `run` and stored in `RunResult.error`.
+- Everything that must be identical lives in `phase-01/common/lab_common/`: tools, system instructions, `MAX_STEPS`, scenarios, scorer, config and tracing.
+- `phase-01/langgraph-agent/lg_agent.py` and `phase-01/pydantic-ai-agent/pa_agent.py` only wrap those plain functions with each framework's native mechanism.
+- Both agents expose `run(question, model=None, ...) -> RunResult`.
+- Never add framework-specific tools, prompts or scenarios; that contaminates the comparison.
 
-**Imports:** `phase-01/*` directories are hyphenated and not packages. Imports work via `pythonpath` in `pyproject.toml` (pytest) and a `sys.path` bootstrap at the top of the agent scripts and `run_eval.py`. New modules go in those directories and are imported as top-level names (`lg_agent`, `pa_agent`, `lab_common.*`).
+**The Phase 1 agents gained optional arguments in later phases.**
 
-**Testing has two tiers.** Offline tests use scripted models (`tests/phase_01/conftest.py`: `ScriptedChatModel` for LangChain, `FunctionModel` for Pydantic AI) driven by a list of `("call", [(tool, args)])` / `("text", str)` steps; they verify framework mechanics only. `@live` tests (skip without configured provider) verify real model behavior. Do not claim model-behavior results from offline tests.
+- Phase 2 added hook and context arguments: `wrap_tool_call`, `context`, `deps` and `capabilities`.
+- `experiments.py` passes `tools=`, `step_timeout=` and `run_timeout=`.
+- `build_graph(async_model=True)` gives a cancellable model node; use `awrap_tool_call` to wrap async tools.
 
-**Config.** `lab_common/envfile.py` loads `.env.<APP_ENV>` (`local` default, `dev`, `prod`) then optional `.env`; real process env wins. Model comes from `MODEL_PROVIDER` / `MODEL_NAME` / `API_KEY` (+ optional `BASE_URL`) through OpenAI-compatible endpoints for both frameworks (`config.py` holds the base-URL table). `tracing.py` sends OpenTelemetry + OpenInference spans to Langfuse Cloud via OTLP/HTTP; `APP_ENV=prod` refuses to start tracing without Langfuse keys. Only `*.example` env files are tracked; real `.env*` files are git-ignored.
+All of these default to off, and the defaults must leave the agents unchanged.
 
-Docs in `phases/phase-01/` (comparison, failure-analysis, observations, evaluation, phase-1-decision) record findings; update them when behavior is newly observed, especially the `[live pending]` items.
+**`RunResult` and `ToolCallRecord`** (`dataset.py`) are the framework-neutral trajectory.
+
+- Each agent has a `_fill` function that extracts them from native message types, so framework message-format changes break there. For example, Pydantic AI v2 reports failed or retried tools as `ToolReturnPart.outcome != "success"`, not as `RetryPromptPart`.
+- Escaped exceptions are caught in `run` and stored in `RunResult.error`.
+- `run()` returns no tool calls after any failed run in either framework. To keep partial state, use `graph.stream` or `agent.iter`.
+
+**Imports.** The `phase-*` directories are hyphenated and are not packages.
+
+- `pyproject.toml` `pythonpath` puts each phase directory and its `common/` on the path for pytest. The agent scripts and `run_eval.py` bootstrap `sys.path` themselves.
+- Shared modules import as top-level names: `lab_common` (Phase 1), `lab2` (Phase 2), `lab3` (Phase 3), plus `lg_agent` and `pa_agent`.
+- Phase N code lives in `phase-0N/`, tests in `tests/phase_0N/`, and docs in `phases/phase-0N/`.
+
+**Testing has two tiers.**
+
+- Offline tests use scripted models defined in `tests/phase_01/conftest.py`: `ScriptedChatModel` for LangChain and `FunctionModel` for Pydantic AI. They are driven by a list of `("call", [(tool, args)])` and `("text", str)` steps, and verify framework mechanics only.
+- `@live` tests are skipped when no provider is configured, and verify real model behavior.
+- Do not claim model-behavior results from offline tests.
+
+**Config.**
+
+- `lab_common/envfile.py` loads `.env.<APP_ENV>` (`local` by default, or `dev` or `prod`), then an optional `.env`. A real process environment variable wins.
+- The model comes from `MODEL_PROVIDER`, `MODEL_NAME` and `API_KEY`, plus an optional `BASE_URL`. Both frameworks reach it through OpenAI-compatible endpoints; `config.py` holds the base-URL table.
+- `tracing.py` sends OpenTelemetry and OpenInference spans to Langfuse Cloud over OTLP/HTTP. `APP_ENV=prod` refuses to start tracing without Langfuse keys.
+- Only `*.example` env files are tracked; real `.env*` files are git-ignored.
+
+**Experiment discipline.**
+
+- Hypotheses are written in each phase's `experiments.md` before runs. Keep Expected vs Actual honest.
+- `lab2.wire` runs the real provider clients against a mock HTTP transport to capture exact request payloads.
+- When a finding is newly observed, update that phase's docs, especially the `[live pending]` items.
+
+## Gotchas (verified across phases)
+
+**Provider and platform**
+
+- Groq allows 30 requests/min on this model; pace live runs at least 4 s apart.
+- Groq also has a 200K tokens/day limit per model that response headers do not show. When `openai/gpt-oss-120b` runs out, set `MODEL_NAME=openai/gpt-oss-20b` in the process environment.
+- On Windows, pipe live output with `PYTHONIOENCODING=utf-8`: model replies contain characters outside cp1252.
+- On Windows, order events with `time.perf_counter()`. `time.monotonic()` ticks about every 15.6 ms.
+
+**Comparing the two frameworks**
+
+- They send different request envelopes. Pydantic AI adds `additionalProperties:false`, `strict` and `tool_choice`, and the Phase 1 Pydantic AI model sends no temperature. Compare captured requests before blaming a framework for a behavior difference.
+- Pydantic AI echoes the model's `reasoning` in later requests; LangGraph drops it. Multi-turn live comparisons are therefore not the same conversation. Name the mode: native or controlled (`lab3.trajectory.pa_model(..., reasoning="stripped")`).
+
+**Limits and timeouts**
+
+- LangGraph 1.2.18 defaults `recursion_limit` to 10007, so always set it.
+  - A run succeeds only if `recursion_limit` is greater than the number of super-steps (2r+1 for r tool rounds).
+  - At `limit == steps` it raises `GraphRecursionError` after the final answer was produced.
+- Pydantic AI `request_limit` counts model requests, including output re-prompts and `ModelRetry` retries. Neither framework sees provider-SDK HTTP retries.
+- A timeout or cancel stops the waiting, not the work:
+  - sync tool threads run on and commit afterwards;
+  - providers finish abandoned requests;
+  - the OpenAI SDK retries timeouts (3 attempts by default).
+- To test timeouts, use the real-socket server `lab3/slow_server.py`. `httpx.MockTransport` cannot enforce timeouts.
+
+**State and concurrency**
+
+- A shared Pydantic AI `Agent(max_concurrency=N)` deadlocks when two threads each call `run_sync` (repro: `phase-02/repro_pa_max_concurrency.py`). Use it within one event loop.
+- Neither framework detects repeated calls, oscillation or lack of progress.
+- Neither framework binds approvals to the arguments shown, dedupes a repeated decision, expires approvals, or records them. That stays in the application.
+- An idempotent business layer needs an atomic guard.
+- A pending, unanswered tool call in retained state can mean the tool already ran.
+- LangGraph `get_state` and `update_state` need a checkpointer. Experiments assign `compiled.checkpointer = InMemorySaver()` after `build_graph`. The sqlite and postgres savers are not installed.
 
 ## State
 
-Phase 1 is closed as GO WITH LIMITATIONS on branch `phase-01` (pushed to `origin`; `main` does not exist on the remote). Live runs use Groq `openai/gpt-oss-120b`; Gemini 3.6 tool calls through LangGraph return HTTP 400. Verified: parallel vs sequential tool execution, timeouts, live eval (see `phases/phase-01/phase-1-decision.md`). Still blocked: Langfuse Cloud export (no credentials). `experiments.py` takes optional `tools=`/`step_timeout=`/`run_timeout=` on the agent `run()` functions; defaults leave the agents unchanged. Live tests run whenever the active `.env.<APP_ENV>` has a provider, so `pytest` then uses real API quota.
+- **Phase 0 (audit):** done; `audits/phase-00/final-decision.md`.
+- **Phase 1:** closed as GO WITH LIMITATIONS; `phases/phase-01/phase-1-decision.md`.
+  - Live runs use Groq `openai/gpt-oss-120b`. Gemini 3.6 tool calls through LangGraph return HTTP 400.
+  - Langfuse Cloud export is blocked: no credentials.
+- **Phase 2 (tool calling):** closed. Docs are in `phases/phase-02/`, including authorization, tool-output security, concurrency, tool selection and architecture.
+- **Phase 3 (agent loop):**
+  - The reuse audit decided to reuse LangGraph and Pydantic AI, and to reference the other frameworks by source (`phases/phase-03/reuse-audit.md`).
+  - Batches 1 to 8 are done; per-batch findings are in `phases/phase-03/batch*-results.md` and `batch*-gap-analysis.md`.
+  - Batch 9 (side effects with resume and retries) has not started.
 
-Phase 2 (tool calling): code in `phase-02/` (`exp_batch*.py`, `common/lab2`), tests in `tests/phase_02/`, docs in `phases/phase-02/`. `uv run python phase-02/exp_batch1.py [exp...]` runs scripted/wire-level experiments (no API quota). `lab2.wire` runs the real provider clients against a mock HTTP transport to capture exact request payloads. Hypotheses are written in `phases/phase-02/experiments.md` before runs; keep Expected vs Actual honest.
-Phase 2 Batch 3 (authorization + tool-output security): `phase-02/exp_batch3.py` (scripted tier + `live`), fixtures in `lab2/security.py` (tiny dicts, not an authz framework), docs `phases/phase-02/{authorization,tool-output-security,security-boundaries}.md`. The Phase 1 agents gained optional hook/context arguments (`wrap_tool_call`, `context`, `deps`, `capabilities`); defaults unchanged. On Windows pipe live output with `PYTHONIOENCODING=utf-8` (model replies contain non-cp1252 characters).
-Phase 2 Batch 4 (concurrency): `phase-02/exp_batch4.py` (scripted + `live`), timeline fixtures in `lab2/concurrency.py`; use `time.perf_counter()` for ordering (Windows `time.monotonic()` ticks ~15.6 ms). A shared Pydantic AI `Agent(max_concurrency=N)` deadlocked when two threads each called `run_sync` (`phase-02/repro_pa_max_concurrency.py`); use it within one event loop. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
-Phase 2 Batch 5 (tool selection): `phase-02/exp_batch5.py` (offline groups, `live [exp...]`, `ablation`), fixtures/probe/classifier in `lab2/selection.py`, docs `phases/phase-02/{tool-selection,architecture}.md`. Groq has a 200K tokens/day limit per model that is not shown in response headers; the 120b run hit it, so Batch 5 live used `MODEL_NAME=openai/gpt-oss-20b` (process env overrides `.env.local`). The frameworks send different request envelopes (Pydantic AI adds `additionalProperties:false`/`strict`/`tool_choice`; the Phase 1 Pydantic AI model sends no temperature): compare captured requests before attributing a behavior difference to a framework. `RunResult.ToolCallRecord` has an optional `call_id`.
-Phase 2 is closed. Phase 3 (agent loop / ReAct execution): 3.0 reuse audit only, docs in `phases/phase-03/` (no code). Decision: reuse LangGraph + Pydantic AI, reference the other frameworks by source. LangGraph 1.2.18's default `recursion_limit` is 10007 (`langgraph/_internal/_config.py`), so always set it explicitly. Phase 3.1 runs batch by batch on explicit request (`phase-03/exp3_batch*.py`, recorder `phase-03/common/lab3/trajectory.py`, tests `tests/phase_03/`); never start the next batch unprompted. LangGraph succeeds only if `recursion_limit` > super-steps (2r+1 for r tool rounds): at `limit == steps` it raises `GraphRecursionError` after the final answer was produced. Pydantic AI `request_limit` counts model requests, including output re-prompts and `ModelRetry` retries; provider-SDK HTTP retries are invisible to both. Neither framework detects repeated calls, oscillation or no progress (Batch 4). Pydantic AI echoes the model's `reasoning` in later requests and LangGraph drops it, which flipped live decisions on `gpt-oss-120b`: multi-turn live comparisons between the frameworks are not the same conversation. Batch 5 (recovery): live cross-framework comparisons must name a mode, native or controlled (`lab3.trajectory.pa_model(..., reasoning="stripped")`). The Phase 1 `run()` returns no tool calls after any failed run in either framework, so use `graph.stream` / `agent.iter` to keep partial state. A pending (unanswered) tool call in retained state can mean the tool already ran. Groq enforces 30 requests/min on this model; pace live runs (>=4 s apart). Batch 6 (termination): `phase-03/exp3_batch6.py`, stdlib scripted server `lab3/slow_server.py` (real sockets; `httpx.MockTransport` cannot enforce timeouts). A timeout or cancel stops the waiting, not the work: sync tool threads run on and commit afterwards, the provider finishes abandoned requests, and the OpenAI SDK retries timeouts (3 attempts by default). The Phase 1 LangGraph graph's model node is sync, so cancelling the task does not abort its model request (a ghost request, even one not yet sent); pass `async_model=True` to `build_graph` for a cancellable node and `awrap_tool_call` (not `wrap_tool_call`) to wrap async tools. Pydantic AI has `request_timeout`, `run(timeout=)`, `AgentRun.cancel()` and `CancellationToken`, and token `UsageLimits` checked after each response; LangGraph has `RunControl.request_drain()` (cooperative) and no run timeout or token limit. An idempotent business layer needs an atomic guard: an immediate keyed retry raced a cancelled sync tool. Batch 7 (manual stepping): `phase-03/exp3_batch7.py`, tests `tests/phase_03/test_batch7_stepping.py`, report `phases/phase-03/batch7-results.md`. LangGraph `stream(['tasks','updates'])`: `tasks` start events arrive before the node's work, `updates` after; stopping consumption runs nothing further; `get_state`/`update_state` need a checkpointer (experiments assign `compiled.checkpointer = InMemorySaver()` after `build_graph`), edit a closed stream's checkpoint and are ignored by a stream that is merely suspended; resume with `stream(None, cfg)`. Editing a streamed chunk in place leaked into the tool (shared object): a hazard, not a route. `messages` mode and `ModelRequestNode.stream()` need a streaming transport (the scripted one is not). Pydantic AI `agent.iter` yields each node before it runs; mutating `CallToolsNode` args or `ModelRequestNode.request` is authoritative, `run.next(replacement_node)` skips a tool (deny-and-continue), `run.ctx.state.message_history` edits are ignored once the request node exists, `iter(timeout=)` keeps running while the consumer pauses, and `tool_call_results={id: ToolDenied(..)}` denies an ordinary tool. Neither framework records approval decisions: that stays in the application. Batch 8 (interrupt/resume, done): `phase-03/exp3_batch8.py`, tests `tests/phase_03/test_batch8_interrupt_resume.py`, report `phases/phase-03/batch8-results.md`. LangGraph `stream(..., interrupt_before=['tools'])` stops before the tool body (event `__interrupt__`, pending call via `get_state`); resume with `stream(None, cfg)`; the event also fires without a checkpointer but resume then raises `EmptyInputError`; `interrupt()` inside a tool re-runs the tool body on resume. Pydantic AI `Tool(requires_approval=True)` plus `output_type=[str, DeferredToolRequests]` ends the run with pending requests; resume with `message_history=` and `deferred_tool_results=DeferredToolResults(approvals={id: True|ToolApproved(override_args=)|ToolDenied})`, works from a JSON history in a new agent; ordinary tools in the same response run first; `override_args` runs but history keeps the original args; missing/unknown ids raise `UserError`; usage is per run unless `usage=` is passed. Neither framework binds approvals to shown args, dedupes a repeated decision, expires or records approvals; sqlite/postgres savers are not installed (process boundary was simulated). Batch 9 not started.
+Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.
