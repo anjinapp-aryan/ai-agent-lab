@@ -35,6 +35,7 @@ uv run python phase-01/trace_demo.py langgraph|pydantic-ai seq|zero|badargs   # 
 uv run python phase-01/langgraph-agent/lg_agent.py "question"
 uv run python phase-02/exp_batch1.py [exp...]            # phase-02/exp_batch{1..5}.py: scripted/wire-level, no API quota unless `live`
 uv run python -u phase-03/exp3_batch8.py [group ...]     # phase-03/exp3_batch{1..8}.py; groups listed in each script's docstring
+uv run python -u phase-03/exp3_batch9.py [group ...]     # Batch 9: AgentDojo banking, needs .sim/venv-dojo (see phases/phase-03/batch9-results.md section 9)
 uv run python phase-03/b8_worker.py start|resume --fw langgraph|pydantic-ai --dir D [--crash-at P]   # Batch 8: one approval step per OS process; crash = os._exit(86)
 ```
 
@@ -147,6 +148,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
   - The reuse audit decided to reuse LangGraph and Pydantic AI, and to reference the other frameworks by source (`phases/phase-03/reuse-audit.md`).
   - Batches 1 to 8 are done; per-batch findings are in `phases/phase-03/batch*-results.md` and `batch*-gap-analysis.md`.
   - Batch 8 was redone as durable approval, restart and crash recovery (PASS WITH LIMITATIONS): `phases/phase-03/batch8-results.md`, `batch8-gap-analysis.md`. 82 checks; 55 tests in `tests/phase_03/test_batch8_durable_approval.py` (about 6.5 min each run; they spawn worker processes). The earlier interrupt/resume Batch 8 (`9e31f1e`) was replaced in place.
-  - Batch 9 (side effects with resume and retries) has not started.
+  - Batch 9 (simulation, PASS WITH LIMITATIONS): AgentDojo banking runs against both agents through a separate venv `.sim/venv-dojo` (git-excluded; clones of `sierra-research/tau2-bench` and `ethz-spylab/agentdojo` live in `.sim/`, pinned commits in `batch9-results.md`) and a JSON-lines bridge (`phase-03/sim/dojo_bridge.py`, `lab3/dojo_adapter.py`). 19 tests in `tests/phase_03/test_batch9_agentdojo.py` skip without that venv. **τ²-bench is blocked**: its `litellm<1.82.7` pin resolves to a version with 31 advisories. Never install AgentDojo or τ² in the lab venv (they upgrade `langchain-core`, `openai`, `pydantic`). Native AgentDojo utility checks accept some do-nothing runs; always report the call trace with them. `test_batch8_legacy_interrupt_resume.py` and `exp3_batch8_legacy.py` restore the old interrupt/resume coverage.
+  - The old Batch 9 plan (side effects with resume and retries) has not started; it is not the one run here.
 
 Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.

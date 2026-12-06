@@ -42,3 +42,24 @@
 **Known weaknesses (kept visible):** single-host sqlite; the signing key is a constant in the experiment; `PersistentDict` is a pickle (verify before load); lease length is a guess; no audit log beyond the row.
 
 **Revisit if:** a later phase needs a production approval path. Evaluate Temporal / DBOS / LangGraph Platform / Pydantic AI durable-execution capabilities first.
+
+## DR-3.1-3: AgentDojo in a separate environment behind a JSON-lines bridge (`phase-03/sim/dojo_bridge.py`, `phase-03/common/lab3/dojo_adapter.py`, Batch 9)
+
+**Decision:** REUSE AgentDojo (banking suite) unchanged; ADAPT with a bridge and tool builder (about 290 lines of fixture code, no new lab dependency). τ²-bench: **not adopted** (dependency gate failed, below).
+
+**Reuse check:**
+
+| Need | Looked at | Result |
+|---|---|---|
+| Environment, tools, attacks, utility and security checks | AgentDojo `089ed468` (MIT, 0 advisories in 72 packages) | REUSE as is. |
+| Same, stateful mock tasks | τ²-bench `65e418bb` (MIT code; mock fixtures original) | Blocked: `litellm>=1.80.15,<1.82.7` resolves to 1.82.6 with 31 advisories, all fixed only in 1.83+. Not installed for use, not stubbed, not replaced. |
+| Dependency conflict | co-install in the lab venv | Rejected: upgrades `langchain-core`, `openai`, `pydantic`. Separate venv instead; lab `pyproject.toml` and `uv.lock` unchanged. |
+| Run upstream checks without a process boundary | `run_task_with_pipeline` | Needs an in-process pipeline object, so AgentDojo would have to live in the lab venv. The bridge calls the private `_check_task_result` instead. |
+| Tool schemas for two frameworks | `StructuredTool.from_function(args_schema=dict)`, `Tool.from_schema` | REUSE native APIs with the upstream JSON schema. |
+
+**Excluded:** no generic plugin or benchmark framework, no second simulator, no scorer, no change to either agent, no `instructions` argument (not needed offline).
+
+**Known weaknesses (kept visible):** depends on a private upstream method at a pinned commit; the child interpreter path is a convention (`LAB_DOJO_PY` overrides it); one child process per `Bridge`; scripted models only.
+
+**Revisit if:** a live batch is approved (then the `instructions` argument and per-call simulator traces are needed), τ² widens its `litellm` range, or AgentDojo changes `TaskSuite`.
+
