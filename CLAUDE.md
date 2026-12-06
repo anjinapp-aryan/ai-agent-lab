@@ -35,6 +35,7 @@ uv run python phase-01/trace_demo.py langgraph|pydantic-ai seq|zero|badargs   # 
 uv run python phase-01/langgraph-agent/lg_agent.py "question"
 uv run python phase-02/exp_batch1.py [exp...]            # phase-02/exp_batch{1..5}.py: scripted/wire-level, no API quota unless `live`
 uv run python -u phase-03/exp3_batch8.py [group ...]     # phase-03/exp3_batch{1..8}.py; groups listed in each script's docstring
+uv run python phase-03/b8_worker.py start|resume --fw langgraph|pydantic-ai --dir D [--crash-at P]   # Batch 8: one approval step per OS process; crash = os._exit(86)
 ```
 
 No linter or build step is configured. Set `PYDANTIC_AI_NO_BANNER=1` to silence Pydantic AI's startup banner.
@@ -69,6 +70,12 @@ All of these default to off, and the defaults must leave the agents unchanged.
 - `pyproject.toml` `pythonpath` puts each phase directory and its `common/` on the path for pytest. The agent scripts and `run_eval.py` bootstrap `sys.path` themselves.
 - Shared modules import as top-level names: `lab_common` (Phase 1), `lab2` (Phase 2), `lab3` (Phase 3), plus `lg_agent` and `pa_agent`.
 - Phase N code lives in `phase-0N/`, tests in `tests/phase_0N/`, and docs in `phases/phase-0N/`.
+
+**Batch 8 approval fixtures (application code, not framework features).**
+
+- `phase-03/common/lab3/approvals.py`: sqlite approval record, canonical JSON + SHA-256 digest, single-statement `claim()` / `complete()`, local business ledger with an idempotency key. See `phases/phase-03/decision-record.md` DR-3.1-2.
+- `phase-03/b8_worker.py`: start/resume in separate processes, the tool-boundary gate (`ToolNode(wrap_tool_call=)` / `Hooks(tool_execute=)`), state signing, tampering helpers.
+- Never treat a checkpoint or message history as an approval record.
 
 **Testing has two tiers.**
 
@@ -117,6 +124,11 @@ All of these default to off, and the defaults must leave the agents unchanged.
 
 **State and concurrency**
 
+- Batch 8 (verified): neither framework records, binds, dedupes, expires or revokes an approval, and both accept edited or forged persisted state (a forged tool result included). Enforce at the tool boundary with the arguments the tool is about to receive; the pause is call configuration, not saved state.
+- LangGraph `PersistentDict` (via `InMemorySaver(factory=...)`) writes only on `sync()`/`close()` and is a pickle: sign and verify files before loading. sqlite/postgres savers are still not installed.
+- A gate's BLOCKED result still resolves the call in framework state: hold transient refusals (in-progress claims) in a pre-check, and do not persist state from a refused worker.
+- Replay prevention is not idempotency: recovery re-runs the tool body; only a business-side unique key keeps one effect. Exactly-once was not observed.
+
 - A shared Pydantic AI `Agent(max_concurrency=N)` deadlocks when two threads each call `run_sync` (repro: `phase-02/repro_pa_max_concurrency.py`). Use it within one event loop.
 - Neither framework detects repeated calls, oscillation or lack of progress.
 - Neither framework binds approvals to the arguments shown, dedupes a repeated decision, expires approvals, or records them. That stays in the application.
@@ -134,6 +146,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
 - **Phase 3 (agent loop):**
   - The reuse audit decided to reuse LangGraph and Pydantic AI, and to reference the other frameworks by source (`phases/phase-03/reuse-audit.md`).
   - Batches 1 to 8 are done; per-batch findings are in `phases/phase-03/batch*-results.md` and `batch*-gap-analysis.md`.
+  - Batch 8 was redone as durable approval, restart and crash recovery (PASS WITH LIMITATIONS): `phases/phase-03/batch8-results.md`, `batch8-gap-analysis.md`. 82 checks; 55 tests in `tests/phase_03/test_batch8_durable_approval.py` (about 6.5 min each run; they spawn worker processes). The earlier interrupt/resume Batch 8 (`9e31f1e`) was replaced in place.
   - Batch 9 (side effects with resume and retries) has not started.
 
 Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.

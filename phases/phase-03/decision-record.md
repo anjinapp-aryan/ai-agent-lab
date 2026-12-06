@@ -22,3 +22,23 @@
 - Counts a framework retry as repetition.
 
 **Revisit if:** a later phase needs runtime protection. In that case, evaluate OSS and framework hooks first; do not promote this function.
+
+## DR-3.1-2: approval record, tool-boundary gate and business ledger fixtures (`phase-03/common/lab3/approvals.py`, `phase-03/b8_worker.py`, Batch 8)
+
+**Decision:** BUILD (measurement fixtures only), after the reuse check below found nothing that provides an approval record.
+
+**Reuse check (Batch 8 brief, section 3):**
+
+| Need | Looked at | Result |
+|---|---|---|
+| Pause before a tool | LangGraph `interrupt_before` / `interrupt()`, Pydantic AI `requires_approval` / `CallDeferred` | REUSE (native). |
+| Durable framework state | LangGraph `InMemorySaver(factory=PersistentDict)` (shipped in `langgraph.checkpoint.memory`); `langgraph-checkpoint-sqlite` / `-postgres` not installed; Pydantic AI message history via `ModelMessagesTypeAdapter` | REUSE `PersistentDict` and the JSON adapter. A sqlite saver would be a dependency (`uv pip install --dry-run`: `langgraph-checkpoint-sqlite 3.1.3` + `aiosqlite` + `sqlite-vec`); it was NOT added. |
+| Inline resolution of approvals | Pydantic AI `HandleDeferredToolCalls`, `Hooks(deferred_tool_calls=)` | Not durable and in-process; not used. |
+| Tool-boundary interception | LangGraph `ToolNode(wrap_tool_call)`, Pydantic AI `Hooks(tool_execute=)` | REUSE (native hooks carry the gate). |
+| Approval record, argument binding, single-winner claim, expiry, revocation, replay result | Both frameworks (docs and source): none. Pydantic AI `DeferredToolResults` is a dict keyed by `tool_call_id`, LangGraph `Command(resume=)` carries any value; neither stores who decided, what was shown, when, or whether it was used. | BUILD, about 130 lines of stdlib `sqlite3`, `hashlib`, `hmac`, `json`. |
+
+**Excluded:** no user-facing approval service, no UI, no policy language, no notification, no retry engine. It is not exported, not used by Phase 1 agents, and not a recommendation to build one: the lab owner decides in a later phase between building, adopting a workflow engine, or using a hosted approval product.
+
+**Known weaknesses (kept visible):** single-host sqlite; the signing key is a constant in the experiment; `PersistentDict` is a pickle (verify before load); lease length is a guess; no audit log beyond the row.
+
+**Revisit if:** a later phase needs a production approval path. Evaluate Temporal / DBOS / LangGraph Platform / Pydantic AI durable-execution capabilities first.

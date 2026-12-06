@@ -1079,21 +1079,21 @@ Full report: [batch7-results.md](batch7-results.md). Raw: `phase-03/results/batc
 
 Tests: `tests/phase_03/test_batch7_stepping.py`, 47 offline, stable over 3 runs; full suite 593 passed.
 
-## Phase 3.1 Batch 8: interrupt and resume (B8-3.1.69 - .78)
+## Phase 3.1 Batch 8: durable approval, checkpointing and recovery (B8-3.1.69 - .78)
 
-Evidence: offline, scripted, `[V]` on LangGraph 1.2.18 and Pydantic AI 2.62.0. Honesty note: the expectations below were held from the Batch 7 findings and framework docs before the runs, but this table was written after the first full run, so it is not an independently pre-registered record. Surprises are marked.
+Evidence: offline, scripted, `[V]` on LangGraph 1.2.18, langgraph-checkpoint 4.3.1, Pydantic AI 2.62.0. This tab replaces the earlier interrupt/resume Batch 8 (`9e31f1e`; history only). **Honesty note:** the expectations below were held from the Batch 7 findings and the design before the first full run, but were written into this file afterwards, so they are not independently pre-registered. Two design points changed during development and are reported as findings, not hidden: the pre-check first treated a live `executing` claim as allowed (it would have resumed into `in_progress` and recorded BLOCKED as the tool result), and the first crash tests used a 1 s lease that was already over when the worker started (about 2.5 s start-up).
 
 | Hypothesis | Expected | Actual |
 |---|---|---|
-| H8.1 LangGraph `interrupt_before=["tools"]` | stops before the tool body; proposed call readable from the checkpoint | confirmed; `interrupt_after=["agent"]` is the same boundary. **Surprise:** the `__interrupt__` event is emitted even with no checkpointer, but resume then fails (`EmptyInputError`) |
-| H8.2 `interrupt()` in a tool | pause with payload, `Command(resume=)` continues | confirmed; **the tool body re-runs from the top on resume** (2 body executions for 1 call) |
-| H8.3 Pydantic AI `requires_approval` | run ends with `DeferredToolRequests`, no live object | confirmed; ordinary tools in the same response run first; `DeferredToolRequests` must be in `output_type` (`UserError` otherwise); `CallDeferred` skips the body |
-| H8.4 decisions | allow/deny/modify/stop work in both | confirmed, same executed calls and request counts; Pydantic AI pauses once for the whole run, LangGraph stops at every tool round (policy must auto-continue the rest) |
-| H8.5 process boundary | resumable if state is stored | confirmed for a new graph + same saver, a copied saver, and a Pydantic AI JSON round trip with a new agent; an empty saver has no state. Real restart not tested |
-| H8.6 binding | not bound | confirmed in both: edited args between show and resume are executed; Pydantic AI `override_args` run but **the history still shows the original args** (surprise) |
-| H8.7 duplicate decision | not deduplicated | LangGraph: second resume after completion is a no-op, but replay from an earlier checkpoint re-executes the tool; Pydantic AI: same approval on the same history executes twice |
-| H8.8 stale/missing | error | Pydantic AI missing, unknown or unexpected results raise `UserError` before anything runs; resuming with no results **re-surfaces the same request** (surprise, no execution); LangGraph unknown thread raises `EmptyInputError` |
-| H8.9 limits | pause is free | LangGraph: limit 6 survives two interrupts; Pydantic AI: usage is per run, a request limit spans the pause only if `usage=` is passed on |
-| H8.10 comparison | similar size | about 25 vs 26 lines for the approval loop; ownership as in Batch 7 |
+| H8.1 (.69) LangGraph pause | stops before the tool, call readable, resume does one effect, deny none; `interrupt()` re-runs the body | confirmed: 0 bodies and 0 rows at the pause; 1 row on resume; 0 on deny; an effect placed before `interrupt()` appeared twice (1 at the pause, 2 after resume) |
+| H8.2 (.70) Pydantic AI pause | run ends with `DeferredToolRequests`, approve one effect, deny none, `override_args` unchecked | confirmed; `override_args` executed amount 1.0 where 49.5 was shown |
+| H8.3 (.71) real restart | resumable from files in a new process; nothing resumable from nothing | confirmed for both frameworks in three separate processes; an unpersisted state (hard kill before persist) left no files and no approval. **Surprise:** `PersistentDict` writes only on `sync()`, so durability is an explicit application step |
+| H8.4 (.72) argument binding | any change, including key type, invalidates; key order does not | confirmed: 3 of 12 variants matched (identical, reordered, `49.50`); `165` vs `165.0` differ by design; framework path blocked an edited value |
+| H8.5 (.73) decision matrix | each state refuses what it should; repeated approval is a no-op | confirmed at store level and through both frameworks; approve after deny and deny after approve are rejected |
+| H8.6 (.74) concurrency | exactly one consumer wins | confirmed: 16 threads x 25 rounds, 8 processes, two framework workers; a refused worker must not persist its state (added after reasoning, then tested) |
+| H8.7 (.75) crash before the tool | recovery executes once without a second approval | confirmed; after a crash with a live claim the action is unavailable until the lease ends (held by the pre-check) |
+| H8.8 (.76) crash after the effect | duplicate effect without idempotency; one effect with it; no exactly-once claim | confirmed: with key 1 row (body ran twice), without key 2 rows; crash after complete replays the recorded result with 0 bodies even without a key |
+| H8.9 (.77) state tampering | cannot bypass approval at the gate; a forged result cannot be detected by the gate | confirmed: 0 effects in 3 kinds x 4 layers x 2 frameworks; forged result accepted by both frameworks and detectable only by the signature; the pause is configuration |
+| H8.10 (.78) comparison | similar size; ownership identical | hook 10 vs 9 lines, persistence 18 vs 11; every safety property is application code in both |
 
-Tests: `tests/phase_03/test_batch8_interrupt_resume.py`, 39 offline, stable over 3 runs; full suite 632 passed.
+Tests: `tests/phase_03/test_batch8_durable_approval.py`, 55 offline, 3 of 3 runs passed after one test-design fix; full offline suite 639 passed (live deselected). Details: [batch8-results.md](batch8-results.md) section 9.
