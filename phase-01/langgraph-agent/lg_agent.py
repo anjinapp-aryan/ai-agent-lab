@@ -72,8 +72,9 @@ def run(question: str, model=None, handle_tool_errors=True, tools=None, step_tim
         if max_concurrency:
             cfg["max_concurrency"] = max_concurrency
         kw = {"context": context} if context is not None else {}
-        out = graph.invoke({"messages": [HumanMessage(question)]}, cfg, **kw)
-        messages = out["messages"]
+        # stream(values) instead of invoke: same run, but the last state seen survives an exception (Batch 9.1: partial trajectory)
+        for state in graph.stream({"messages": [HumanMessage(question)]}, cfg, stream_mode="values", **kw):
+            messages = state["messages"]
     except GraphRecursionError as e:
         result.error = f"GraphRecursionError: {e}"
     except Exception as e:  # exception escaped the graph (e.g. tool error with handling disabled)

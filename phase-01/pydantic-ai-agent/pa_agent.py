@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common"))  # for direct script runs
 
-from pydantic_ai import Agent, UsageLimits
+from pydantic_ai import Agent, UsageLimits, capture_run_messages
 from pydantic_ai.messages import ModelRequest, ModelResponse, RetryPromptPart, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
@@ -39,12 +39,14 @@ def run(question: str, model=None, retries=1, tools=None, run_timeout=None,
         usage_limits=None, deps=None, capabilities=None) -> RunResult:
     agent = build_agent(model, retries, tools, capabilities, type(deps) if deps is not None else None)
     result = RunResult(final_text="")
-    try:
-        out = agent.run_sync(question, usage_limits=usage_limits or UsageLimits(request_limit=MAX_STEPS), timeout=run_timeout, deps=deps)
-        result.final_text = str(out.output)
-        _fill(result, out.all_messages())
-    except Exception as e:  # tool exception / exhausted retries / usage limit escape the agent
-        result.error = f"{type(e).__name__}: {e}"
+    with capture_run_messages() as captured:  # native: filled as the run goes, so it survives an exception (Batch 9.1)
+        try:
+            out = agent.run_sync(question, usage_limits=usage_limits or UsageLimits(request_limit=MAX_STEPS), timeout=run_timeout, deps=deps)
+            result.final_text = str(out.output)
+            _fill(result, out.all_messages())
+        except Exception as e:  # tool exception / exhausted retries / usage limit escape the agent
+            result.error = f"{type(e).__name__}: {e}"
+            _fill(result, list(captured))  # partial trajectory: what the framework had retained when the run died
     return result
 
 

@@ -10,13 +10,20 @@ class ToolCallRecord:
     error: str | None = None    # tool error / validation error text shown to the model
     call_id: str | None = None  # provider tool-call id (links the model's request to the tool result)
 
+    @property
+    def status(self) -> str:
+        """completed | failed | requested. `requested` = the model asked for the call and the retained state has no answer for it
+        (never started, still running, or ran and the run died before the result was stored). Not proof of non-execution."""
+        return "failed" if self.error is not None else "completed" if self.result is not None else "requested"
+
 
 @dataclass
 class RunResult:
     final_text: str
     tool_calls: list[ToolCallRecord] = field(default_factory=list)
     llm_calls: int = 0
-    error: str | None = None    # exception that escaped the framework (agent terminated)
+    error: str | None = None    # exception that escaped the framework (agent terminated). Non-None = the trajectory is PARTIAL:
+                                # tool_calls then holds what the framework had retained when the run died (Batch 9.1)
 
 
 @dataclass

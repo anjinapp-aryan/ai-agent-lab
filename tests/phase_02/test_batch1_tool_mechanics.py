@@ -174,7 +174,9 @@ def test_e14_langgraph_has_no_tool_call_count_limit():
 
 
 def test_e14_pydantic_ai_messages_retained_after_limit_error_with_capture():
+    """Batch 9.1: `pa_agent.run` now opens its own `capture_run_messages` (innermost context wins, per the Pydantic AI docs), so an OUTER
+    capture around `run` stays empty and the retained messages are in RunResult instead. Before 9.1 the outer capture held them."""
     from pydantic_ai import capture_run_messages
     with capture_run_messages() as cap:
-        run("pydantic-ai", LOOP, [fx.calculate], usage_limits=UsageLimits(tool_calls_limit=3))
-    assert len(cap) > 0
+        _, r, _, _ = run("pydantic-ai", LOOP, [fx.calculate], usage_limits=UsageLimits(tool_calls_limit=3))
+    assert len(cap) == 0 and r.error and r.llm_calls > 0 and r.tool_calls
