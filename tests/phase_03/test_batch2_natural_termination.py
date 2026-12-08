@@ -66,7 +66,8 @@ def test_empty_response_langgraph_terminates_pydantic_ai_reprompts(case):
     assert pa["last_request_tail"] == {"role": "system", "content": "Please return text or call a tool."}
 
 
-@pytest.mark.parametrize("finish,exc", [("length", "UnexpectedModelBehavior"), ("content_filter", "ContentFilterError")])
+# pydantic-ai 2.74.0 names the `length` case OutputTokenLimitExceeded, a subclass of UnexpectedModelBehavior (2.62.0 raised the parent).
+@pytest.mark.parametrize("finish,exc", [("length", "OutputTokenLimitExceeded"), ("content_filter", "ContentFilterError")])
 def test_empty_response_with_finish_reason_raises_in_pydantic_ai_only(finish, exc):
     lg, _ = run(f"B2-3.1.7 empty content, finish={finish}", "langgraph")
     pa, _ = run(f"B2-3.1.7 empty content, finish={finish}", "pydantic-ai")

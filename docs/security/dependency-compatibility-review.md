@@ -160,7 +160,7 @@ Not probed: PydanticAI states with pending calls from retries mid-step, and cras
 
 ## 7. Repository tests on the recommended set
 
-TEST_RESULTS_PLACEHOLDER
+This review ended before its test run was recorded. The lead's results are in [PHASE_4_REGRESSION_REPORT.md](PHASE_4_REGRESSION_REPORT.md). The applied package set is wider than section 1 above; see [PHASE_4_DEPENDENCY_COMPATIBILITY.md](PHASE_4_DEPENDENCY_COMPATIBILITY.md).
 
 ## 8. Instrumentation and Phoenix
 
