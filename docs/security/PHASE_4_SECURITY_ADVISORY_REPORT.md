@@ -8,7 +8,7 @@ Detailed research is in [security-advisory-review.md](security-advisory-review.m
 
 - 17 advisories applied to the original lock: 16 are resolved, 1 (`anyio`) has no fixed release and is a documented exception.
 - No critical advisory applied. The one high-severity `pydantic-ai-slim` advisory is resolved; the one high-severity `anyio` advisory remains.
-- No affected feature was found in use by lab code (text search, not call-graph analysis).
+- No affected feature was found in use by lab code (text search; for `anyio`, also the analysis in section 4.3). Neither is a full call-graph proof.
 
 ## 2. Sources, and why more than one is needed
 
@@ -43,10 +43,58 @@ GHSA-4cj4 was reproduced on 2.62.0 and is covered by a regression test that fail
 
 **anyio 4.15.1, GHSA-g36m-r6gw-cj73, high, `>=4.5.0, <=4.16.0`, no fixed release** `[V]`.
 
-- Issue: a single `PathLike` command passed to `run_process` or `open_process` runs through the shell `[S]`.
-- Why accepted: the lab code calls neither function `[V]` (text search). `pydantic_ai`'s local workspace code calls `open_process` with a string or argument list, and the lab does not use workspaces `[S]` (agent review).
-- Condition: do not pass a single `PathLike` command to those functions.
-- Follow-up: recheck for a fixed release. Upgrading to 4.16.0 does not help.
+### 4.1 Advisory
+
+- Source: [repository advisory](https://github.com/agronholm/anyio/security/advisories/GHSA-g36m-r6gw-cj73), published 2026-11-19, no CVE `[V]`.
+- Severity: high, CVSS 3.1 7.5 (`AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H`), CWE-78 `[S]`.
+- Affected functions: `anyio.run_process()` and `anyio.open_process()`, on both backends.
+- Cause: a single `PathLike` command is treated as a shell string. In the installed 4.15.1, the asyncio backend calls `os.fspath()` and then `loop.subprocess_shell()`; the Trio backend passes `shell=True` `[V]` (source).
+
+### 4.2 Attack preconditions `[S]`
+
+All of these are needed:
+
+1. An application passes one `os.PathLike` object, not a string or an argument list, to either function.
+2. An untrusted party controls part of that path, including shell metacharacters.
+3. A shell interprets them. The advisory verified this on Linux and did not test Windows.
+
+### 4.3 Reachability in this lab
+
+| Evidence | Result |
+|---|---|
+| AST scan of the repository's own Python files (75) for either name | no use `[V]` |
+| AST scan of all installed packages (4823 files) for names, attributes, imports and strings | outside `anyio`, only `pydantic_ai/workspaces/local.py:74` and `workspaces/windows.py:331` `[V]` |
+| `anyio.run_process` and `anyio.to_process` users outside `anyio` | none found `[V]` |
+| `anyio.to_process` itself | passes an argument list, not a `PathLike` `[V]` |
+| Other `anyio` dependants (`httpx`, `httpx2`, `httpcore`, `httpcore2`, `openai`, `langsmith`, `pydantic-graph`) | do not call either function `[V]` (same scan) |
+| Lab use of a workspace backend or `workspace=` | none `[V]` |
+| Runtime trap on both functions while running both agents and one Batch 8 approval round for each | zero calls `[V]` |
+
+The workspace modules are **imported** when Pydantic AI loads, but their process code runs only if a workspace backend is used.
+
+If a workspace were used:
+
+- The command type is `str | Sequence[str]`. A string is accepted only with `shell=True`, which is a shell by request.
+- Windows backend: a string is written to a PowerShell script, and the command reaching `anyio` is a list `[V]` (source).
+- POSIX backend: the command is passed through. The form check does not reject a `Path`, so a caller that ignored the type annotation could reach the flaw `[I]` (source reading, not executed).
+
+**Conclusion:** not reachable from the lab as written. This rests on a static scan and a limited runtime probe, not a full call-graph proof. Dynamic name construction and code outside the scanned environment would not be seen.
+
+### 4.4 Temporary mitigation
+
+No upgrade helps; 4.16.0 is also affected. No code change is needed now. In any future code:
+
+- do not pass a single `PathLike` command to `run_process` or `open_process`;
+- pass an argument list, `[os.fspath(path), ...]`;
+- never build an executable path from model output or other untrusted input.
+
+### 4.5 Reassess when
+
+- `anyio` publishes a fixed release, or the advisory changes;
+- the lab enables a Pydantic AI workspace or shell capability, or any feature that runs processes;
+- lab code, or a new dependency, calls either function;
+- tool arguments or other untrusted data can influence a file path used to start a program;
+- the lab runs on a POSIX host as a service, or any dependency is upgraded.
 
 ## 5. Final scan
 

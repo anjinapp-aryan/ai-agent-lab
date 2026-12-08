@@ -46,6 +46,7 @@ No manual lockfile edit. A bare `uv lock` after raising the floors would move to
 | LangGraph | Version unchanged, but its OpenAI client moved to 3.50.0. Tests pass apart from the pre-existing failures `[V]` |
 | Pydantic AI exceptions | **Changed**: an empty response with `finish_reason="length"` now raises `OutputTokenLimitExceeded`, a subclass of `UnexpectedModelBehavior` `[V]`. `except UnexpectedModelBehavior` still catches it; code comparing the class name does not |
 | Pydantic AI resume | **Changed**: resuming a pause without results, when the same step also ran another tool, now returns `DeferredToolRequests` again instead of ending with text `[V]` agent probe. This is stricter. The lab's `resume()` always passes results |
+| Pydantic AI sync siblings after a failure | **Changed in frequency**: with `run_sync`, a sibling tool of a failing call sometimes never takes effect, 5.1% of runs before and 18.1% after (950 runs each) `[V]`; see the [regression report](PHASE_4_REGRESSION_REPORT.md) section 6 |
 | Persisted approval state | Pauses written by the old versions resume on the new ones, both frameworks `[V]` |
 | Spans | Six scripted scenarios: same span names, parents, status, scopes, events and attribute keys. The only value change after masking ids and times is that Pydantic AI tool definitions in `model_request_parameters` gain `"durable": null` `[V]` |
 | OpenInference | Current instrumentor versions work with OpenTelemetry 1.45.2 `[V]` |
