@@ -634,7 +634,7 @@ Tools raise `ModelRetry` for model-visible failures. Phase 2 measured that LangG
 - **H5.8 (B5-3.1.46):** a failed run does not mean lost state, but where it survives depends on the API layer:
   - LangGraph keeps the state only through `stream` (the last chunk). The error path through `invoke` returns nothing.
   - Pydantic AI keeps history on the run object (`iter`).
-  - The Phase 1 application-level `run()` skips its `_fill` when an exception escapes (source read, not yet measured), so its `RunResult` keeps no tool calls in either framework.
+  - The Phase 1 application-level `run()` skips its `_fill` when an exception escapes (source read, not yet measured), so its `RunResult` keeps no tool calls in either framework. [Superseded by `0078818`: `run()` now keeps the retained partial trajectory.]
   - A side effect that already committed is in neither framework's state.
 - **H5.9 (B5-3.1.47):** nine separate counters per scenario reconcile without a universal "iteration". Tool-internal retries and business effects are invisible to both frameworks.
 
@@ -687,7 +687,7 @@ Not built: reasoning echoed in both frameworks.
 | E4 Pydantic AI plain `RuntimeError` | `RuntimeError` | 2 (1) | 2 | user, A call, A ok, **B call (pending)** | same |
 | E5 LangGraph default, `create_order` always loses its response, limit 6 | `GraphRecursionError` | 3 (3) | 3 | 3 calls, 3 errors; ledger **3** | — |
 | E6 Pydantic AI `ModelRetry`, `retries=2` | `UnexpectedModelBehavior` | 3 (3) | 3 | 2 retry prompts + **1 pending call**; ledger **3** | — |
-- A failed run keeps a usable record, but only in the native view (`graph.stream` last chunk, `agent.iter` run state). The Phase 1 application-level `run()` returns **no tool calls, no text and 0 LLM calls** after any failed run, in both frameworks, because its `_fill` is skipped when an exception escapes.
+- A failed run keeps a usable record, but only in the native view (`graph.stream` last chunk, `agent.iter` run state). The Phase 1 application-level `run()` returns **no tool calls, no text and 0 LLM calls** after any failed run, in both frameworks, because its `_fill` is skipped when an exception escapes. **Superseded (`0078818`):** true when measured; `run()` now fills `tool_calls` from the retained state after a failure. The "Phase 1 `run()`" column above is historical too.
 - **A pending call in retained state does not mean "not executed".** E2 ran B three times, E3 and E6 ran their last call, and the state shows an unanswered call in each. For a side-effecting tool that is "outcome unknown", the same shape as a lost response.
 - Retained state never mentions a committed effect: in E5/E6 the ledger has 3 orders, no message says "created", and in E6 the third commit appears in no retained message.
 

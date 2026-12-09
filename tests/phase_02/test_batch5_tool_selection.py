@@ -18,7 +18,9 @@ FWS = e5.FWS
 
 
 @pytest.fixture(autouse=True)
-def _prompt():
+def _prompt(monkeypatch):
+    for module in (e5.lg_agent, e5.pa_agent):     # restored after each test: set_prompt assigns module globals
+        monkeypatch.setattr(module, "SYSTEM_INSTRUCTIONS", module.SYSTEM_INSTRUCTIONS)
     e5.set_prompt(e5.PROMPT)
     sel.reset()
     yield

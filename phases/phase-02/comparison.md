@@ -53,7 +53,7 @@ No overall winner. The notable design point is that defaults diverge exactly at 
 | Sequential control | no native equivalent (only `max_concurrency=1` on sync `invoke`) | `Tool(sequential=True)`, `sequential` mode |
 | Tool concurrency cap | `config["max_concurrency"]` (sync `invoke` only) | none per run; `Agent(max_concurrency)` limits runs |
 | Result order | call order | call order |
-| Escaping failure, sync siblings | waits for them, then raises | returns at once; siblings finish later |
+| Escaping failure, sync siblings | waits for them, then raises | returns at once; started siblings finish later, unstarted ones can be dropped |
 | Escaping failure, async siblings | cancelled | cancelled |
 | Cancel run | async tools cancelled; sync tools finish | same |
 | Dependency awareness | none | none |
@@ -71,5 +71,7 @@ No overall winner. The notable design point is that defaults diverge exactly at 
 | Live selection (gpt-oss-20b) | identical to PA in every case except 5.10 | identical to LG except 5.10 |
 | 5.10 missing capability | honest refusal 5/5 | pretended capability 5/5 — caused by `additionalProperties:false` (ablation) |
 | Restricted tool denied by plain exception | model explains the denial | run ends; message history lost |
+
+Note: "history lost" describes the lab's `run()` before `0078818`.
 
 Selection is model-side **given identical requests**; the frameworks' request defaults are not identical and can change model behavior.

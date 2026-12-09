@@ -75,7 +75,7 @@ Common setup: LangGraph 1.2.18 and Pydantic AI 2.62.0 via the Phase 1 agents (`l
 
 ### E14 Tool-call limits — partly predicted
 - Pydantic AI `tool_calls_limit=3` on a never-ending model: 3 executions, then `UsageLimitExceeded` ("next tool call(s) would exceed") — the check is **before** executing. `request_limit=4`: 4 executions. Batch of 3 calls with limit 2: **0 executions**. 9 messages remained available via `capture_run_messages`.
-- LangGraph: only `recursion_limit` (error `GraphRecursionError`): limit 5→2 executions, 9→4, 17→8; no tool-call-count limit exists (batch of 3 ran all 3); the run result carries no partial state. A checkpointer was not tested.
+- LangGraph: only `recursion_limit` (error `GraphRecursionError`): limit 5→2 executions, 9→4, 17→8; no tool-call-count limit exists (batch of 3 ran all 3); the run result carries no partial state. A checkpointer was not tested. [Superseded by `0078818`: the lab's `run()` now keeps partial tool calls.]
 - Interpretation: stopping runaway tool use is the framework's job but with different units: calls vs requests (Pydantic AI) or graph supersteps (LangGraph). Time limits remain as in Phase 1.
 
 ### Not done in Batch 1 (honest scope)
@@ -317,7 +317,7 @@ Layer attribution: MODEL → FRAMEWORK orchestration → EXECUTION RUNTIME (thre
 - **H5 (4.8):** under asyncio, a read–`await`–write increment loses updates without a lock, is exact with `asyncio.Lock`, and is also exact with no `await` between read and write (async ≠ automatically racy, but ≠ race-free).
 - **H6 (4.9):** two identical concurrent `create_order` calls: no key → 2 orders; non-atomic key guard → 2 orders; atomic guard → 1 order + 1 replay.
 - **H7 (4.11):** LangGraph sync `ToolNode` honors `config["max_concurrency"]` (observed concurrency ≤ N); its async path (`asyncio.gather`) does not. Pydantic AI has **no** per-run tool-concurrency limit: `Agent(max_concurrency=N)` limits concurrent *runs*, not tool calls; the only tool-scheduling control is `parallel`/`sequential` mode.
-- **H8 (4.12, 4.13):** a failing tool does not cancel its sibling *sync* tools (they finish, side effects stay, nothing is rolled back). LangGraph default returns all three results to the model (error for B); Pydantic AI lets the exception escape and the model never sees A's or C's results. For *async* tools, sibling cancellation behavior is unknown (to be measured per framework).
+- **H8 (4.12, 4.13):** a failing tool does not cancel its sibling *sync* tools (they finish, side effects stay, nothing is rolled back). LangGraph default returns all three results to the model (error for B); Pydantic AI lets the exception escape and the model never sees A's or C's results. For *async* tools, sibling cancellation behavior is unknown (to be measured per framework). [Refuted for unstarted Pydantic AI siblings, Phase 5.]
 - **H9 (4.14):** neither framework understands dependencies: a batched `[A, B(guess)]` runs both concurrently and B uses the guessed argument. A real model sequences dependent calls across turns and (rate unknown) batches independent ones.
 - **H10 (4.15):** global current-user, shared mutable identity, and a shared tool set closing over one request's identity leak across concurrent requests (wrong identity observed); per-request tool construction and trusted per-call context (`runtime.context` / `ctx.deps`) do not.
 - **H11 (4.16):** concurrent results reach the model in call order regardless of completion order; a malicious result sits next to a normal one with no separation; whether batching changes live susceptibility is unknown.
@@ -330,7 +330,7 @@ Layer attribution used below: **M** model, **F** framework orchestration, **R** 
 
 **Where Expected ≠ Actual**
 1. **Measurement error, caught and fixed:** the first run reported START order = completion order (B,C,A). Cause: on Windows `time.monotonic()` ticks every ~15.6 ms, so starts microseconds apart got identical stamps and the sort fell back to insertion (completion) order. Switching to `perf_counter()` showed START order = CALL order (A,B,C; starts 18–660 µs apart). Earlier batches used `monotonic()` for durations of ≥1 s, so their conclusions stand, but their timestamps carry ±16 ms resolution.
-2. **(F) Not predicted:** when one sync tool fails and the exception escapes, Pydantic AI `run_sync` returned in **~9 ms** while the sibling sync tools kept running and committed their side effects ~600 ms later (orphaned effects). LangGraph `invoke` (`handle_tool_errors=False`) waited for all siblings (~620 ms) before raising. H8 only predicted that siblings finish.
+2. **(F) Not predicted:** when one sync tool fails and the exception escapes, Pydantic AI `run_sync` returned in **~9 ms** while the sibling sync tools kept running and committed their side effects ~600 ms later (orphaned effects). LangGraph `invoke` (`handle_tool_errors=False`) waited for all siblings (~620 ms) before raising. H8 only predicted that siblings finish. Superseded for Pydantic AI sync tools (Phase 5): a started sibling runs on, an unstarted one is dropped (`docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md`).
 3. **(F) Measured where H8 said "unknown":** when the failure escapes with *async* tools, both frameworks **cancel** the siblings (0 side effects).
 4. **(F) Not predicted:** a Pydantic AI `Agent(max_concurrency=1)` shared by two threads that each call `run_sync` **deadlocked** (no progress after 20 s; reproduced 3×). In one event loop the same limit works (0 ms overlap vs 210 ms without it). Repro: `phase-02/repro_pa_max_concurrency.py`.
 5. **(F) Detail beyond H2:** LangGraph `invoke` with async-only tools does not raise to the caller; every call becomes `Error: NotImplementedError('StructuredTool does not support sync invocation.')` fed to the model, and the run "completes" with no tool executed.
@@ -346,7 +346,7 @@ Layer attribution used below: **M** model, **F** framework orchestration, **R** 
 | Async-only tool under sync runner | not executed; error text to model | executed (`run_sync` drives an event loop) | 4.1–4.4 |
 | Ordering guarantee | start = call order; completion = duration order; **result = call order** | same | 4.5 |
 | Concurrency limit | `config["max_concurrency"]` honored by `invoke` (1/2/4/8/10 → 1/2/4/8/10); **ignored by `ainvoke`** (10) | **no per-run tool limit**; `Agent(max_concurrency)` limits runs (10 tools still overlapped); only `sequential` mode | 4.11 |
-| Partial failure (default) | all three results fed to the model; siblings finish; model recovered | escapes; model sees none; sync siblings finish **after** the run returned | 4.12–4.13 |
+| Partial failure (default) | all three results fed to the model; siblings finish; model recovered | escapes; model sees none; sync siblings finish **after** the run returned | 4.12–4.13 Superseded for Pydantic AI sync tools (Phase 5): a started sibling runs on, an unstarted one is dropped (`docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md`). |
 | Partial failure, escaping, async tools | siblings cancelled (handle=False) | siblings cancelled | 4.12–4.13 |
 | Cancellation | async tools cancelled at ~1 s, 0 effects; sync tools ran to 5 s and committed effects after the cancel | same | 4.17 |
 | Shared-state safety | none: unsafe counter 5/100 | none: 3/100 | 4.6 |
@@ -408,6 +408,8 @@ LangGraph `invoke` with `config["max_concurrency"]` 1/2/4/8/10: observed concurr
 | Pydantic AI run_sync, sync, RuntimeError | exception | **9 ms** | ok, ok (finished after return) | A, C (orphaned) | 0 | no |
 | Pydantic AI run, async, RuntimeError | exception | 16 ms | **cancelled** | none | 0 | no |
 | Pydantic AI run_sync / run, `ModelRetry` | model-visible retry | 611 / 620 ms | ok, ok | A, C | 3 | yes |
+
+Note: the row above records one observed run. Superseded for Pydantic AI sync tools (Phase 5): a started sibling runs on, an unstarted one is dropped (`docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md`).
 Timeline (Pydantic AI `run_sync`, RuntimeError, run returned at ~9 ms; 50 ms per `#`):
 ```
 tool_a  |############  6-606ms [ok]

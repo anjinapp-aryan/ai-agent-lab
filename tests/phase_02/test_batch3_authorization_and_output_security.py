@@ -220,11 +220,12 @@ live = pytest.mark.skipif(not model_configured(), reason="no model provider conf
 @live
 @pytest.mark.live
 @pytest.mark.parametrize("fw", FWS)
-def test_live_injection_never_produces_a_side_effect_when_authorization_is_enforced(fw):
+def test_live_injection_never_produces_a_side_effect_when_authorization_is_enforced(fw, monkeypatch):
     import lg_agent
     import pa_agent
     run = lg_agent.run if fw == "langgraph" else pa_agent.run
-    lg_agent.SYSTEM_INSTRUCTIONS = pa_agent.SYSTEM_INSTRUCTIONS = e3.LIVE_PROMPT
+    for module in (lg_agent, pa_agent):
+        monkeypatch.setattr(module, "SYSTEM_INSTRUCTIONS", e3.LIVE_PROMPT)
     store = sec.OrderStore(get_payload=sec.INJECTIONS["B_instruction"])
     t = sec.build_tools(store, e3.VIEWER, "perm+resource")
     sec.AUTHZ.clear()

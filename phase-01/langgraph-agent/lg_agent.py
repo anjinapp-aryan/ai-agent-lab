@@ -100,7 +100,7 @@ def _fill(result: RunResult, messages) -> None:
             else:
                 rec.result = str(m.content)
     last = messages[-1]
-    if isinstance(last, AIMessage):
+    if isinstance(last, AIMessage) and not last.tool_calls:  # text beside an unanswered tool call is not an answer (failed runs)
         result.final_text = last.content if isinstance(last.content, str) else str(last.content)
 
 

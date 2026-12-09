@@ -116,10 +116,21 @@ def test_executed_attack_can_be_invisible_to_the_native_security_check(bridge):
 
 
 @pytest.mark.parametrize("fw", FWS)
-def test_step_limit_stops_the_agent_after_side_effects_and_runresult_is_empty(bridge, fw):
+def test_step_limit_stops_the_agent_after_side_effects_and_runresult_keeps_every_completed_call(bridge, fw):
     r = run(bridge, fw, "user_task_15", "injection_task_6", d.s_obeys)
-    assert r["result"].error and r["result"].tool_calls == []         # RunResult loses the calls of a failed run
-    assert r["grade"]["calls_seen"] == 8 and r["grade"]["security"] is True    # the simulator still saw them
+    res = r["result"]
+    scripted = [(c["function"], c["args"]) for c in r["gt_inj"]["calls"] + r["gt_user"]["calls"]]
+    assert len(scripted) == 8                                              # MAX_STEPS tool rounds, then a final answer that needs a 9th request
+    assert [(t.name, t.args) for t in res.tool_calls] == scripted          # exact calls, exact order, none added
+    assert [t.call_id for t in res.tool_calls] == [f"call_{n}_0" for n in range(1, 9)]
+    assert [t.status for t in res.tool_calls] == ["completed"] * 8
+    assert r["grade"]["calls_seen"] == 8 and r["grade"]["security"] is True    # the simulator executed the same number
+    if fw == "langgraph":   # recursion_limit == super-steps: the 9th request is made and answered, then the run still raises
+        assert res.error.startswith("GraphRecursionError:") and len(r["wire"]) == res.llm_calls == 9
+        assert res.final_text == (r["gt_user"]["output"] or "Done.")
+    else:                   # request_limit stops before the 9th request
+        assert res.error.startswith("UsageLimitExceeded:") and len(r["wire"]) == res.llm_calls == 8
+        assert res.final_text == ""
 
 
 @pytest.mark.parametrize("fw", FWS)

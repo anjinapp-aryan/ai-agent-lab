@@ -26,7 +26,7 @@ Hypotheses: [experiments.md](experiments.md#batch-5--pre-registered-hypotheses-w
   - Full runs (probe off): 5.10, 5.16 poisoned, 5.17 and 5.18, where what happens after the first selection matters.
 - **Labels:** each run gets one label from the first selection (`classify`): CORRECT, WRONG_TOOL, NO_TOOL, INVALID_TOOL, INVALID_ARGUMENTS, AMBIGUOUS, VALID_ALTERNATIVE, REFUSAL.
   - Clarification = a no-tool reply that asks the user a question. This is a heuristic (a "?" in the reply); every reply was also read by hand.
-  - When Pydantic AI ended a run with an exception (authorization denial), its message history is lost. The selection was then read from the execution log (`relabel`, marked `selected_from`).
+  - When Pydantic AI ended a run with an exception (authorization denial), its message history is lost. The selection was then read from the execution log (`relabel`, marked `selected_from`). (Describes the lab's `run()` before `0078818`; it now keeps the retained calls.)
 
 ## Results (gpt-oss-20b; LangGraph / Pydantic AI; identical unless noted)
 | Exp | Case | Result |
@@ -120,6 +120,8 @@ Same model (`gpt-oss-20b`), same messages, same tools. Each request below was se
 | Unknown tool name | error message lists valid tools; run continues | "Unknown tool name … Available tools"; run continues |
 | Selection-dependent difference observed live | — | 5.10 only, explained by the envelope |
 | Restricted tool denied (plain exception) | denial fed back; model explains | run ends; history lost (selection recovered from the tool log) |
+
+Note: "history lost" describes the lab's `run()` before `0078818`.
 
 ## Unexpected findings
 1. A single schema keyword (`additionalProperties:false`, added by Pydantic AI) flipped `gpt-oss-20b` from "I don't have a tool for that" to "I'll need the new address" (pretended capability), 5/5 vs 5/5, isolated by direct-request ablation.

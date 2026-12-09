@@ -23,5 +23,5 @@ Tools (`custom_tools.py`): the lab's calculator tools (`lab_common.tools`), plus
 
 ```
 uv run pytest tests/custom -q            # offline, with scripted models (framework mechanics only)
-uv run pytest tests/custom -m live       # one real-model check; uses API quota
+uv run pytest tests/custom --run-live -m live       # one real-model check; uses API quota
 ```

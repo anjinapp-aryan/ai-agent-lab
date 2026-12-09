@@ -52,7 +52,7 @@ Read from the repository at commit `0078818`.
 | Durable approval record, argument digest, claim/complete, idempotency ledger | `lab3/approvals.py`, `b8_worker.py` | Yes. No audited project replaces it |
 | AgentDojo adapter through a separate environment | `phase-03/sim/`, `lab3/dojo_adapter.py` | Yes. It is the template for isolating heavy candidates |
 
-Note: `CLAUDE.md` says `run()` returns no tool calls after a failed run. The current agent code retains the partial trajectory (Batch 9.1). The note is stale. It was not edited.
+Note: `CLAUDE.md` says `run()` returns no tool calls after a failed run. The current agent code retains the partial trajectory (Batch 9.1). The note is stale. It was not edited. (Corrected in Phase 5.)
 
 ## 3. Mandatory projects
 
@@ -65,7 +65,7 @@ Activity is extreme: about 20,000 commits in 30 days, 20,217 open issues and 34,
 | Area | Finding | Level |
 |---|---|---|
 | Execution loop | `agent/conversation_loop.py`, `turn_retry_state.py`, `retry_utils.py` | L2 |
-| Repeated-call detection | `agent/repetition_guard.py`; 9 tests passed. Neither lab framework has this | L3 |
+| Repeated-call detection | `agent/repetition_guard.py`; 9 tests passed. Neither lab framework does this by default | L3 |
 | Persistent sessions and session search | SQLite state with FTS5 search (`tools/session_search_tool.py`); 97 tests passed | L3 |
 | Memory | Two bounded Markdown files (`MEMORY.md` 2,200 characters, `USER.md` 1,375), injected as a frozen snapshot at session start; writes are scanned for injection patterns. Tests: 62 passed, 3 failed, 1 skipped on Windows (cause not diagnosed) | L3 |
 | External memory providers | An abstract `MemoryProvider`, one active at a time. No concrete provider was found in `plugins/memory/` at this commit | L2 |
@@ -214,7 +214,7 @@ Hermes shows the opposite style: one integrated product owning loop, state, memo
 | Local trace browsing | console spans | Phoenix | Moderate, cheap |
 | Long-term memory | none | Hindsight, Mem0 | Large |
 | Context compression | none | LangGraph and Pydantic AI native hooks first `[K]`; Hermes as reference | Moderate |
-| Repeated-call detection | none in either framework | Hermes `repetition_guard` as reference | Learning |
+| Repeated-call detection | none by default in either framework | Hermes `repetition_guard` as reference | Learning |
 | Session search | none | Hermes (SQLite FTS5) as reference | Learning |
 | Skill format and lifecycle | none | Agent Skills spec; Hermes curator and Beacon review flow as reference | Learning |
 | Durable approval | application code | none better | none |

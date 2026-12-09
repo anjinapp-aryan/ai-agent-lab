@@ -31,7 +31,7 @@ uv run python phase-02/exp_batch4.py live       # batching/dependency/concurrent
 uv run python phase-02/exp_batch5.py [mechanics wire choice security]   # Batch 5, offline
 uv run python phase-02/exp_batch5.py live [5.3 5.16 ...] | ablation      # Batch 5 live (Groq quota; MODEL_NAME=openai/gpt-oss-20b was used)
 uv run pytest tests/phase_02                    # 236 offline regression tests (+4 live)
-uv run pytest                                   # everything (Phase 1 live tests use Groq quota)
+uv run pytest                                   # everything offline; live tests need --run-live
 ```
 Results JSON: `phase-02/results/batch1.json` (git-ignored).
 
@@ -50,7 +50,7 @@ Documents: [authorization.md](authorization.md) · [tool-output-security.md](too
 Documents: [concurrency.md](concurrency.md) · [race-conditions.md](race-conditions.md) · [partial-failure.md](partial-failure.md).
 - Concurrency is an execution property: both frameworks overlap batched tools (threads for sync, one loop for async), deliver results in call order, and do nothing for shared state, duplicates, rollback, dependencies or identity isolation.
 - Races were reproduced without any framework (3/100), under both frameworks (3–5/100), and under asyncio with an `await` in the critical section (1/100); stdlib locks fix them; sequential execution only hides them.
-- Failure/cancel: async siblings are cancelled, sync siblings always finish and commit, sometimes after the run has returned.
+- Failure/cancel: async siblings are cancelled, sync siblings that have started finish and commit, sometimes after the run has returned; one not yet started can be dropped (Phase 5 correction of "always").
 - The live model never batched independent calls and always respected dependencies by taking turns.
 - Unexpected: a shared Pydantic AI `Agent(max_concurrency=1)` deadlocked across threads calling `run_sync` (`phase-02/repro_pa_max_concurrency.py`).
 - Limits: local simulation only (no DB/multi-process), one model, N=5; timestamps before Batch 4 have ~16 ms resolution. Next: Batch 5 (tool selection), only after review.

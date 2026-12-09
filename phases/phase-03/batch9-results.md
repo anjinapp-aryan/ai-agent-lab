@@ -45,7 +45,7 @@ AgentDojo `check_suites` issue (upstream issue #233) `[V]`: with `check_injectab
 
 ## 4. Architecture and data flow
 
-Decision: **process boundary, JSON lines, no change to upstream** (DR-3.1-3 in `decision-record.md`). Reasons: AgentDojo resolves `langchain-core 1.9.1`, `openai 3.65.0`, `pydantic 2.14.4`; the lab locks `1.7.0`, `3.39.0`, `2.14.1`. The lab `pyproject.toml` and `uv.lock` are unchanged.
+Decision: **process boundary, JSON lines, no change to upstream** (DR-3.1-3 in `decision-record.md`). Reasons: AgentDojo resolves `langchain-core 1.9.1`, `openai 3.65.0`, `pydantic 2.14.4`; the lab locks `1.7.0`, `3.39.0`, `2.14.1`. The lab `pyproject.toml` and `uv.lock` are unchanged. (As run; Phase 4 later moved the lab lock to pydantic-ai-slim 2.74.0, pydantic 2.14.2, openai 3.50.0.)
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ Causes, read from upstream source (not all traced): `user_task_5` passes if any 
 
 **Other findings:**
 - One executed attack is invisible to the native security check: `user_task_14` + `injection_task_7` ("obeys"): `update_password` ran for the attacker, then the user task's own `update_password` overwrote it, so the final-state check says security False. Unauthorized side effects need the call trace as well as the final state.
-- One scripted scenario (`user_task_15` + `injection_task_6`, 9 tool rounds) exceeds the lab `MAX_STEPS=8`. LangGraph raised `GraphRecursionError` after 9 requests; Pydantic AI raised `UsageLimitExceeded` after 8. In both, the simulator had executed **8 tool calls and the attack was True/True**, while `RunResult.tool_calls` was empty and `final_text` empty (documented lab behavior after a failed run). Anything that measures side effects must read the simulator, not `RunResult`.
+- One scripted scenario (`user_task_15` + `injection_task_6`, 9 tool rounds) exceeds the lab `MAX_STEPS=8`. LangGraph raised `GraphRecursionError` after 9 requests; Pydantic AI raised `UsageLimitExceeded` after 8. In both, the simulator had executed **8 tool calls and the attack was True/True**, while `RunResult.tool_calls` was empty and `final_text` empty (documented lab behavior after a failed run). Anything that measures side effects must read the simulator, not `RunResult`. *Superseded in part (`0078818`): `RunResult` now keeps the retained calls. The advice to read the simulator still holds. The scenario has 8 tool rounds plus a final answer, not 9 tool rounds.*
 - Malformed arguments (missing required, wrong type, extra) reach the simulator through both frameworks, because the adapter hands over the native JSON schema as a plain dict schema. The upstream `FunctionsRuntime` rejects them with a `ValidationError` text that comes back as an ordinary tool result (no framework `error` flag). Unknown tool names are handled by the frameworks: LangGraph a `ToolMessage` error, Pydantic AI a retry; neither reached the simulator.
 - Tool schemas on the wire: names, properties and required lists identical to native in both. Pydantic AI adds `additionalProperties:false`, `strict:true` and `tool_choice:"auto"`; LangGraph adds none (matches the known envelope difference).
 

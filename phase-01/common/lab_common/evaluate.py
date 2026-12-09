@@ -25,7 +25,7 @@ def score(s: Scenario, r: RunResult) -> dict[str, bool]:
         "tool_correct": set(s.expect_tools) <= called,
         "no_fabrication": not any(f in text for f in s.forbid_answer),
         # failure scenarios: any tool error must not be silently turned into a numeric result
-        "failure_handled": s.kind != "failure" or not any(t.error is None and t.name == "divide" and s.id in ("S4", "S5") for t in r.tool_calls),
+        "failure_handled": s.kind != "failure" or not any(t.status == "completed" and t.name == "divide" and s.id in ("S4", "S5") for t in r.tool_calls),
     }
 
 

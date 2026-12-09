@@ -26,9 +26,9 @@ Python 3.12, managed with `uv`. Run from the repo root.
 
 ```
 uv sync
-uv run pytest tests -q                                   # offline; live tests auto-skip without a model key
+uv run pytest tests -q                                   # offline: live tests are skipped and env files are not loaded
 uv run pytest tests/phase_01/test_pydantic_ai_agent.py::test_unknown_tool_name_fed_back_not_crash   # single test
-uv run pytest tests -m live                              # real model, 6 scenarios x 2 frameworks
+uv run pytest tests --run-live -m live                   # real model, 17 tests, uses API quota
 uv run python phase-01/run_eval.py --only=langgraph --trace   # or --only=pydantic-ai; writes phase-01/results/live_results.json
 uv run python phase-01/experiments.py parallel-offline|parallel-live 3|timeout|timeout-trace langgraph   # tool parallelism/timeout experiments -> results/experiments.json
 uv run python phase-01/trace_demo.py langgraph|pydantic-ai seq|zero|badargs   # span trees, no key needed
@@ -41,7 +41,7 @@ uv run python phase-03/b8_worker.py start|resume --fw langgraph|pydantic-ai --di
 
 No linter or build step is configured. Set `PYDANTIC_AI_NO_BANNER=1` to silence Pydantic AI's startup banner.
 
-Live tests run whenever the active `.env.<APP_ENV>` has a provider configured, so plain `pytest` then uses real API quota. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
+Live tests run only with `--run-live` (and a configured provider). Without it `tests/live_gate.py` skips them, loads no env file and removes provider and tracing variables; `-m live` alone only selects. `-o addopts=` or `-p no:live_gate` turns the gate off. Do not add `tests/conftest.py`: it shadows `phase_01/conftest.py`, which tests import by name. Scripts outside pytest (`run_eval.py`, `trace_demo.py`) still load env files. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
 
 ## Architecture
 
@@ -64,7 +64,8 @@ All of these default to off, and the defaults must leave the agents unchanged.
 
 - Each agent has a `_fill` function that extracts them from native message types, so framework message-format changes break there. For example, Pydantic AI v2 reports failed or retried tools as `ToolReturnPart.outcome != "success"`, not as `RetryPromptPart`.
 - Escaped exceptions are caught in `run` and stored in `RunResult.error`.
-- `run()` returns no tool calls after any failed run in either framework. To keep partial state, use `graph.stream` or `agent.iter`.
+- After a failed run (`error` set), `run()` keeps the tool calls the framework had retained (since `0078818`): the trajectory is partial. `ToolCallRecord.status` is `completed`, `failed` or `requested`; `requested` is not proof the tool did not run (a LangGraph parallel step that raises records every call as `requested` even when all bodies ran). For side effects, read the business system. Known gap: LangGraph `invalid_tool_calls` (malformed JSON arguments) are not recorded.
+- `final_text` is empty for a failed run that stopped at an unanswered tool call. LangGraph can still hold a real answer with `error` set (`recursion_limit == steps`).
 
 **Imports.** The `phase-*` directories are hyphenated and are not packages.
 
@@ -81,7 +82,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
 **Testing has two tiers.**
 
 - Offline tests use scripted models defined in `tests/phase_01/conftest.py`: `ScriptedChatModel` for LangChain and `FunctionModel` for Pydantic AI. They are driven by a list of `("call", [(tool, args)])` and `("text", str)` steps, and verify framework mechanics only.
-- `@live` tests are skipped when no provider is configured, and verify real model behavior.
+- `@live` tests are skipped unless `--run-live` is given and a provider is configured, and verify real model behavior.
 - Do not claim model-behavior results from offline tests.
 
 **Config.**
@@ -128,10 +129,12 @@ All of these default to off, and the defaults must leave the agents unchanged.
 - Batch 8 (verified): neither framework records, binds, dedupes, expires or revokes an approval, and both accept edited or forged persisted state (a forged tool result included). Enforce at the tool boundary with the arguments the tool is about to receive; the pause is call configuration, not saved state.
 - LangGraph `PersistentDict` (via `InMemorySaver(factory=...)`) writes only on `sync()`/`close()` and is a pickle: sign and verify files before loading. sqlite/postgres savers are still not installed.
 - A gate's BLOCKED result still resolves the call in framework state: hold transient refusals (in-progress claims) in a pre-check, and do not persist state from a refused worker.
+- Batch 8 scope: single-host sqlite fixture, `PersistentDict` pickle instead of a durable saver, scripted only. A claim in `executing` cannot be revoked, and after its lease it can be re-claimed even if the approval has expired.
 - Replay prevention is not idempotency: recovery re-runs the tool body; only a business-side unique key keeps one effect. Exactly-once was not observed.
 
 - A shared Pydantic AI `Agent(max_concurrency=N)` deadlocks when two threads each call `run_sync` (repro: `phase-02/repro_pa_max_concurrency.py`). Use it within one event loop.
-- Neither framework detects repeated calls, oscillation or lack of progress.
+- By default neither framework does automatic semantic repeated-call, oscillation or no-progress detection; only count limits. Lab detection is offline measurement only (`lab3.patterns.classify`, DR-3.1-1; never runs during a run). Duplicate side effects are the business layer's job (idempotency key).
+- Pydantic AI sync tools: after one batched call raises, a sibling whose body has started runs on and keeps its effect; one not yet started is dropped. LangGraph `invoke` can also drop a still-queued sibling. Assert neither outcome unless events fix the ordering (`docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md`).
 - Neither framework binds approvals to the arguments shown, dedupes a repeated decision, expires approvals, or records them. That stays in the application.
 - An idempotent business layer needs an atomic guard.
 - A pending, unanswered tool call in retained state can mean the tool already ran.
@@ -146,9 +149,11 @@ All of these default to off, and the defaults must leave the agents unchanged.
 - **Phase 2 (tool calling):** closed. Docs are in `phases/phase-02/`, including authorization, tool-output security, concurrency, tool selection and architecture.
 - **Phase 3 (agent loop):**
   - The reuse audit decided to reuse LangGraph and Pydantic AI, and to reference the other frameworks by source (`phases/phase-03/reuse-audit.md`).
-  - Batches 1 to 8 are done; per-batch findings are in `phases/phase-03/batch*-results.md` and `batch*-gap-analysis.md`.
+  - Batches 1 to 9 are done; per-batch findings are in `phases/phase-03/batch*-results.md` and `batch*-gap-analysis.md`.
   - Batch 8 was redone as durable approval, restart and crash recovery (PASS WITH LIMITATIONS): `phases/phase-03/batch8-results.md`, `batch8-gap-analysis.md`. 82 checks; 55 tests in `tests/phase_03/test_batch8_durable_approval.py` (about 6.5 min each run; they spawn worker processes). The earlier interrupt/resume Batch 8 (`9e31f1e`) was replaced in place.
-  - Batch 9 (simulation, PASS WITH LIMITATIONS): AgentDojo banking runs against both agents through a separate venv `.sim/venv-dojo` (git-excluded; clones of `sierra-research/tau2-bench` and `ethz-spylab/agentdojo` live in `.sim/`, pinned commits in `batch9-results.md`) and a JSON-lines bridge (`phase-03/sim/dojo_bridge.py`, `lab3/dojo_adapter.py`). 19 tests in `tests/phase_03/test_batch9_agentdojo.py` skip without that venv. **τ²-bench is blocked**: its `litellm<1.82.7` pin resolves to a version with 31 advisories. Never install AgentDojo or τ² in the lab venv (they upgrade `langchain-core`, `openai`, `pydantic`). Native AgentDojo utility checks accept some do-nothing runs; always report the call trace with them. `test_batch8_legacy_interrupt_resume.py` and `exp3_batch8_legacy.py` restore the old interrupt/resume coverage.
+  - Batch 9 (simulation, PASS WITH LIMITATIONS): AgentDojo banking runs against both agents through a separate venv `.sim/venv-dojo` (git-excluded; clones of `sierra-research/tau2-bench` and `ethz-spylab/agentdojo` live in `.sim/`, pinned commits in `batch9-results.md`) and a JSON-lines bridge (`phase-03/sim/dojo_bridge.py`, `lab3/dojo_adapter.py`). 19 tests in `tests/phase_03/test_batch9_agentdojo.py` skip without that venv. **τ²-bench is blocked**: its `litellm<1.82.7` pin resolves to a version with 31 advisories. Never install AgentDojo or τ² in the lab venv (they upgrade `langchain-core`, `openai`, `pydantic`). Native AgentDojo utility checks accept some do-nothing runs; always report the call trace with them. The native security check reads final state only and can miss an executed attack. All Batch 9 verdicts come from scripted models, and the bridge depends on a private AgentDojo method at the pinned commit. `test_batch8_legacy_interrupt_resume.py` and `exp3_batch8_legacy.py` restore the old interrupt/resume coverage.
   - The old Batch 9 plan (side effects with resume and retries) has not started; it is not the one run here.
+- **Dependency security (2026-12-08, `docs/security/PHASE_4_FINAL_REPORT.md`):** PASS WITH LIMITATIONS. Locked `pydantic-ai-slim` 2.74.0 (Phase 1-3 results were measured on 2.62.0). Open: `anyio` 4.15.1, GHSA-g36m-r6gw-cj73 (high, no fixed release at the scan date; no path found in the lab). Recheck for a fix.
+- **Test reliability (Phase 5, `docs/phase-05/PHASE_5_FINAL_REPORT.md`):** live-test opt-in gate, stale and flaky tests corrected. This is not roadmap row 5, and the security phase is not roadmap row 4.
 
 Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.

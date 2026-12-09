@@ -193,7 +193,8 @@ def app_run(fw, script, tools, **kw):
     model = e3.b1.MODELS[fw](traj, transport=t)
     run = lg_agent.run if fw == "langgraph" else pa_agent.run
     r = run(Q, model, tools=[traced(x, traj) for x in tools], **kw)
-    return {"run_error": (r.error or "")[:110], "tool_calls_recorded": len(r.tool_calls), "final_text": r.final_text, "llm_calls": r.llm_calls}
+    return {"run_error": (r.error or "")[:110], "tool_calls_recorded": len(r.tool_calls), "final_text": r.final_text, "llm_calls": r.llm_calls,
+            "tool_calls": [(x.name, x.call_id, x.status, x.result, x.error) for x in r.tool_calls]}
 
 
 def exhaustion():

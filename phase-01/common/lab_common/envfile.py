@@ -24,7 +24,8 @@ def current_env() -> str:
 def load_env() -> str:
     """Load env files for APP_ENV; returns the environment name."""
     env = current_env()
-    load_dotenv(REPO_ROOT / f".env.{env}", override=False)
-    load_dotenv(REPO_ROOT / ".env", override=False)
+    if os.environ.get("LAB_NO_ENV_FILES") != "1":  # set by tests/live_gate.py for offline test runs
+        load_dotenv(REPO_ROOT / f".env.{env}", override=False)
+        load_dotenv(REPO_ROOT / ".env", override=False)
     os.environ["APP_ENV"] = env
     return env

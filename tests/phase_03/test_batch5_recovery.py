@@ -170,10 +170,30 @@ def test_exhaustion_kinds(exhaustion_rows):
     assert exhaustion_rows["E4"]["stopped_by"] == "RuntimeError" and exhaustion_rows["E4"]["tool_executions_failed"] == 1
 
 
-def test_the_phase1_application_level_run_returns_no_tool_calls_after_any_failed_run(exhaustion_rows):
-    for key in ("E1", "E2", "E3", "E4"):
-        a = exhaustion_rows[key]["application_run"]
-        assert a["run_error"] and a["tool_calls_recorded"] == 0 and a["final_text"] == "" and a["llm_calls"] == 0
+EXPECTED_APPLICATION_RUN = {   # case -> (error type, llm_calls, [(tool, call_id, status)])
+    "E1": ("GraphRecursionError", 3, [("step_a", "call_1_0", "completed"), ("step_b", "call_2_0", "failed"), ("step_b", "call_3_0", "failed")]),
+    "E2": ("ModelRetry", 2, [("step_a", "call_1_0", "completed"), ("step_b", "call_2_0", "requested")]),
+    "E3": ("UnexpectedModelBehavior", 3, [("step_a", "call_1_0", "completed"), ("step_b", "call_2_0", "failed"), ("step_b", "call_3_0", "requested")]),
+    "E4": ("RuntimeError", 2, [("step_a", "call_1_0", "completed"), ("step_b", "call_2_0", "requested")]),
+}
+
+
+@pytest.mark.parametrize("key", sorted(EXPECTED_APPLICATION_RUN))
+def test_the_phase1_application_level_run_keeps_the_partial_trajectory_of_a_failed_run(exhaustion_rows, key):
+    error_type, llm_calls, expected = EXPECTED_APPLICATION_RUN[key]
+    row = exhaustion_rows[key]
+    a = row["application_run"]
+    assert a["run_error"].startswith(error_type + ":") and a["final_text"] == "" and a["llm_calls"] == llm_calls
+    assert [c[:3] for c in a["tool_calls"]] == expected and a["tool_calls_recorded"] == len(expected)
+    for name, _, status, result, error in a["tool_calls"]:
+        if status == "completed":
+            assert result == "step_a succeeded (execution 1)" and error is None
+        elif status == "failed":
+            assert result is None and "Temporary failure" in error
+        else:                                                              # no answer retained: neither a result nor an error is invented
+            assert result is None and error is None
+    # tool bodies actually run; where a call is only `requested` (E2-E4) the body ran anyway: the label is not proof of non-execution
+    assert row["tool_executions"] == {"E1": 3, "E2": 4, "E3": 3, "E4": 2}[key]
 
 
 def test_committed_side_effects_are_missing_from_or_under_reported_by_retained_state(exhaustion_rows):

@@ -16,7 +16,7 @@ uv sync
 ## Run (agent path)
 ```
 uv run python .claude/skills/run-ai-agent-lab/driver.py quick   # ~15 s, 4 entry points, PASS/FAIL lines
-uv run python .claude/skills/run-ai-agent-lab/driver.py full    # + pytest tests -m "not live" (~4 min, 577 passed)
+uv run python .claude/skills/run-ai-agent-lab/driver.py full    # + pytest tests -m "not live" (~11 min; for current counts see `docs/phase-05/PHASE_5_FINAL_REPORT.md`)
 ```
 Individual entry points (all verified, no key):
 ```
@@ -28,7 +28,7 @@ uv run pytest tests/phase_01/test_pydantic_ai_agent.py::test_unknown_tool_name_f
 ```
 
 ## Live path (uses real API quota)
-Needs `MODEL_PROVIDER`/`MODEL_NAME`/`API_KEY` in `.env.local`. `uv run python phase-01/run_eval.py --only=langgraph --trace`. Not exercised in this skill; plain `pytest tests` also runs live tests when a key exists, so use `-m "not live"` to stay offline.
+Needs `MODEL_PROVIDER`/`MODEL_NAME`/`API_KEY` in `.env.local`. `uv run python phase-01/run_eval.py --only=langgraph --trace`. Not exercised in this skill; plain `pytest tests` also runs live tests when a key exists, so use `-m "not live"` to stay offline. (Superseded in Phase 5: plain `pytest` is offline; live tests need `--run-live`.)
 
 ## Gotchas
 - Set `PYTHONIOENCODING=utf-8` (driver does) or Windows cp1252 breaks on model-reply characters.

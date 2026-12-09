@@ -1,6 +1,6 @@
 # Phase 3 — Agent Loop / ReAct Execution
 
-Status: **3.0 reuse audit done — GO WITH LIMITATIONS.** Phase 3.1 in progress: **Batches 1 (trace), 2 (natural termination), 3 (limits, retries, loop budget), 4 (repetition, oscillation, no progress), 5 (retry and failure recovery), 6 (timeout, cancellation, token limits) 7 (manual stepping, [batch7-results.md](batch7-results.md)) and 8 (durable human-in-the-loop approval, checkpointing and recovery, [batch8-results.md](batch8-results.md): PASS WITH LIMITATIONS) done**; **Batch 9 (AgentDojo banking against both agents, τ²-bench blocked at the dependency gate, [batch9-results.md](batch9-results.md): PASS WITH LIMITATIONS) done**. Batch 10 not started. Work since the last commit stays uncommitted until the Phase 3.1 gate.
+Status: **3.0 reuse audit done — GO WITH LIMITATIONS.** Phase 3.1 in progress: **Batches 1 (trace), 2 (natural termination), 3 (limits, retries, loop budget), 4 (repetition, oscillation, no progress), 5 (retry and failure recovery), 6 (timeout, cancellation, token limits) 7 (manual stepping, [batch7-results.md](batch7-results.md)) and 8 (durable human-in-the-loop approval, checkpointing and recovery, [batch8-results.md](batch8-results.md): PASS WITH LIMITATIONS) done**; **Batch 9 (AgentDojo banking against both agents, τ²-bench blocked at the dependency gate, [batch9-results.md](batch9-results.md): PASS WITH LIMITATIONS) done**. Batch 10 not started. Work since the last commit stays uncommitted until the Phase 3.1 gate. (Superseded: the batch work is committed.)
 
 | Document | Content |
 |---|---|
@@ -19,7 +19,7 @@ Status: **3.0 reuse audit done — GO WITH LIMITATIONS.** Phase 3.1 in progress:
 - **All of them reduce to the same five operations:** call the model; finish if there are no tool calls; execute the calls; append the results; check external stop conditions.
 - **The model decides continuation and natural termination.** Everything else that stops a loop is a framework counter or an application decision.
 - **Iteration-cap defaults span 10 to 10007 for the same concept.** LangGraph 1.2.18's default `recursion_limit` is 10007 (source), not the "25" remembered from older versions.
-- **No framework detects repeated calls, oscillation or lack of progress.** Only count caps exist.
+- **No audited framework detects repeated calls, oscillation or lack of progress by default** (Phase 3.0, versions of that date). Only count caps were found. Batch 4 added offline labels only (`lab3/patterns.py`); duplicate effects need business-layer idempotency.
 - **Decision:** REUSE LangGraph + Pydantic AI (already installed; no new dependency); REFERENCE the rest by source reading. Build nothing but fixtures and, if justified, a measurement-only trajectory checker.
 
 ## Phase 3.1 recommendation (what to study next, not started)

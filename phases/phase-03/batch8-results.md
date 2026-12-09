@@ -12,7 +12,7 @@ Limitations that keep it from a plain PASS:
 - A model-visible BLOCKED result still resolves the call in framework state (section 8).
 - No live model run; model behavior after a BLOCKED result is unmeasured.
 
-Versions: LangGraph 1.2.18, langgraph-checkpoint 4.3.1, Pydantic AI 2.62.0 (pydantic 2.14.1, langchain-core 1.7.0), Python 3.12.10, Windows 11. No dependency added.
+Versions: LangGraph 1.2.18, langgraph-checkpoint 4.3.1, Pydantic AI 2.62.0 (pydantic 2.14.1, langchain-core 1.7.0), Python 3.12.10, Windows 11. No dependency added. Later upgrade: Pydantic AI 2.74.0, pydantic 2.14.2; Phase 4 re-ran the Batch 8 tests (55/55 and 39/39).
 
 ## 2. Commands
 ```

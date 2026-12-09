@@ -91,7 +91,7 @@
 | Is result order guaranteed? | Model sees call order; completion order differs. |
 | Can shared state race / does async help? | Yes / no (only between suspension points). |
 | Who prevents duplicate effects under concurrency? | An atomic business/data guard; sequential execution only hides the race. |
-| What happens to siblings on failure / cancel? | Sync siblings always finish and commit; async siblings are cancelled when the failure escapes. |
+| What happens to siblings on failure / cancel? | Sync siblings that have started finish and commit, unstarted ones can be dropped (Phase 5 correction); async siblings are cancelled when the failure escapes. |
 | Who enforces dependency order? | The model's turn-taking or the application; never the framework. |
 | Can identity leak across concurrent requests? | Yes with global/shared identity; no with per-request or framework per-call context. |
 
@@ -107,7 +107,7 @@
 
 ## Surprises (Expected ≠ Actual)
 1. Windows `time.monotonic()` (~15.6 ms ticks) made start order look like completion order until switched to `perf_counter()`.
-2. Pydantic AI `run_sync` returned in ~9 ms after a sibling failure while the other sync tools committed effects later.
+2. Pydantic AI `run_sync` returned in ~9 ms after a sibling failure while the other sync tools committed effects later. Superseded for Pydantic AI sync tools (Phase 5): a started sibling runs on, an unstarted one is dropped (`docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md`).
 3. Escaping failures cancel async siblings in both frameworks.
 4. A shared `Agent(max_concurrency=1)` deadlocked across threads calling `run_sync`.
 5. LangGraph `invoke` turns async-only tools into silent error messages.

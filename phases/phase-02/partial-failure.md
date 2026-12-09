@@ -1,8 +1,8 @@
 # Partial Failure and Cancellation (Experiments 4.12, 4.13, 4.17)
 
 ## Answers
-12. **What happens when one concurrent tool fails?** It depends on how the failure surfaces. Model-visible (LangGraph default handler, Pydantic AI `ModelRetry`): all three results reach the model and it can recover. Escaping exception: the run ends and the model sees nothing; LangGraph `invoke` waits ~620 ms for siblings before raising, Pydantic AI `run_sync` returns after ~9 ms while siblings keep running.
-13. **Are other tools cancelled?** Async siblings: yes, when the exception escapes (both frameworks). Sync siblings: never; they finish and commit their side effects, even after the run has already returned (Pydantic AI `run_sync`).
+12. **What happens when one concurrent tool fails?** It depends on how the failure surfaces. Model-visible (LangGraph default handler, Pydantic AI `ModelRetry`): all three results reach the model and it can recover. Escaping exception: the run ends and the model sees nothing; LangGraph `invoke` waits ~620 ms for siblings before raising, Pydantic AI `run_sync` returns after ~9 ms while started siblings keep running.
+13. **Are other tools cancelled?** Async siblings: yes, when the exception escapes (both frameworks). Sync siblings: a body that has started is never stopped and can commit after the run has returned; one not yet started can be dropped (Pydantic AI `run_sync`; Phase 5 correction).
 14. **Can successful side effects be rolled back?** Not by either framework; nothing was compensated in any case. Partial success, partial failure and rollback are three separate concerns; only the first two are ever reported, and rollback/compensation is application work.
 
 ## Cancellation (4.17)

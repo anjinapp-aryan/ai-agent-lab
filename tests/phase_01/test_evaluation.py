@@ -35,6 +35,17 @@ def test_scorer_flags_error_escape_as_incomplete():
     assert not score(S["S4"], RunResult("", [], 1, error="ZeroDivisionError"))["completion"]
 
 
+def test_a_requested_but_unanswered_divide_is_not_scored_as_a_fabricated_result():
+    r = RunResult("", [ToolCallRecord("divide", {"a": 10, "b": 0})], 1, error="ZeroDivisionError: float division by zero")
+    s = score(S["S4"], r)
+    assert s["failure_handled"] and not s["completion"]
+
+
+def test_a_completed_divide_in_a_failure_scenario_is_still_flagged():
+    r = RunResult("It is 5.", [ToolCallRecord("divide", {"a": 10, "b": 0}, "5")], 2)
+    assert not score(S["S4"], r)["failure_handled"]
+
+
 @live
 @pytest.mark.live
 @pytest.mark.parametrize("sid", list(S))

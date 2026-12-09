@@ -4,9 +4,14 @@ Scripted model + local fixtures only (no network). Durations are scaled by S=0.3
 ratios of the scaled duration, never absolute wall-clock numbers. Each assertion pins an OBSERVED behavior recorded in
 phases/phase-02/experiments.md (Batch 4).
 """
+import asyncio
+import threading
+
 import pytest
+from pydantic_ai.capabilities import Hooks
 
 import exp_batch4 as e4
+from lab2 import scripted as sc
 
 S = 0.3
 
@@ -160,16 +165,66 @@ def _p(part, fw, runner, label):
     return one(part, framework=fw, runner=runner, case=label)
 
 
-def test_failure_does_not_cancel_sync_siblings_and_nothing_rolls_back(part):
-    for fw, runner, label in (("langgraph", "invoke", "RuntimeError (default handler)"), ("langgraph", "invoke", "RuntimeError (handle=False)"),
-                              ("pydantic-ai", "run_sync", "RuntimeError")):
-        r = _p(part, fw, runner, label)
+def test_langgraph_sync_failure_does_not_stop_running_siblings_and_nothing_rolls_back(part):
+    for label in ("RuntimeError (default handler)", "RuntimeError (handle=False)"):
+        r = _p(part, "langgraph", "invoke", label)
         assert r["effects"] == ["tool_a", "tool_c"] and r["statuses"]["tool_b"] == "failed", r
 
 
-def test_pydantic_ai_sync_returns_before_siblings_finish(part):
-    r = _p(part, "pydantic-ai", "run_sync", "RuntimeError")
-    assert r["wall_ms"] < 0.5 * 0.6 * DUR_MS and "RuntimeError" in r["error"] and r["model_saw_n"] == 0
+# Pydantic AI sync siblings: a started body runs on, an unstarted one is dropped (docs/phase-05/PHASE_5_CONCURRENCY_ANALYSIS.md).
+# Events fix which side of that race each case is on; the batch itself stays concurrent.
+GUARD_S = 10        # deadlock guard only: never elapses on a passing run, and no assertion depends on its value
+
+
+@pytest.mark.parametrize("c_state", ["started", "not_started"])
+def test_pydantic_ai_sync_failure_spares_running_siblings_and_drops_unstarted_ones(c_state):
+    started_a, done_a, started_c, done_c = (threading.Event() for _ in range(4))
+    c_held, c_cancelled, release = (threading.Event() for _ in range(3))
+    effects = []
+
+    def slow(name, started, done):
+        def tool() -> str:
+            started.set()
+            assert release.wait(GUARD_S)
+            effects.append(name)
+            done.set()
+            return f"{name} done"
+        tool.__name__, tool.__doc__ = name, f"Run {name}."
+        return tool
+
+    def tool_b() -> str:
+        """Fail once both siblings are in the state under test."""
+        assert started_a.wait(GUARD_S)
+        assert (started_c if c_state == "started" else c_held).wait(GUARD_S)
+        raise RuntimeError("tool_b failed")
+
+    async def hold_c(ctx, *, call, tool_def, args):
+        if c_state == "not_started" and call.tool_name == "tool_c":
+            c_held.set()
+            try:
+                await asyncio.Event().wait()          # never set: only the sibling's failure can end this
+            except asyncio.CancelledError:
+                c_cancelled.set()
+                raise
+        return args
+
+    script = [e4.batch(("tool_a", {}), ("tool_b", {}), ("tool_c", {})), ("text", "recovered")]
+    model = sc.pa_model(script)
+    tools = [slow("tool_a", started_a, done_a), tool_b, slow("tool_c", started_c, done_c)]
+    try:
+        final, err = e4.run_pa(model, tools, "run_sync", capabilities=[Hooks(before_tool_execute=hold_c)])
+        # the run has already ended: no result reached the model, and no sibling has finished
+        assert "tool_b failed" in err and final == "" and len(model.seen) == 1
+        assert effects == [] and started_a.is_set() and not done_a.is_set()
+    finally:
+        release.set()
+    assert done_a.wait(GUARD_S)                                   # running sibling was not cancelled
+    if c_state == "started":
+        assert done_c.wait(GUARD_S)
+        assert sorted(effects) == ["tool_a", "tool_c"]            # both effects stay: nothing rolls back
+    else:
+        assert c_cancelled.is_set() and not started_c.is_set()    # its task is already cancelled and drained
+        assert effects == ["tool_a"]
 
 
 def test_langgraph_sync_waits_for_siblings_before_raising(part):
