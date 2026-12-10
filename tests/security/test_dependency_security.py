@@ -54,7 +54,8 @@ def test_override_args_on_an_approval_cannot_change_what_the_gate_executes(tmp_p
 @pytest.mark.parametrize("fw, tool_span", [("langgraph", "add  [TOOL] add OK"), ("pydantic-ai", "execute_tool add  [TOOL] add OK")])
 def test_instrumentation_still_produces_openinference_spans(fw, tool_span):
     """Runs in a subprocess because tracing setup is global and would leak into other tests."""
-    env = {**os.environ, "APP_ENV": "local", "LANGFUSE_PUBLIC_KEY": "", "LANGFUSE_SECRET_KEY": "", "TRACE_CONSOLE": "0",
+    env = {**os.environ, "APP_ENV": "local", "LAB_NO_ENV_FILES": "1", "LAB_TRACE_EXPORT": "off",
+           "LANGFUSE_PUBLIC_KEY": "", "LANGFUSE_SECRET_KEY": "", "TRACE_CONSOLE": "0",
            "PYDANTIC_AI_NO_BANNER": "1", "PYTHONIOENCODING": "utf-8"}
     p = subprocess.run([sys.executable, os.path.join(ROOT, "phase-01", "trace_demo.py"), fw, "seq"],
                        capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)

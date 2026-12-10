@@ -4,7 +4,7 @@ No model key needed. Each step is a real entry point of the lab, not pytest.
 """
 import os, subprocess, sys, time
 
-env = {**os.environ, "PYDANTIC_AI_NO_BANNER": "1", "PYTHONIOENCODING": "utf-8", "LAB_NO_ENV_FILES": "1"}
+env = {**os.environ, "PYDANTIC_AI_NO_BANNER": "1", "PYTHONIOENCODING": "utf-8", "LAB_NO_ENV_FILES": "1", "LAB_TRACE_EXPORT": "off"}
 STEPS = [
     ("langgraph trace tree", ["phase-01/trace_demo.py", "langgraph", "seq"], "traces: 1"),
     ("pydantic-ai bad-args trace", ["phase-01/trace_demo.py", "pydantic-ai", "badargs"], "ERROR"),

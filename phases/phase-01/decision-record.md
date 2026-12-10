@@ -6,6 +6,7 @@ User supplied Gemini, OpenRouter, Ollama Cloud, Groq keys. All expose OpenAI-com
 
 ## D2 — Tracing: Langfuse Cloud Hobby via OTel + OpenInference (REUSE; user decision)
 Not self-hosted; no Docker. Spans exported OTLP/HTTP to `<host>/api/public/otel/v1/traces` with Basic auth `public:secret` `[K]` (verify against Langfuse docs on first run). Instrumentation: `openinference-instrumentation-langchain` 0.1.80 (Apache-2.0) for LangGraph; `openinference-instrumentation-pydantic-ai` 0.1.30 (Apache-2.0) + Pydantic AI's native `Agent.instrument_all()` for Pydantic AI. Langfuse core is MIT with separately licensed `ee/` (Phase 0); using the hosted service, no code reuse. Hobby-plan limits/retention not verified. Data (prompts, outputs) leaves the machine: don't put secrets in prompts.
+**Amended in Phase 6 (`phases/phase-06/decision-record.md`):** Langfuse export is no longer implied by having keys. It needs `LAB_TRACE_EXPORT=external` and `LAB_TRACE_ALLOW_EXTERNAL=1` in the real environment, and every span passes through a redactor.
 **Separate decision — app deployment (Vercel/Render):** nothing in Phase 1 needs a deployed app (CLI scripts). Deployment deferred; revisit when an API surface exists.
 
 ## D3 — Evaluation: pytest + small scorer (REUSE/COMPOSE)

@@ -24,6 +24,9 @@ class RunResult:
     llm_calls: int = 0
     error: str | None = None    # exception that escaped the framework (agent terminated). Non-None = the trajectory is PARTIAL:
                                 # tool_calls then holds what the framework had retained when the run died (Batch 9.1)
+    invalid_tool_calls: list[dict] = field(default_factory=list)
+    # Malformed tool calls the framework refused to run (LangGraph `invalid_tool_calls`). Never executed, never in tool_calls.
+    # Each entry: {name, id, error, args_len}. Raw arguments are deliberately not kept. Empty by default; scorer ignores it.
 
 
 @dataclass

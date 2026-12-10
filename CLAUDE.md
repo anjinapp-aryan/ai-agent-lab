@@ -41,7 +41,7 @@ uv run python phase-03/b8_worker.py start|resume --fw langgraph|pydantic-ai --di
 
 No linter or build step is configured. Set `PYDANTIC_AI_NO_BANNER=1` to silence Pydantic AI's startup banner.
 
-Live tests run only with `--run-live` (and a configured provider). Without it `tests/live_gate.py` skips them, loads no env file and removes provider and tracing variables; `-m live` alone only selects. `-o addopts=` or `-p no:live_gate` turns the gate off. Do not add `tests/conftest.py`: it shadows `phase_01/conftest.py`, which tests import by name. Scripts outside pytest (`run_eval.py`, `trace_demo.py`) still load env files. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
+Live tests run only with `--run-live` (and a configured provider). Without it `tests/live_gate.py` skips them, loads no env file and removes provider and tracing variables; `-m live` alone only selects. `-o addopts=` or `-p no:live_gate` turns the gate off. Do not add `tests/conftest.py`: it shadows `phase_01/conftest.py`, which tests import by name. Scripts outside pytest (`run_eval.py`, agent `__main__`) still load env files; `trace_demo.py` never does and never exports. Run long experiment groups with `python -u` and a `timeout`, never piped through `grep` in the foreground.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
 
 - Each agent has a `_fill` function that extracts them from native message types, so framework message-format changes break there. For example, Pydantic AI v2 reports failed or retried tools as `ToolReturnPart.outcome != "success"`, not as `RetryPromptPart`.
 - Escaped exceptions are caught in `run` and stored in `RunResult.error`.
-- After a failed run (`error` set), `run()` keeps the tool calls the framework had retained (since `0078818`): the trajectory is partial. `ToolCallRecord.status` is `completed`, `failed` or `requested`; `requested` is not proof the tool did not run (a LangGraph parallel step that raises records every call as `requested` even when all bodies ran). For side effects, read the business system. Known gap: LangGraph `invalid_tool_calls` (malformed JSON arguments) are not recorded.
+- After a failed run (`error` set), `run()` keeps the tool calls the framework had retained (since `0078818`): the trajectory is partial. `ToolCallRecord.status` is `completed`, `failed` or `requested`; `requested` is not proof the tool did not run (a LangGraph parallel step that raises records every call as `requested` even when all bodies ran). For side effects, read the business system. LangGraph `invalid_tool_calls` (malformed JSON arguments) are recorded in `RunResult.invalid_tool_calls` (name, id, error, args length), never executed, never in `tool_calls`.
 - `final_text` is empty for a failed run that stopped at an unanswered tool call. LangGraph can still hold a real answer with `error` set (`recursion_limit == steps`).
 
 **Imports.** The `phase-*` directories are hyphenated and are not packages.
@@ -89,7 +89,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
 
 - `lab_common/envfile.py` loads `.env.<APP_ENV>` (`local` by default, or `dev` or `prod`), then an optional `.env`. A real process environment variable wins.
 - The model comes from `MODEL_PROVIDER`, `MODEL_NAME` and `API_KEY`, plus an optional `BASE_URL`. Both frameworks reach it through OpenAI-compatible endpoints; `config.py` holds the base-URL table.
-- `tracing.py` sends OpenTelemetry and OpenInference spans to Langfuse Cloud over OTLP/HTTP. `APP_ENV=prod` refuses to start tracing without Langfuse keys.
+- `tracing.py` is OFF by default (Phase 6). `LAB_TRACE_EXPORT=off|console|local|external`, read only from the real process environment: env files cannot set `LAB_TRACE_*`, `LANGSMITH_*`, `LANGCHAIN_*`, `OTEL_*`, `OPENINFERENCE_*`, `PHOENIX_*`. `local` accepts only `http://<literal loopback IP>` (Phoenix); `external` (Langfuse) also needs `LAB_TRACE_ALLOW_EXTERNAL=1` and https. Langfuse keys alone never export. Every exporter is wrapped by `redact.RedactingExporter`; `LAB_TRACE_CAPTURE_CONTENT=0` drops prompt and tool content. `obs.traced_run(run_fn, question, framework=, session_id=, experiment_id=)` is an opt-in root span with correlation ids. Never use `""` as a kill switch on Windows: use a non-empty value (`LAB_TRACE_EXPORT=off`).
 - Only `*.example` env files are tracked; real `.env*` files are git-ignored.
 
 **Experiment discipline.**
@@ -155,5 +155,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
   - The old Batch 9 plan (side effects with resume and retries) has not started; it is not the one run here.
 - **Dependency security (2026-12-08, `docs/security/PHASE_4_FINAL_REPORT.md`):** PASS WITH LIMITATIONS. Locked `pydantic-ai-slim` 2.74.0 (Phase 1-3 results were measured on 2.62.0). Open: `anyio` 4.15.1, GHSA-g36m-r6gw-cj73 (high, no fixed release at the scan date; no path found in the lab). Recheck for a fix.
 - **Test reliability (Phase 5, `docs/phase-05/PHASE_5_FINAL_REPORT.md`):** live-test opt-in gate, stale and flaky tests corrected. This is not roadmap row 5, and the security phase is not roadmap row 4.
+
+- **Observability (Phase 6, `docs/phase-06/PHASE_6_FINAL_REPORT.md`):** optional local Phoenix 22.2.0 viewer (`phase-06/phoenix_local.py`, run through `uvx`, never in `uv.lock`, ELv2 so local use only), telemetry export policy and redaction. Tests in `tests/phase_06/`. Decisions: `phases/phase-06/decision-record.md`. Process-global tracing, so traced tests run in subprocesses.
 
 Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.

@@ -13,6 +13,6 @@
 | 7 | Evaluation + observability at depth | Planned |
 | 8 | Browser + coding agents (run existing ones) | Planned |
 
-Note: `docs/security/PHASE_4_*` is a dependency-security phase (2026-12-08), not roadmap row 4. `docs/phase-05/` is a test-reliability phase, not roadmap row 5.
+Note: `docs/security/PHASE_4_*` is a dependency-security phase (2026-12-08), not roadmap row 4. `docs/phase-05/` is a test-reliability phase, not roadmap row 5. `docs/phase-06/` is the observability / Phoenix / telemetry-security phase (not roadmap row 6; the roadmap's evaluation + observability row 7 is untouched by it beyond this local-viewer slice).
 
 Every phase begins with a fresh reuse audit for its capability (re-run `gh api` health checks; versions drift fast).

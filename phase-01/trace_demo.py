@@ -10,6 +10,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for p in ("common", "langgraph-agent", "pydantic-ai-agent", os.path.join("..", "tests", "phase_01")):
     sys.path.insert(0, os.path.join(HERE, p))
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
+# The demo reads spans from memory only: never load env files and never export (Phase 5 finding: it could reach Langfuse via .env.local).
+os.environ["LAB_NO_ENV_FILES"] = "1"
+os.environ["LAB_TRACE_EXPORT"] = "off"
+os.environ.pop("TRACE_CONSOLE", None)
 
 SCRIPTS = {
     "seq": [("call", [("add", {"a": 120, "b": 45})]), ("call", [("multiply", {"a": 165, "b": 3})]), ("text", "495")],

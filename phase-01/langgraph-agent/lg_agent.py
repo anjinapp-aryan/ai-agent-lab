@@ -61,7 +61,7 @@ def build_graph(model=None, handle_tool_errors=True, tools=None, step_timeout=No
 
 def run(question: str, model=None, handle_tool_errors=True, tools=None, step_timeout=None,
         recursion_limit=None, retry_policy=None, wrap_tool_call=None, context=None, context_schema=None,
-        configurable=None, max_concurrency=None) -> RunResult:
+        configurable=None, max_concurrency=None, callbacks=None) -> RunResult:
     graph = build_graph(model, handle_tool_errors, tools, step_timeout, retry_policy, wrap_tool_call, context_schema)
     result = RunResult(final_text="")
     messages = []
@@ -71,6 +71,8 @@ def run(question: str, model=None, handle_tool_errors=True, tools=None, step_tim
             cfg["configurable"] = configurable
         if max_concurrency:
             cfg["max_concurrency"] = max_concurrency
+        if callbacks:  # observability only (obs.traced_run); default off
+            cfg["callbacks"] = callbacks
         kw = {"context": context} if context is not None else {}
         # stream(values) instead of invoke: same run, but the last state seen survives an exception (Batch 9.1: partial trajectory)
         for state in graph.stream({"messages": [HumanMessage(question)]}, cfg, stream_mode="values", **kw):
@@ -89,6 +91,9 @@ def _fill(result: RunResult, messages) -> None:
     for m in messages:
         if isinstance(m, AIMessage):
             result.llm_calls += 1
+            for itc in getattr(m, "invalid_tool_calls", None) or []:  # malformed arguments: not run, kept distinct from tool_calls
+                result.invalid_tool_calls.append({"name": itc.get("name"), "id": itc.get("id"), "error": itc.get("error"),
+                                                  "args_len": len(itc.get("args") or "")})
             for tc in m.tool_calls:
                 rec = ToolCallRecord(tc["name"], tc["args"], call_id=tc["id"])
                 by_id[tc["id"]] = rec

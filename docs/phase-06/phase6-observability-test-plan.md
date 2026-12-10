@@ -8,7 +8,7 @@ This is a design. No test file was written and no repo code was changed. The obs
 
 ## 1. Baseline (before any Phase 6 code)
 
-BASELINE_PLACEHOLDER
+Offline suite at HEAD 05fbb18, clean tree: **717 passed, 17 skipped, 4 warnings in 622.40s** (`uv run pytest tests -q`). [V]
 
 ## 2. What the current code does (the facts the tests are built on)
 
