@@ -33,6 +33,12 @@ uv run python phase-01/run_eval.py --only=langgraph --trace   # or --only=pydant
 uv run python phase-01/experiments.py parallel-offline|parallel-live 3|timeout|timeout-trace langgraph   # tool parallelism/timeout experiments -> results/experiments.json
 uv run python phase-01/trace_demo.py langgraph|pydantic-ai seq|zero|badargs   # span trees, no key needed
 uv run python phase-01/langgraph-agent/lg_agent.py "question"
+uv run pytest tests/phase_06 -q                          # Phase 6 telemetry tests (subprocess + fake loopback collector)
+uv run python phase-06/phoenix_local.py                  # optional local Phoenix viewer via uvx (127.0.0.1:6006); then LAB_TRACE_EXPORT=local on an agent run
+uv run pytest tests/phase_07 -q                          # Phase 7 AG-UI tests (140; scripted, offline; trace tests spawn subprocesses)
+uv run python phase-07/demo_agui.py [langgraph|pydantic-ai]   # offline AG-UI approval demo over in-process ASGI (start, attack, approve, replay)
+.sim/venv-agui/Scripts/python.exe phase-07/audit/official_langgraph_probe.py   # probe of the official ag-ui-langgraph (isolated venv, not in the lab env)
+LAB_PHOENIX_URL=http://127.0.0.1:6006 uv run pytest tests/phase_06/test_phoenix_optional.py   # real-Phoenix ingestion check (skipped otherwise)
 uv run python phase-02/exp_batch1.py [exp...]            # phase-02/exp_batch{1..5}.py: scripted/wire-level, no API quota unless `live`
 uv run python -u phase-03/exp3_batch8.py [group ...]     # phase-03/exp3_batch{1..8}.py; groups listed in each script's docstring
 uv run python -u phase-03/exp3_batch9.py [group ...]     # Batch 9: AgentDojo banking, needs .sim/venv-dojo (see phases/phase-03/batch9-results.md section 9)
@@ -70,7 +76,7 @@ All of these default to off, and the defaults must leave the agents unchanged.
 **Imports.** The `phase-*` directories are hyphenated and are not packages.
 
 - `pyproject.toml` `pythonpath` puts each phase directory and its `common/` on the path for pytest. The agent scripts and `run_eval.py` bootstrap `sys.path` themselves.
-- Shared modules import as top-level names: `lab_common` (Phase 1), `lab2` (Phase 2), `lab3` (Phase 3), plus `lg_agent` and `pa_agent`.
+- Shared modules import as top-level names: `lab_common` (Phase 1), `lab2` (Phase 2), `lab3` (Phase 3), `lab7` (Phase 7), plus `lg_agent` and `pa_agent`.
 - Phase N code lives in `phase-0N/`, tests in `tests/phase_0N/`, and docs in `phases/phase-0N/`.
 
 **Batch 8 approval fixtures (application code, not framework features).**
@@ -159,3 +165,5 @@ All of these default to off, and the defaults must leave the agents unchanged.
 - **Observability (Phase 6, `docs/phase-06/PHASE_6_FINAL_REPORT.md`):** optional local Phoenix 22.2.0 viewer (`phase-06/phoenix_local.py`, run through `uvx`, never in `uv.lock`, ELv2 so local use only), telemetry export policy and redaction. Tests in `tests/phase_06/`. Decisions: `phases/phase-06/decision-record.md`. Process-global tracing, so traced tests run in subprocesses.
 
 Git: work is on branch `phase-01`, pushed to `origin`. `main` does not exist on the remote.
+
+- **AG-UI backend (Phase 7, `docs/phase-07/PHASE_7_FINAL_REPORT.md`):** official `ag-ui-protocol` 1.0.0 events and encoder, Pydantic AI's first-party `AGUIAdapter` (translation only) and a minimal LangGraph translator, over an `AguiService` (`phase-07/common/lab7/`, Starlette transport) that keeps authority on the server. Rules: AG-UI transports, the server authorizes; identity comes only from the transport; a resume payload is exactly `{approved, reason?}` (`editedArgs` and every other key are rejected); arguments come only from the server-held call; the unmodified Batch 8 store and `Gate` decide and claim; client `messages`/`state`/`tools`/`forwardedProps` never reach a framework. Never swap in `ag-ui-langgraph`'s runtime path or the Pydantic AI adapter's inbound `resume` path without re-running `tests/phase_07/test_approval_attacks.py` (24 attacks x 2 frameworks, checked against the business ledger). Upstream `editedArgs` weakness reproduced in `test_upstream_reproduction.py`. Decisions: `phases/phase-07/decision-record.md`. The official LangGraph adapter exists only in the git-excluded `.sim/venv-agui` (it needs `langchain` and `fastapi`; unconstrained it upgrades langgraph and langchain-core). LangGraph note: each pause re-enters `graph.stream` and resets `recursion_limit`; the runtime counts safe-tool rounds itself. Bind validated tool arguments (Pydantic AI `validated_args`), not the model's raw JSON: the Batch 8 digest is strict (5 != 5.0).
