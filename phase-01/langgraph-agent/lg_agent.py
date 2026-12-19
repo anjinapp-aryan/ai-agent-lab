@@ -29,22 +29,23 @@ def default_model():
 
 
 def build_graph(model=None, handle_tool_errors=True, tools=None, step_timeout=None, retry_policy=None,
-                wrap_tool_call=None, context_schema=None, async_model=False, awrap_tool_call=None):
+                wrap_tool_call=None, context_schema=None, async_model=False, awrap_tool_call=None, instructions=None):
     """handle_tool_errors is passed to ToolNode; see failure-analysis.md for what it changes.
 
     async_model (Phase 3 Batch 6, default False = unchanged): make the model node a coroutine (`await llm.ainvoke`). The default
     sync node runs in a worker thread under `astream`/`ainvoke`, so cancelling the run cannot interrupt its HTTP request.
     awrap_tool_call: ToolNode's async tool wrapper (a sync `wrap_tool_call` runs on the event loop in async execution)."""
     tools = tools or TOOLS
+    sys_text = instructions or SYSTEM_INSTRUCTIONS  # Phase 8: optional domain prompt for non-calculator eval tasks; None = unchanged
     llm = (model or default_model()).bind_tools(tools)
 
     if async_model:
         async def agent_node(state: MessagesState):
-            msgs = [SystemMessage(SYSTEM_INSTRUCTIONS)] + state["messages"]
+            msgs = [SystemMessage(sys_text)] + state["messages"]
             return {"messages": [await llm.ainvoke(msgs)]}
     else:
         def agent_node(state: MessagesState):
-            msgs = [SystemMessage(SYSTEM_INSTRUCTIONS)] + state["messages"]
+            msgs = [SystemMessage(sys_text)] + state["messages"]
             return {"messages": [llm.invoke(msgs)]}
 
     g = StateGraph(MessagesState, context_schema=context_schema)
@@ -61,8 +62,8 @@ def build_graph(model=None, handle_tool_errors=True, tools=None, step_timeout=No
 
 def run(question: str, model=None, handle_tool_errors=True, tools=None, step_timeout=None,
         recursion_limit=None, retry_policy=None, wrap_tool_call=None, context=None, context_schema=None,
-        configurable=None, max_concurrency=None, callbacks=None) -> RunResult:
-    graph = build_graph(model, handle_tool_errors, tools, step_timeout, retry_policy, wrap_tool_call, context_schema)
+        configurable=None, max_concurrency=None, callbacks=None, instructions=None) -> RunResult:
+    graph = build_graph(model, handle_tool_errors, tools, step_timeout, retry_policy, wrap_tool_call, context_schema, instructions=instructions)
     result = RunResult(final_text="")
     messages = []
     try:

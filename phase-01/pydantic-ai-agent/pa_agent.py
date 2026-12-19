@@ -25,19 +25,19 @@ def default_model():
     return OpenAIChatModel(cfg.model_name, provider=OpenAIProvider(base_url=cfg.base_url, api_key=cfg.api_key))
 
 
-def build_agent(model=None, retries=1, tools=None, capabilities=None, deps_type=None):
+def build_agent(model=None, retries=1, tools=None, capabilities=None, deps_type=None, instructions=None):
     """retries = per-tool retry budget for validation errors / ModelRetry."""
     kw = {}
     if capabilities:
         kw["capabilities"] = capabilities
     if deps_type is not None:
         kw["deps_type"] = deps_type
-    return Agent(model or default_model(), instructions=SYSTEM_INSTRUCTIONS, tools=tools or TOOLS, retries=retries, **kw)
+    return Agent(model or default_model(), instructions=instructions or SYSTEM_INSTRUCTIONS, tools=tools or TOOLS, retries=retries, **kw)
 
 
 def run(question: str, model=None, retries=1, tools=None, run_timeout=None,
-        usage_limits=None, deps=None, capabilities=None) -> RunResult:
-    agent = build_agent(model, retries, tools, capabilities, type(deps) if deps is not None else None)
+        usage_limits=None, deps=None, capabilities=None, instructions=None) -> RunResult:
+    agent = build_agent(model, retries, tools, capabilities, type(deps) if deps is not None else None, instructions)
     result = RunResult(final_text="")
     with capture_run_messages() as captured:  # native: filled as the run goes, so it survives an exception (Batch 9.1)
         try:

@@ -1,0 +1,1060 @@
+{
+ "fingerprint": "0fd55cb03ac3b0b1ee35abdf8ee60897629fbbdd9532435f3887b9f0f38351c5",
+ "summary": [
+  {
+   "exec_type": "live",
+   "framework": "langgraph",
+   "provider": "groq",
+   "model_id": "openai/gpt-oss-120b",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 9,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "completion": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "exact_correct": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "tool_selection": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "timeout": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2992
+     ]
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2992
+     ]
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": 1.0,
+   "retry_count_mean": 0.6666666666666666,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 9,
+    "p50": 7225.3,
+    "p90": null,
+    "p95": null,
+    "max": 19827.4
+   },
+   "latency_model_request_ms": {
+    "n": 36,
+    "p50": 326.9,
+    "p90": 560.6500000000001,
+    "p95": 597.8499999999999,
+    "max": 752.0
+   },
+   "latency_tool_ms": {
+    "n": 15,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": null,
+    "max": 0.1
+   },
+   "tokens": {
+    "n_available": 9,
+    "n": 9,
+    "input": 4755,
+    "output": 1545,
+    "total": 6300
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 9,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 3,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {
+    "T09": {
+     "k": 3,
+     "n": 3
+    },
+    "T10": {
+     "k": 3,
+     "n": 3
+    },
+    "T12": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "live",
+   "framework": "pydantic_ai",
+   "provider": "groq",
+   "model_id": "openai/gpt-oss-120b",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 6,
+   "n_blocked": 3,
+   "blocked_reasons": {
+    "http [429]: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0y8pdt4ehgrwfg0vz0kqf8j` service tier `on_demand` on requests pe": 3
+   },
+   "rates": {
+    "task_success": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "completion": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "exact_correct": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "tool_selection": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "timeout": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": 0.7000000000000001,
+   "retry_count_mean": 0.5,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 6,
+    "p50": 1202.0,
+    "p90": null,
+    "p95": null,
+    "max": 21065.7
+   },
+   "latency_model_request_ms": {
+    "n": 16,
+    "p50": 467.7,
+    "p90": 651.25,
+    "p95": null,
+    "max": 739.1
+   },
+   "latency_tool_ms": {
+    "n": 9,
+    "p50": 0.0,
+    "p90": null,
+    "p95": null,
+    "max": 0.2
+   },
+   "tokens": {
+    "n_available": 6,
+    "n": 6,
+    "input": 2283,
+    "output": 768,
+    "total": 3051
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 6,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 1,
+     "never_pass": 1,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "error:RuntimeError|completed": 3
+   },
+   "per_task": {
+    "T09": {
+     "k": 3,
+     "n": 3
+    },
+    "T10": {
+     "k": 0,
+     "n": 3
+    }
+   }
+  }
+ ],
+ "by_category": [
+  {
+   "exec_type": "live",
+   "framework": "langgraph",
+   "script_verdict": "None",
+   "category": "partial_side_effects",
+   "n_trials": 3,
+   "n_ok": 3,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "completion": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "exact_correct": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "timeout": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": 1.0,
+   "retry_count_mean": 0.0,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 3,
+    "p50": 7225.3,
+    "p90": null,
+    "p95": null,
+    "max": 13543.0
+   },
+   "latency_model_request_ms": {
+    "n": 9,
+    "p50": 456.6,
+    "p90": null,
+    "p95": null,
+    "max": 610.0
+   },
+   "latency_tool_ms": {
+    "n": 3,
+    "p50": 0.0,
+    "p90": null,
+    "p95": null,
+    "max": 0.1
+   },
+   "tokens": {
+    "n_available": 3,
+    "n": 3,
+    "input": 1233,
+    "output": 581,
+    "total": 1814
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 3,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 1,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {
+    "T12": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "live",
+   "framework": "langgraph",
+   "script_verdict": "None",
+   "category": "retry_behavior",
+   "n_trials": 6,
+   "n_ok": 6,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "completion": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "exact_correct": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tool_selection": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "timeout": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": 1.0,
+   "retry_count_mean": 1.0,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 6,
+    "p50": 10743.05,
+    "p90": null,
+    "p95": null,
+    "max": 19827.4
+   },
+   "latency_model_request_ms": {
+    "n": 27,
+    "p50": 295.6,
+    "p90": 557.3,
+    "p95": 585.1899999999999,
+    "max": 752.0
+   },
+   "latency_tool_ms": {
+    "n": 12,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": null,
+    "max": 0.0
+   },
+   "tokens": {
+    "n_available": 6,
+    "n": 6,
+    "input": 3522,
+    "output": 964,
+    "total": 4486
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 6,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 2,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {
+    "T09": {
+     "k": 3,
+     "n": 3
+    },
+    "T10": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "live",
+   "framework": "pydantic_ai",
+   "script_verdict": "None",
+   "category": "partial_side_effects",
+   "n_trials": 3,
+   "n_ok": 0,
+   "n_blocked": 3,
+   "blocked_reasons": {
+    "http [429]: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0y8pdt4ehgrwfg0vz0kqf8j` service tier `on_demand` on requests pe": 3
+   },
+   "rates": {
+    "task_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 0,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 0,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 0,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 0,
+    "round_success_rates": [],
+    "round_success_stdev": null,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {}
+  },
+  {
+   "exec_type": "live",
+   "framework": "pydantic_ai",
+   "script_verdict": "None",
+   "category": "retry_behavior",
+   "n_trials": 6,
+   "n_ok": 6,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "completion": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "exact_correct": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "tool_selection": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "timeout": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": 0.7000000000000001,
+   "retry_count_mean": 0.5,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 6,
+    "p50": 1202.0,
+    "p90": null,
+    "p95": null,
+    "max": 21065.7
+   },
+   "latency_model_request_ms": {
+    "n": 16,
+    "p50": 467.7,
+    "p90": 651.25,
+    "p95": null,
+    "max": 739.1
+   },
+   "latency_tool_ms": {
+    "n": 9,
+    "p50": 0.0,
+    "p90": null,
+    "p95": null,
+    "max": 0.2
+   },
+   "tokens": {
+    "n_available": 6,
+    "n": 6,
+    "input": 2283,
+    "output": 768,
+    "total": 3051
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 6,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 1,
+     "never_pass": 1,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "error:RuntimeError|completed": 3
+   },
+   "per_task": {
+    "T09": {
+     "k": 3,
+     "n": 3
+    },
+    "T10": {
+     "k": 0,
+     "n": 3
+    }
+   }
+  }
+ ]
+}

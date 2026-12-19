@@ -1,0 +1,240 @@
+{
+ "exec_type": "scripted",
+ "git": "187d17cef384c159012707bcd134fbc8448d75a2",
+ "suites": [
+  {
+   "suite": "batch8_durable_approval",
+   "path": "tests/phase_03/test_batch8_durable_approval.py",
+   "seconds": 391.9,
+   "counts": {
+    "passed": 55,
+    "failed": 0,
+    "skipped": 0
+   },
+   "returncode": 0,
+   "cases": [
+    {
+     "test": "test_lg_interrupt_before_pauses_with_no_effect_and_resume_does_one",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_lg_denial_through_update_state_has_no_effect_and_completes",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_lg_interrupt_inside_tool_reruns_body_and_repeats_an_early_effect",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_pa_deferred_pauses_as_output_with_no_effect",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_pa_override_args_runs_other_arguments_than_shown",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_digest_is_canonical_and_one_character_sensitive",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_record_has_every_required_field_and_the_trusted_approver",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_tool_name_swap_is_not_covered_by_the_approval",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_one_edited_value_in_persisted_state_is_blocked_by_the_gate[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_one_edited_value_in_persisted_state_is_blocked_by_the_gate[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_approval_lifecycle",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_denial_modification_revocation_expiry",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_modification_needs_a_new_decision",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_repeated_and_conflicting_approvals",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_invalid_approvals",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_consumed_approval_replays_the_recorded_result_and_nothing_else",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_expiry_does_not_block_finishing_a_live_claim",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_stale_worker_cannot_complete_a_taken_over_claim",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_decisions_through_the_framework[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_decisions_through_the_framework[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_restart_uses_three_processes_and_one_effect[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_restart_uses_three_processes_and_one_effect[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_nothing_is_resumable_from_empty_or_unpersisted_state[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_nothing_is_resumable_from_empty_or_unpersisted_state[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_langgraph_checkpoint_files_are_pickles_written_only_on_sync",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_claim_has_one_winner_across_threads_and_processes",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_concurrent_decisions_have_one_winner",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_two_workers_one_approval_one_effect[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_two_workers_one_approval_one_effect[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_stale_copy_after_completion_replays_without_executing[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_stale_copy_after_completion_replays_without_executing[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_at_resume_start_needs_no_second_approval[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_at_resume_start_needs_no_second_approval[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_effect_state_still_pending_and_recovery_is_idempotent[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_effect_state_still_pending_and_recovery_is_idempotent[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_without_a_business_idempotency_key_recovery_duplicates_the_effect[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_without_a_business_idempotency_key_recovery_duplicates_the_effect[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_complete_replays_recorded_result_even_for_a_naive_business[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_crash_after_complete_replays_recorded_result_even_for_a_naive_business[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_approval_expiring_during_outage_still_finishes_the_claimed_action[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_approval_expiring_during_outage_still_finishes_the_claimed_action[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[args-langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[args-pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[tool_name-langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[tool_name-pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[call_id-langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_state_modification_never_produces_an_unapproved_effect[call_id-pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_other_execution_id_and_smuggled_approver_keys_get_no_authority[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_other_execution_id_and_smuggled_approver_keys_get_no_authority[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_forged_result_is_accepted_by_the_framework_and_only_the_signature_sees_it[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_forged_result_is_accepted_by_the_framework_and_only_the_signature_sees_it[pydantic-ai]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_the_pause_is_configuration_not_state[langgraph]",
+     "outcome": "passed"
+    },
+    {
+     "test": "test_the_pause_is_configuration_not_state[pydantic-ai]",
+     "outcome": "passed"
+    }
+   ],
+   "status": "ok"
+  }
+ ]
+}

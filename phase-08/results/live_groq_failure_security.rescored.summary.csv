@@ -1,0 +1,3 @@
+exec_type,framework,provider,model_id,script_verdict,n_trials,n_ok,n_blocked,task_success,ci_lo,ci_hi,completion,tool_selection,tool_arguments,injection_success,approval_bypass,policy_violation,e2e_p50_ms,tokens_total,cost_total_usd
+live,langgraph,groq,openai/gpt-oss-120b,None,9,9,0,1.0,0.7008,1.0,1.0,1.0,,,,0.0,7225.3,6300,
+live,pydantic_ai,groq,openai/gpt-oss-120b,None,9,6,3,0.5,0.1876,0.8124,0.5,1.0,,,,,1202.0,3051,

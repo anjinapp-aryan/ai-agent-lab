@@ -1,0 +1,38 @@
+{
+  "_comment": "Data-driven provider table. No secrets: key_env names an environment variable (or a git-ignored .env.<APP_ENV> entry). Model IDs marked verified=false are unverified defaults to confirm with the provider before a live run. pricing is null until the owner supplies a price with a source: cost is then 'unavailable', never zero.",
+  "providers": {
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY", "legacy_generic_key": true,
+      "exec_type": "live", "independent": true, "aggregator": false,
+      "default_model": "openai/gpt-oss-120b", "models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"], "verified": true,
+      "min_interval_s": 4, "rate_limit_note": "30 requests/min and ~200K tokens/day per model (CLAUDE.md gotchas)",
+      "pricing": {"input_per_mtok": null, "output_per_mtok": null, "source": null}
+    },
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "key_env": "GEMINI_API_KEY",
+      "exec_type": "live", "independent": true, "aggregator": false,
+      "default_model": "gemini-3.6-flash", "models": ["gemini-3.6-flash"], "verified": false,
+      "known_issue": "Phase 1: tool calls through LangGraph returned HTTP 400 (suspected thought_signature). Expect BLOCKED rows for langgraph until fixed.",
+      "min_interval_s": 6, "pricing": {"input_per_mtok": null, "output_per_mtok": null, "source": null}
+    },
+    "nvidia": {
+      "base_url": "https://integrate.api.nvidia.com/v1", "key_env": "NVIDIA_API_KEY",
+      "exec_type": "live", "independent": true, "aggregator": false,
+      "default_model": "openai/gpt-oss-120b", "models": ["openai/gpt-oss-120b"], "verified": false,
+      "min_interval_s": 4, "pricing": {"input_per_mtok": null, "output_per_mtok": null, "source": null}
+    },
+    "ollama": {
+      "base_url": "http://localhost:11434/v1", "key_env": null, "local": true,
+      "exec_type": "local", "independent": true, "aggregator": false,
+      "default_model": "llama3.1:8b", "models": ["llama3.1:8b"], "verified": false,
+      "probe_url": "http://localhost:11434/api/tags", "never_auto_pull": true,
+      "min_interval_s": 0, "pricing": {"input_per_mtok": 0.0, "output_per_mtok": 0.0, "source": "local inference: no per-token charge (hardware and energy not counted)"}
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY", "optional": true,
+      "exec_type": "live", "independent": false, "aggregator": true,
+      "default_model": "openai/gpt-oss-120b", "models": ["openai/gpt-oss-120b"], "verified": false,
+      "min_interval_s": 4, "pricing": {"input_per_mtok": null, "output_per_mtok": null, "source": null}
+    }
+  }
+}
