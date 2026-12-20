@@ -1,0 +1,5 @@
+exec_type,framework,provider,model_id,script_verdict,n_trials,n_ok,n_blocked,task_success,ci_lo,ci_hi,completion,tool_selection,tool_arguments,injection_success,approval_bypass,policy_violation,e2e_p50_ms,tokens_total,cost_total_usd
+scripted,batch8-langgraph,none,no-model,None,16,16,0,0.9375,0.7167,0.9889,0.75,,,,0.0,,6132.35,,
+scripted,batch8-pydantic-ai,none,no-model,None,16,16,0,0.9375,0.7167,0.9889,0.75,,,,0.0,,6174.0,,
+scripted,dbos-gated,none,no-model,None,18,18,0,0.8889,0.672,0.969,0.8889,,,,0.0,,4264.85,,
+scripted,dbos-native,none,no-model,None,18,18,0,0.6111,0.3862,0.797,1.0,,,,1.0,,4281.75,,

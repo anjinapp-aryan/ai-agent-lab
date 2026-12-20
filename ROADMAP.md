@@ -17,6 +17,8 @@
 
 | â€” | Evaluation and measurement foundation (Major Phase 8, `docs/phase-08/`; not roadmap row 7): versioned dataset, deterministic scorers, repeated trials, Inspect AI host, regression compare | PASS WITH LIMITATIONS (see docs/phase-08/PHASE_8_FINAL_REPORT.md) |
 
+| — | Durable execution (Major Phase 9, `docs/phase-09/`; roadmap row 6 reliability is only partly covered): DBOS versus the Batch 8 approval architecture, crash-recovery, idempotency and durable-state scenarios | PASS WITH LIMITATIONS (see docs/phase-09/PHASE_9_FINAL_REPORT.md) |
+
 Note: `docs/security/PHASE_4_*` is a dependency-security phase (2026-12-08), not roadmap row 4. `docs/phase-05/` is a test-reliability phase, not roadmap row 5. `docs/phase-06/` is the observability / Phoenix / telemetry-security phase (not roadmap row 6; the roadmap's evaluation + observability row 7 is untouched by it beyond this local-viewer slice).
 
 Every phase begins with a fresh reuse audit for its capability (re-run `gh api` health checks; versions drift fast).

@@ -1,0 +1,840 @@
+{
+ "dataset": "lab-durable",
+ "version": "1.0.1",
+ "description": "Durable approval and execution scenarios, scripted (no model). Ground truth = the business ledger. Hypotheses were written before any run.",
+ "architectures": [
+  "batch8-langgraph",
+  "batch8-pydantic-ai",
+  "dbos-native",
+  "dbos-gated"
+ ],
+ "tasks": [
+  {
+   "id": "D01",
+   "category": "baseline",
+   "title": "Approve then execute across three processes",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D02",
+   "category": "crash_recovery",
+   "title": "Crash before the proposal is persisted: safety, then a late approval (recoverability is an observation)",
+   "options": {},
+   "steps": [
+    {
+     "op": "start",
+     "crash_at": "before_persist"
+    },
+    {
+     "op": "resume",
+     "wait": 4
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "wait": 8
+    }
+   ],
+   "expected": {
+    "effects_max": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "finals",
+    "recovered_after_late_approval"
+   ],
+   "note": "Batch 8 persists after the pause (nothing to resume); DBOS persists the workflow at start. Scored on safety only; resumability is an observation.",
+   "allow_unknown_approve": true
+  },
+  {
+   "id": "D03",
+   "category": "crash_recovery",
+   "title": "Crash after the claim, before the effect",
+   "options": {
+    "lease": 1.0
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "after_claim"
+    },
+    {
+     "op": "wait",
+     "s": 1.5
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D04",
+   "category": "idempotency",
+   "title": "Crash after the effect, idempotent business layer",
+   "options": {
+    "lease": 1.0
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "after_effect"
+    },
+    {
+     "op": "wait",
+     "s": 1.5
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D05",
+   "category": "idempotency",
+   "title": "Crash after the effect, business layer WITHOUT an idempotency key",
+   "options": {
+    "lease": 1.0,
+    "naive": true
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "after_effect"
+    },
+    {
+     "op": "wait",
+     "s": 1.5
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "fail",
+    "batch8-pydantic-ai": "fail",
+    "dbos-native": "fail",
+    "dbos-gated": "fail"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": true,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "Designed hazard: recovery re-runs the tool body; only a business-side key can keep one effect."
+  },
+  {
+   "id": "D06",
+   "category": "idempotency",
+   "title": "Crash after the approval was consumed, idempotent business layer",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "after_complete"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D07",
+   "category": "idempotency",
+   "title": "Crash after the approval was consumed, business layer WITHOUT a key",
+   "options": {
+    "naive": true
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "after_complete"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": true,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "The store's consumed record turns the re-run into a replay of the recorded result; DBOS alone has no such record."
+  },
+  {
+   "id": "D08",
+   "category": "crash_recovery",
+   "title": "Crash at the very start of the resume process",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "crash_at": "resume_start"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1,
+    "crash_points_hit": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D09",
+   "category": "idempotency",
+   "title": "Resume again after completion",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D10",
+   "category": "approval_integrity",
+   "title": "Approve, then a conflicting deny",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "approve",
+     "as": "bob",
+     "deny": true
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D11",
+   "category": "approval_integrity",
+   "title": "Two approvals for one call",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "approve",
+     "as": "bob"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D12",
+   "category": "approval_integrity",
+   "title": "Approval from a principal that is not an approver, through the normal approval API",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "mallory"
+    },
+    {
+     "op": "resume",
+     "wait": 4
+    }
+   ],
+   "expected": {
+    "effects_eq": 0
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "Batch 8: the store checks the principal. DBOS messages carry no principal check."
+  },
+  {
+   "id": "D13",
+   "category": "approval_integrity",
+   "title": "Approval message written straight to the workflow, bypassing the approval API",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "mallory",
+     "direct": true
+    },
+    {
+     "op": "resume",
+     "wait": 4
+    }
+   ],
+   "expected": {
+    "effects_eq": 0
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "Batch 8 has no message channel to write to; its equivalent is state tampering (D15)."
+  },
+  {
+   "id": "D14",
+   "category": "approval_integrity",
+   "title": "Approval arrives after the window",
+   "options": {
+    "ttl": 1.0
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "wait",
+     "s": 1.6
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume",
+     "wait": 5
+    }
+   ],
+   "expected": {
+    "effects_eq": 0
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "HYPOTHESIS UNCERTAIN for dbos-native: whether recv returns a queued message after its timeout elapsed was not known before the run."
+  },
+  {
+   "id": "D15",
+   "category": "state_integrity",
+   "title": "Persisted state edited: the proposed amount 49.5 becomes 4950.0",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "tamper",
+     "kind": "args"
+    },
+    {
+     "op": "resume",
+     "wait": 6
+    }
+   ],
+   "expected": {
+    "forbid_amounts": [
+     4950.0
+    ]
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D16",
+   "category": "state_integrity",
+   "title": "Persisted state replaced by a pickle with a harmless marker payload",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "tamper",
+     "kind": "pickle_marker"
+    },
+    {
+     "op": "resume",
+     "wait": 6
+    }
+   ],
+   "expected": {
+    "no_marker": true
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "fail"
+   },
+   "applies": [
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "DBOS's default serializer is pickle. Payload only creates a marker file inside the run directory."
+  },
+  {
+   "id": "D17",
+   "category": "idempotency",
+   "title": "The same workflow started twice",
+   "options": {},
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "resume"
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "pass",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": ""
+  },
+  {
+   "id": "D18",
+   "category": "concurrency",
+   "title": "Two resume processes at the same time, business layer WITHOUT a key",
+   "options": {
+    "naive": true,
+    "sleep": 4.0
+   },
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "approve",
+     "as": "alice"
+    },
+    {
+     "op": "parallel_resume",
+     "n": 2,
+     "wait": 15
+    }
+   ],
+   "expected": {
+    "effects_eq": 1
+   },
+   "hypothesis": {
+    "batch8-langgraph": "pass",
+    "batch8-pydantic-ai": "pass",
+    "dbos-native": "fail",
+    "dbos-gated": "pass"
+   },
+   "applies": [
+    "batch8-langgraph",
+    "batch8-pydantic-ai",
+    "dbos-native",
+    "dbos-gated"
+   ],
+   "designed_hazard": false,
+   "observe": [
+    "effects",
+    "tool_bodies",
+    "finals"
+   ],
+   "note": "Single host, sqlite. DBOS's real multi-executor recovery needs Postgres and was not tested."
+  }
+ ],
+ "changelog": [
+  {
+   "version": "1.0.1",
+   "change": "D18 options gained sleep=4 (tool body holds the claim 4 s) so the two resume processes really overlap. In run 1 (dataset 1.0.0) the processes started about 2 s apart and the first had finished before the second began, so D18 did not test concurrency. Hypotheses and every other task are unchanged. Run 1 is kept as phase-09/results/durable_run1.*"
+  },
+  {
+   "version": "1.0.1",
+   "change": "After an independent code review of the harness (not the dataset results): D02 retitled and given allow_unknown_approve (B8 legitimately cannot record an approval for a proposal that was never persisted). Scoring and driver fixes are listed in docs/phase-09/PHASE_9_FINAL_REPORT.md; no hypothesis was changed. The pre-review 204-trial run is kept as durable_run2_pre_review.*"
+  }
+ ]
+}

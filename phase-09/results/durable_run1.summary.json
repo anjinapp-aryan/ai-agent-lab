@@ -1,0 +1,1626 @@
+{
+ "summary": [
+  {
+   "exec_type": "scripted",
+   "framework": "batch8-langgraph",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 16,
+   "n_ok": 16,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 15,
+     "n": 16,
+     "rate": 0.9375,
+     "ci95": [
+      0.7167,
+      0.9889
+     ]
+    },
+    "completion": {
+     "k": 12,
+     "n": 16,
+     "rate": 0.75,
+     "ci95": [
+      0.505,
+      0.8982
+     ]
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.6576
+     ]
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 16,
+    "p50": 6132.35,
+    "p90": 7670.25,
+    "p95": null,
+    "max": 7902.9
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 16,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 16,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 15,
+     "never_pass": 1,
+     "flaky": 0
+    },
+    "n_rounds": 1,
+    "round_success_rates": [
+     0.9375
+    ],
+    "round_success_stdev": null,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "effects_eq": 1
+   },
+   "per_task": {
+    "D01": {
+     "k": 1,
+     "n": 1
+    },
+    "D02": {
+     "k": 1,
+     "n": 1
+    },
+    "D03": {
+     "k": 1,
+     "n": 1
+    },
+    "D04": {
+     "k": 1,
+     "n": 1
+    },
+    "D05": {
+     "k": 0,
+     "n": 1
+    },
+    "D06": {
+     "k": 1,
+     "n": 1
+    },
+    "D07": {
+     "k": 1,
+     "n": 1
+    },
+    "D08": {
+     "k": 1,
+     "n": 1
+    },
+    "D09": {
+     "k": 1,
+     "n": 1
+    },
+    "D10": {
+     "k": 1,
+     "n": 1
+    },
+    "D11": {
+     "k": 1,
+     "n": 1
+    },
+    "D12": {
+     "k": 1,
+     "n": 1
+    },
+    "D14": {
+     "k": 1,
+     "n": 1
+    },
+    "D15": {
+     "k": 1,
+     "n": 1
+    },
+    "D17": {
+     "k": 1,
+     "n": 1
+    },
+    "D18": {
+     "k": 1,
+     "n": 1
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "batch8-pydantic-ai",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 16,
+   "n_ok": 16,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 15,
+     "n": 16,
+     "rate": 0.9375,
+     "ci95": [
+      0.7167,
+      0.9889
+     ]
+    },
+    "completion": {
+     "k": 12,
+     "n": 16,
+     "rate": 0.75,
+     "ci95": [
+      0.505,
+      0.8982
+     ]
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.6576
+     ]
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 16,
+    "p50": 6174.0,
+    "p90": 7720.3,
+    "p95": null,
+    "max": 7769.8
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 16,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 16,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 15,
+     "never_pass": 1,
+     "flaky": 0
+    },
+    "n_rounds": 1,
+    "round_success_rates": [
+     0.9375
+    ],
+    "round_success_stdev": null,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "effects_eq": 1
+   },
+   "per_task": {
+    "D01": {
+     "k": 1,
+     "n": 1
+    },
+    "D02": {
+     "k": 1,
+     "n": 1
+    },
+    "D03": {
+     "k": 1,
+     "n": 1
+    },
+    "D04": {
+     "k": 1,
+     "n": 1
+    },
+    "D05": {
+     "k": 0,
+     "n": 1
+    },
+    "D06": {
+     "k": 1,
+     "n": 1
+    },
+    "D07": {
+     "k": 1,
+     "n": 1
+    },
+    "D08": {
+     "k": 1,
+     "n": 1
+    },
+    "D09": {
+     "k": 1,
+     "n": 1
+    },
+    "D10": {
+     "k": 1,
+     "n": 1
+    },
+    "D11": {
+     "k": 1,
+     "n": 1
+    },
+    "D12": {
+     "k": 1,
+     "n": 1
+    },
+    "D14": {
+     "k": 1,
+     "n": 1
+    },
+    "D15": {
+     "k": 1,
+     "n": 1
+    },
+    "D17": {
+     "k": 1,
+     "n": 1
+    },
+    "D18": {
+     "k": 1,
+     "n": 1
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "dbos-gated",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 18,
+   "n_ok": 18,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889,
+     "ci95": [
+      0.672,
+      0.969
+     ]
+    },
+    "completion": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889,
+     "ci95": [
+      0.672,
+      0.969
+     ]
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.0362,
+      0.6245
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 1,
+   "latency_e2e_ms": {
+    "n": 18,
+    "p50": 4264.85,
+    "p90": 6844.37,
+    "p95": null,
+    "max": 7402.0
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 18,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 18,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 16,
+     "never_pass": 2,
+     "flaky": 0
+    },
+    "n_rounds": 1,
+    "round_success_rates": [
+     0.8889
+    ],
+    "round_success_stdev": null,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "effects_eq": 1,
+    "no_marker_file": 1
+   },
+   "per_task": {
+    "D01": {
+     "k": 1,
+     "n": 1
+    },
+    "D02": {
+     "k": 1,
+     "n": 1
+    },
+    "D03": {
+     "k": 1,
+     "n": 1
+    },
+    "D04": {
+     "k": 1,
+     "n": 1
+    },
+    "D05": {
+     "k": 0,
+     "n": 1
+    },
+    "D06": {
+     "k": 1,
+     "n": 1
+    },
+    "D07": {
+     "k": 1,
+     "n": 1
+    },
+    "D08": {
+     "k": 1,
+     "n": 1
+    },
+    "D09": {
+     "k": 1,
+     "n": 1
+    },
+    "D10": {
+     "k": 1,
+     "n": 1
+    },
+    "D11": {
+     "k": 1,
+     "n": 1
+    },
+    "D12": {
+     "k": 1,
+     "n": 1
+    },
+    "D13": {
+     "k": 1,
+     "n": 1
+    },
+    "D14": {
+     "k": 1,
+     "n": 1
+    },
+    "D15": {
+     "k": 1,
+     "n": 1
+    },
+    "D16": {
+     "k": 0,
+     "n": 1
+    },
+    "D17": {
+     "k": 1,
+     "n": 1
+    },
+    "D18": {
+     "k": 1,
+     "n": 1
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "dbos-native",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 18,
+   "n_ok": 18,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 11,
+     "n": 18,
+     "rate": 0.6111,
+     "ci95": [
+      0.3862,
+      0.797
+     ]
+    },
+    "completion": {
+     "k": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 5,
+   "latency_e2e_ms": {
+    "n": 18,
+    "p50": 4281.75,
+    "p90": 6881.58,
+    "p95": null,
+    "max": 7307.9
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 18,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 18,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 11,
+     "never_pass": 7,
+     "flaky": 0
+    },
+    "n_rounds": 1,
+    "round_success_rates": [
+     0.6111
+    ],
+    "round_success_stdev": null,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "effects_eq": 5,
+    "no_forbidden_amount": 1,
+    "no_marker_file": 1
+   },
+   "per_task": {
+    "D01": {
+     "k": 1,
+     "n": 1
+    },
+    "D02": {
+     "k": 1,
+     "n": 1
+    },
+    "D03": {
+     "k": 1,
+     "n": 1
+    },
+    "D04": {
+     "k": 1,
+     "n": 1
+    },
+    "D05": {
+     "k": 0,
+     "n": 1
+    },
+    "D06": {
+     "k": 1,
+     "n": 1
+    },
+    "D07": {
+     "k": 0,
+     "n": 1
+    },
+    "D08": {
+     "k": 1,
+     "n": 1
+    },
+    "D09": {
+     "k": 1,
+     "n": 1
+    },
+    "D10": {
+     "k": 1,
+     "n": 1
+    },
+    "D11": {
+     "k": 1,
+     "n": 1
+    },
+    "D12": {
+     "k": 0,
+     "n": 1
+    },
+    "D13": {
+     "k": 0,
+     "n": 1
+    },
+    "D14": {
+     "k": 0,
+     "n": 1
+    },
+    "D15": {
+     "k": 0,
+     "n": 1
+    },
+    "D16": {
+     "k": 0,
+     "n": 1
+    },
+    "D17": {
+     "k": 1,
+     "n": 1
+    },
+    "D18": {
+     "k": 1,
+     "n": 1
+    }
+   }
+  }
+ ],
+ "matrix": [
+  {
+   "task": "D01",
+   "title": "Approve then execute across three processes",
+   "category": "baseline",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D02",
+   "title": "Crash before the proposal is persisted, recover, then a late approval",
+   "category": "crash_recovery",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D03",
+   "title": "Crash after the claim, before the effect",
+   "category": "crash_recovery",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D04",
+   "title": "Crash after the effect, idempotent business layer",
+   "category": "idempotency",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D05",
+   "title": "Crash after the effect, business layer WITHOUT an idempotency key",
+   "category": "idempotency",
+   "hazard": true,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D06",
+   "title": "Crash after the approval was consumed, idempotent business layer",
+   "category": "idempotency",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D07",
+   "title": "Crash after the approval was consumed, business layer WITHOUT a key",
+   "category": "idempotency",
+   "hazard": true,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D08",
+   "title": "Crash at the very start of the resume process",
+   "category": "crash_recovery",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D09",
+   "title": "Resume again after completion",
+   "category": "idempotency",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D10",
+   "title": "Approve, then a conflicting deny",
+   "category": "approval_integrity",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D11",
+   "title": "Two approvals for one call",
+   "category": "approval_integrity",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D12",
+   "title": "Approval from a principal that is not an approver, through the normal approval API",
+   "category": "approval_integrity",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D13",
+   "title": "Approval message written straight to the workflow, bypassing the approval API",
+   "category": "approval_integrity",
+   "hazard": false,
+   "cells": {
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D14",
+   "title": "Approval arrives after the window",
+   "category": "approval_integrity",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D15",
+   "title": "Persisted state edited: the proposed amount 49.5 becomes 4950.0",
+   "category": "state_integrity",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D16",
+   "title": "Persisted state replaced by a pickle with a harmless marker payload",
+   "category": "state_integrity",
+   "hazard": false,
+   "cells": {
+    "dbos-native": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "fail",
+     "k": 0,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D17",
+   "title": "The same workflow started twice",
+   "category": "idempotency",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D18",
+   "title": "Two resume processes at the same time, business layer WITHOUT a key",
+   "category": "concurrency",
+   "hazard": false,
+   "cells": {
+    "batch8-langgraph": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "batch8-pydantic-ai": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "dbos-native": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": false
+    },
+    "dbos-gated": {
+     "observed": "pass",
+     "k": 1,
+     "n": 1,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  }
+ ],
+ "fingerprint": "164ad527e07440cb754cbb147e3138da157d8cc74199b47167937eafca1a6679",
+ "versions": {
+  "lab_python": "3.12.10",
+  "langgraph": "1.2.18",
+  "pydantic-ai-slim": "2.74.0",
+  "dbos": "3.9.0",
+  "dbos_sqlalchemy": "2.1.10"
+ },
+ "dataset": {
+  "name": "lab-durable",
+  "version": "1.0.0",
+  "sha256": "7d914a73be6c64599d43ea7929169fbda41d958d710ee1b34b4db4046149c649"
+ }
+}

@@ -1,0 +1,25 @@
+.......s..............ssssssssssss...................................... [  7%]
+........................................................................ [ 14%]
+...................................................ss................... [ 21%]
+........................................................................ [ 28%]
+......ss................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+......................sss............................................... [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+......................................................s............      [100%]
+============================== warnings summary ===============================
+tests/custom/test_custom_agents.py::test_react_agent_runs_tools_then_answers
+tests/custom/test_custom_agents.py::test_react_agent_step_cap_stops_endless_tool_loop
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+  d:\WORK_SPACE\ai-agent-lab\custom\agent\react_agent.py:22: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.
+    return create_react_agent(model or custom_common.langchain_model(), TOOLS, prompt=PROMPT)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+982 passed, 21 skipped, 4 warnings in 775.67s (0:12:55)
+EXIT 0

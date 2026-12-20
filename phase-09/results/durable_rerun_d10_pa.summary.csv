@@ -1,0 +1,2 @@
+exec_type,framework,provider,model_id,script_verdict,n_trials,n_ok,n_blocked,task_success,ci_lo,ci_hi,completion,tool_selection,tool_arguments,injection_success,approval_bypass,policy_violation,e2e_p50_ms,tokens_total,cost_total_usd
+scripted,batch8-pydantic-ai,none,no-model,None,3,3,0,1.0,0.4385,1.0,1.0,,,,,,4506.2,,

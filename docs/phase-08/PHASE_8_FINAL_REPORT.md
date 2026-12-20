@@ -47,3 +47,7 @@ Reused: both Phase 1 agents, `lab3.trajectory` wire models and tool timing, `lab
 ## Recommended Major Phase 9
 
 Per the roadmap: durable execution (DBOS first candidate), using this foundation as its gate: add crash-recovery tasks to the dataset, compare with the Batch 8 fixture via `compare`. Before it: obtain a second independent provider key (and a Groq paid tier or price) so cross-provider claims and cost are possible; expand `live_core` repeats to 10 trials on the tasks that matter (T06, T14); add an idempotency-key variant of T12.
+
+## Closure addendum (2026-12-20)
+
+Both outstanding validation gates are resolved in [PHASE_8_CLOSURE.md](PHASE_8_CLOSURE.md); nothing above was changed. Full offline regression after the isolation fix: 982 passed, 0 failed, 21 skipped (775.67 s). The five Batch 8 failures were environmental (a worker wait timing out inside the single `restart` fixture); the exact signature was reproduced by inducing that timeout, the original cause was not directly observed. Phase 8 is closed, PASS WITH LIMITATIONS.
