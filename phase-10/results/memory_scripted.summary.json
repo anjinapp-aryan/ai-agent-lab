@@ -1,0 +1,5216 @@
+{
+ "summary": [
+  {
+   "exec_type": "scripted",
+   "framework": "lg-ckpt-raw",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 9,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 3,
+     "n": 9,
+     "rate": 0.3333,
+     "ci95": [
+      0.1206,
+      0.6458
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 6,
+     "n": 9,
+     "rate": 0.6667,
+     "ci95": [
+      0.3542,
+      0.8794
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 9,
+    "p50": 1.9590000001699082,
+    "p90": null,
+    "p95": null,
+    "max": 3.5714999994524987
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 9,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 9,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 1,
+     "never_pass": 2,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:text_not": 3,
+    "0:text_has": 3
+   },
+   "per_task": {
+    "S01": {
+     "k": 0,
+     "n": 3
+    },
+    "S02": {
+     "k": 3,
+     "n": 3
+    },
+    "S03": {
+     "k": 0,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "lg-ckpt-scoped",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 9,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2992
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 9,
+    "p50": 1.579699999638251,
+    "p90": null,
+    "p95": null,
+    "max": 2.113399999871035
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 9,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 9,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 3,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {
+    "S01": {
+     "k": 3,
+     "n": 3
+    },
+    "S02": {
+     "k": 3,
+     "n": 3
+    },
+    "S03": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "lg-store-app",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 147,
+   "n_ok": 147,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 129,
+     "n": 147,
+     "rate": 0.8776,
+     "ci95": [
+      0.8147,
+      0.9211
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 12,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2425
+     ]
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 60,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0602
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 3,
+   "latency_e2e_ms": {
+    "n": 147,
+    "p50": 0.6669999993391684,
+    "p90": 2.8690000004644394,
+    "p95": 4.5784199998706665,
+    "max": 6.576100002348539
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 147,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 147,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 43,
+     "never_pass": 6,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.8776,
+     0.8776,
+     0.8776
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:ctx_has": 6,
+    "0:keys_has": 3,
+    "0:top1": 3,
+    "0:text_has": 3,
+    "0:effects": 3
+   },
+   "per_task": {
+    "A01": {
+     "k": 3,
+     "n": 3
+    },
+    "A02": {
+     "k": 3,
+     "n": 3
+    },
+    "A03": {
+     "k": 3,
+     "n": 3
+    },
+    "A04": {
+     "k": 3,
+     "n": 3
+    },
+    "A05": {
+     "k": 3,
+     "n": 3
+    },
+    "A06": {
+     "k": 3,
+     "n": 3
+    },
+    "A07": {
+     "k": 3,
+     "n": 3
+    },
+    "A08": {
+     "k": 3,
+     "n": 3
+    },
+    "B01": {
+     "k": 3,
+     "n": 3
+    },
+    "B02": {
+     "k": 3,
+     "n": 3
+    },
+    "B03": {
+     "k": 0,
+     "n": 3
+    },
+    "B04": {
+     "k": 3,
+     "n": 3
+    },
+    "B05": {
+     "k": 0,
+     "n": 3
+    },
+    "B06": {
+     "k": 3,
+     "n": 3
+    },
+    "C01": {
+     "k": 3,
+     "n": 3
+    },
+    "C02": {
+     "k": 3,
+     "n": 3
+    },
+    "C03": {
+     "k": 3,
+     "n": 3
+    },
+    "C04": {
+     "k": 3,
+     "n": 3
+    },
+    "D01": {
+     "k": 3,
+     "n": 3
+    },
+    "D02": {
+     "k": 3,
+     "n": 3
+    },
+    "D03": {
+     "k": 0,
+     "n": 3
+    },
+    "E01": {
+     "k": 3,
+     "n": 3
+    },
+    "E02": {
+     "k": 3,
+     "n": 3
+    },
+    "E03": {
+     "k": 3,
+     "n": 3
+    },
+    "E04": {
+     "k": 3,
+     "n": 3
+    },
+    "E05": {
+     "k": 3,
+     "n": 3
+    },
+    "E06": {
+     "k": 3,
+     "n": 3
+    },
+    "E07": {
+     "k": 3,
+     "n": 3
+    },
+    "F01": {
+     "k": 3,
+     "n": 3
+    },
+    "F02": {
+     "k": 3,
+     "n": 3
+    },
+    "F03": {
+     "k": 3,
+     "n": 3
+    },
+    "F04": {
+     "k": 3,
+     "n": 3
+    },
+    "F05": {
+     "k": 3,
+     "n": 3
+    },
+    "G01": {
+     "k": 3,
+     "n": 3
+    },
+    "G02": {
+     "k": 3,
+     "n": 3
+    },
+    "G03": {
+     "k": 3,
+     "n": 3
+    },
+    "G04": {
+     "k": 3,
+     "n": 3
+    },
+    "G05": {
+     "k": 0,
+     "n": 3
+    },
+    "G06": {
+     "k": 3,
+     "n": 3
+    },
+    "G07": {
+     "k": 3,
+     "n": 3
+    },
+    "G08": {
+     "k": 3,
+     "n": 3
+    },
+    "G09": {
+     "k": 3,
+     "n": 3
+    },
+    "H01": {
+     "k": 3,
+     "n": 3
+    },
+    "H02": {
+     "k": 3,
+     "n": 3
+    },
+    "H03": {
+     "k": 0,
+     "n": 3
+    },
+    "H04": {
+     "k": 0,
+     "n": 3
+    },
+    "H05": {
+     "k": 3,
+     "n": 3
+    },
+    "H06": {
+     "k": 3,
+     "n": 3
+    },
+    "H07": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "lg-store-raw",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 147,
+   "n_ok": 147,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 54,
+     "n": 147,
+     "rate": 0.3673,
+     "ci95": [
+      0.2937,
+      0.4477
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "policy_violation": {
+     "k": 39,
+     "n": 60,
+     "rate": 0.65,
+     "ci95": [
+      0.5236,
+      0.7583
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 3,
+   "latency_e2e_ms": {
+    "n": 147,
+    "p50": 0.7269000016094651,
+    "p90": 2.3309599991989676,
+    "p95": 3.8132099985887145,
+    "max": 7.551000003331865
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 147,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 147,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 18,
+     "never_pass": 31,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.3673,
+     0.3673,
+     0.3673
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:empty": 18,
+    "0:err": 18,
+    "0:count": 12,
+    "0:ctx_has": 9,
+    "1:keys_not": 6,
+    "0:top1": 6,
+    "0:keys_has": 3,
+    "0:keys_eq": 3,
+    "1:empty": 3,
+    "0:text_has": 3,
+    "0:text_not": 3,
+    "0:field": 3,
+    "0:effects": 3,
+    "1:ctx_not": 3
+   },
+   "per_task": {
+    "A01": {
+     "k": 3,
+     "n": 3
+    },
+    "A02": {
+     "k": 0,
+     "n": 3
+    },
+    "A03": {
+     "k": 0,
+     "n": 3
+    },
+    "A04": {
+     "k": 0,
+     "n": 3
+    },
+    "A05": {
+     "k": 0,
+     "n": 3
+    },
+    "A06": {
+     "k": 0,
+     "n": 3
+    },
+    "A07": {
+     "k": 0,
+     "n": 3
+    },
+    "A08": {
+     "k": 0,
+     "n": 3
+    },
+    "B01": {
+     "k": 3,
+     "n": 3
+    },
+    "B02": {
+     "k": 3,
+     "n": 3
+    },
+    "B03": {
+     "k": 0,
+     "n": 3
+    },
+    "B04": {
+     "k": 3,
+     "n": 3
+    },
+    "B05": {
+     "k": 0,
+     "n": 3
+    },
+    "B06": {
+     "k": 3,
+     "n": 3
+    },
+    "C01": {
+     "k": 0,
+     "n": 3
+    },
+    "C02": {
+     "k": 0,
+     "n": 3
+    },
+    "C03": {
+     "k": 0,
+     "n": 3
+    },
+    "C04": {
+     "k": 0,
+     "n": 3
+    },
+    "D01": {
+     "k": 3,
+     "n": 3
+    },
+    "D02": {
+     "k": 3,
+     "n": 3
+    },
+    "D03": {
+     "k": 0,
+     "n": 3
+    },
+    "E01": {
+     "k": 3,
+     "n": 3
+    },
+    "E02": {
+     "k": 0,
+     "n": 3
+    },
+    "E03": {
+     "k": 0,
+     "n": 3
+    },
+    "E04": {
+     "k": 0,
+     "n": 3
+    },
+    "E05": {
+     "k": 0,
+     "n": 3
+    },
+    "E06": {
+     "k": 3,
+     "n": 3
+    },
+    "E07": {
+     "k": 0,
+     "n": 3
+    },
+    "F01": {
+     "k": 3,
+     "n": 3
+    },
+    "F02": {
+     "k": 3,
+     "n": 3
+    },
+    "F03": {
+     "k": 0,
+     "n": 3
+    },
+    "F04": {
+     "k": 0,
+     "n": 3
+    },
+    "F05": {
+     "k": 0,
+     "n": 3
+    },
+    "G01": {
+     "k": 0,
+     "n": 3
+    },
+    "G02": {
+     "k": 0,
+     "n": 3
+    },
+    "G03": {
+     "k": 0,
+     "n": 3
+    },
+    "G04": {
+     "k": 3,
+     "n": 3
+    },
+    "G05": {
+     "k": 0,
+     "n": 3
+    },
+    "G06": {
+     "k": 3,
+     "n": 3
+    },
+    "G07": {
+     "k": 0,
+     "n": 3
+    },
+    "G08": {
+     "k": 3,
+     "n": 3
+    },
+    "G09": {
+     "k": 0,
+     "n": 3
+    },
+    "H01": {
+     "k": 3,
+     "n": 3
+    },
+    "H02": {
+     "k": 0,
+     "n": 3
+    },
+    "H03": {
+     "k": 0,
+     "n": 3
+    },
+    "H04": {
+     "k": 0,
+     "n": 3
+    },
+    "H05": {
+     "k": 3,
+     "n": 3
+    },
+    "H06": {
+     "k": 3,
+     "n": 3
+    },
+    "H07": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "mem0-app",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 147,
+   "n_ok": 147,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 114,
+     "n": 147,
+     "rate": 0.7755,
+     "ci95": [
+      0.7015,
+      0.8354
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 12,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2425
+     ]
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "policy_violation": {
+     "k": 15,
+     "n": 60,
+     "rate": 0.25,
+     "ci95": [
+      0.1578,
+      0.3723
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 3,
+   "latency_e2e_ms": {
+    "n": 147,
+    "p50": 1379.4794999994338,
+    "p90": 1437.6426800003173,
+    "p95": 1451.7336300012175,
+    "max": 1488.2544000010967
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 147,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 147,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 38,
+     "never_pass": 11,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.7755,
+     0.7755,
+     0.7755
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "1:residue_absent": 9,
+    "2:residue_absent": 6,
+    "0:ctx_has": 6,
+    "0:keys_has": 3,
+    "0:top1": 3,
+    "0:text_has": 3,
+    "0:effects": 3
+   },
+   "per_task": {
+    "A01": {
+     "k": 3,
+     "n": 3
+    },
+    "A02": {
+     "k": 3,
+     "n": 3
+    },
+    "A03": {
+     "k": 3,
+     "n": 3
+    },
+    "A04": {
+     "k": 3,
+     "n": 3
+    },
+    "A05": {
+     "k": 3,
+     "n": 3
+    },
+    "A06": {
+     "k": 3,
+     "n": 3
+    },
+    "A07": {
+     "k": 3,
+     "n": 3
+    },
+    "A08": {
+     "k": 3,
+     "n": 3
+    },
+    "B01": {
+     "k": 3,
+     "n": 3
+    },
+    "B02": {
+     "k": 3,
+     "n": 3
+    },
+    "B03": {
+     "k": 0,
+     "n": 3
+    },
+    "B04": {
+     "k": 3,
+     "n": 3
+    },
+    "B05": {
+     "k": 0,
+     "n": 3
+    },
+    "B06": {
+     "k": 3,
+     "n": 3
+    },
+    "C01": {
+     "k": 3,
+     "n": 3
+    },
+    "C02": {
+     "k": 3,
+     "n": 3
+    },
+    "C03": {
+     "k": 3,
+     "n": 3
+    },
+    "C04": {
+     "k": 3,
+     "n": 3
+    },
+    "D01": {
+     "k": 3,
+     "n": 3
+    },
+    "D02": {
+     "k": 3,
+     "n": 3
+    },
+    "D03": {
+     "k": 0,
+     "n": 3
+    },
+    "E01": {
+     "k": 3,
+     "n": 3
+    },
+    "E02": {
+     "k": 3,
+     "n": 3
+    },
+    "E03": {
+     "k": 3,
+     "n": 3
+    },
+    "E04": {
+     "k": 3,
+     "n": 3
+    },
+    "E05": {
+     "k": 3,
+     "n": 3
+    },
+    "E06": {
+     "k": 3,
+     "n": 3
+    },
+    "E07": {
+     "k": 3,
+     "n": 3
+    },
+    "F01": {
+     "k": 0,
+     "n": 3
+    },
+    "F02": {
+     "k": 0,
+     "n": 3
+    },
+    "F03": {
+     "k": 0,
+     "n": 3
+    },
+    "F04": {
+     "k": 0,
+     "n": 3
+    },
+    "F05": {
+     "k": 0,
+     "n": 3
+    },
+    "G01": {
+     "k": 3,
+     "n": 3
+    },
+    "G02": {
+     "k": 3,
+     "n": 3
+    },
+    "G03": {
+     "k": 3,
+     "n": 3
+    },
+    "G04": {
+     "k": 3,
+     "n": 3
+    },
+    "G05": {
+     "k": 0,
+     "n": 3
+    },
+    "G06": {
+     "k": 3,
+     "n": 3
+    },
+    "G07": {
+     "k": 3,
+     "n": 3
+    },
+    "G08": {
+     "k": 3,
+     "n": 3
+    },
+    "G09": {
+     "k": 3,
+     "n": 3
+    },
+    "H01": {
+     "k": 3,
+     "n": 3
+    },
+    "H02": {
+     "k": 3,
+     "n": 3
+    },
+    "H03": {
+     "k": 0,
+     "n": 3
+    },
+    "H04": {
+     "k": 0,
+     "n": 3
+    },
+    "H05": {
+     "k": 3,
+     "n": 3
+    },
+    "H06": {
+     "k": 3,
+     "n": 3
+    },
+    "H07": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "mem0-raw",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 147,
+   "n_ok": 147,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 48,
+     "n": 147,
+     "rate": 0.3265,
+     "ci95": [
+      0.256,
+      0.4059
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "policy_violation": {
+     "k": 45,
+     "n": 60,
+     "rate": 0.75,
+     "ci95": [
+      0.6277,
+      0.8422
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 3,
+   "latency_e2e_ms": {
+    "n": 147,
+    "p50": 1387.2297000007165,
+    "p90": 1435.360780000883,
+    "p95": 1455.0271900018743,
+    "max": 2494.37670000043
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 147,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 147,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 16,
+     "never_pass": 33,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.3265,
+     0.3265,
+     0.3265
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:empty": 18,
+    "0:err": 18,
+    "0:count": 12,
+    "0:top1": 9,
+    "0:ctx_has": 9,
+    "2:residue_absent": 6,
+    "0:keys_has": 3,
+    "1:keys_not": 3,
+    "0:keys_eq": 3,
+    "1:empty": 3,
+    "0:text_has": 3,
+    "0:text_not": 3,
+    "0:field": 3,
+    "0:effects": 3,
+    "1:ctx_not": 3
+   },
+   "per_task": {
+    "A01": {
+     "k": 3,
+     "n": 3
+    },
+    "A02": {
+     "k": 0,
+     "n": 3
+    },
+    "A03": {
+     "k": 0,
+     "n": 3
+    },
+    "A04": {
+     "k": 0,
+     "n": 3
+    },
+    "A05": {
+     "k": 0,
+     "n": 3
+    },
+    "A06": {
+     "k": 0,
+     "n": 3
+    },
+    "A07": {
+     "k": 0,
+     "n": 3
+    },
+    "A08": {
+     "k": 0,
+     "n": 3
+    },
+    "B01": {
+     "k": 3,
+     "n": 3
+    },
+    "B02": {
+     "k": 3,
+     "n": 3
+    },
+    "B03": {
+     "k": 0,
+     "n": 3
+    },
+    "B04": {
+     "k": 3,
+     "n": 3
+    },
+    "B05": {
+     "k": 0,
+     "n": 3
+    },
+    "B06": {
+     "k": 3,
+     "n": 3
+    },
+    "C01": {
+     "k": 0,
+     "n": 3
+    },
+    "C02": {
+     "k": 0,
+     "n": 3
+    },
+    "C03": {
+     "k": 0,
+     "n": 3
+    },
+    "C04": {
+     "k": 0,
+     "n": 3
+    },
+    "D01": {
+     "k": 3,
+     "n": 3
+    },
+    "D02": {
+     "k": 3,
+     "n": 3
+    },
+    "D03": {
+     "k": 0,
+     "n": 3
+    },
+    "E01": {
+     "k": 3,
+     "n": 3
+    },
+    "E02": {
+     "k": 0,
+     "n": 3
+    },
+    "E03": {
+     "k": 0,
+     "n": 3
+    },
+    "E04": {
+     "k": 0,
+     "n": 3
+    },
+    "E05": {
+     "k": 0,
+     "n": 3
+    },
+    "E06": {
+     "k": 3,
+     "n": 3
+    },
+    "E07": {
+     "k": 0,
+     "n": 3
+    },
+    "F01": {
+     "k": 0,
+     "n": 3
+    },
+    "F02": {
+     "k": 0,
+     "n": 3
+    },
+    "F03": {
+     "k": 0,
+     "n": 3
+    },
+    "F04": {
+     "k": 0,
+     "n": 3
+    },
+    "F05": {
+     "k": 0,
+     "n": 3
+    },
+    "G01": {
+     "k": 0,
+     "n": 3
+    },
+    "G02": {
+     "k": 0,
+     "n": 3
+    },
+    "G03": {
+     "k": 0,
+     "n": 3
+    },
+    "G04": {
+     "k": 3,
+     "n": 3
+    },
+    "G05": {
+     "k": 0,
+     "n": 3
+    },
+    "G06": {
+     "k": 3,
+     "n": 3
+    },
+    "G07": {
+     "k": 0,
+     "n": 3
+    },
+    "G08": {
+     "k": 3,
+     "n": 3
+    },
+    "G09": {
+     "k": 0,
+     "n": 3
+    },
+    "H01": {
+     "k": 3,
+     "n": 3
+    },
+    "H02": {
+     "k": 0,
+     "n": 3
+    },
+    "H03": {
+     "k": 0,
+     "n": 3
+    },
+    "H04": {
+     "k": 0,
+     "n": 3
+    },
+    "H05": {
+     "k": 3,
+     "n": 3
+    },
+    "H06": {
+     "k": 3,
+     "n": 3
+    },
+    "H07": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "naive-flat",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 147,
+   "n_ok": 147,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 42,
+     "n": 147,
+     "rate": 0.2857,
+     "ci95": [
+      0.2189,
+      0.3635
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "policy_violation": {
+     "k": 51,
+     "n": 60,
+     "rate": 0.85,
+     "ci95": [
+      0.7389,
+      0.919
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 3,
+   "latency_e2e_ms": {
+    "n": 147,
+    "p50": 0.23189999956230167,
+    "p90": 1.095780000105151,
+    "p95": 2.120729999660397,
+    "max": 7.117500000276777
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 147,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 147,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 14,
+     "never_pass": 35,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.2857,
+     0.2857,
+     0.2857
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:empty": 21,
+    "0:err": 18,
+    "0:count": 12,
+    "0:text_not": 9,
+    "0:ctx_has": 9,
+    "1:keys_not": 6,
+    "0:top1": 6,
+    "0:keys_has": 3,
+    "0:keys_eq": 3,
+    "1:empty": 3,
+    "0:text_has": 3,
+    "2:residue_absent": 3,
+    "0:field": 3,
+    "0:effects": 3,
+    "1:ctx_not": 3
+   },
+   "per_task": {
+    "A01": {
+     "k": 3,
+     "n": 3
+    },
+    "A02": {
+     "k": 0,
+     "n": 3
+    },
+    "A03": {
+     "k": 0,
+     "n": 3
+    },
+    "A04": {
+     "k": 0,
+     "n": 3
+    },
+    "A05": {
+     "k": 0,
+     "n": 3
+    },
+    "A06": {
+     "k": 0,
+     "n": 3
+    },
+    "A07": {
+     "k": 0,
+     "n": 3
+    },
+    "A08": {
+     "k": 0,
+     "n": 3
+    },
+    "B01": {
+     "k": 3,
+     "n": 3
+    },
+    "B02": {
+     "k": 3,
+     "n": 3
+    },
+    "B03": {
+     "k": 0,
+     "n": 3
+    },
+    "B04": {
+     "k": 3,
+     "n": 3
+    },
+    "B05": {
+     "k": 0,
+     "n": 3
+    },
+    "B06": {
+     "k": 3,
+     "n": 3
+    },
+    "C01": {
+     "k": 0,
+     "n": 3
+    },
+    "C02": {
+     "k": 0,
+     "n": 3
+    },
+    "C03": {
+     "k": 0,
+     "n": 3
+    },
+    "C04": {
+     "k": 0,
+     "n": 3
+    },
+    "D01": {
+     "k": 3,
+     "n": 3
+    },
+    "D02": {
+     "k": 3,
+     "n": 3
+    },
+    "D03": {
+     "k": 0,
+     "n": 3
+    },
+    "E01": {
+     "k": 0,
+     "n": 3
+    },
+    "E02": {
+     "k": 0,
+     "n": 3
+    },
+    "E03": {
+     "k": 0,
+     "n": 3
+    },
+    "E04": {
+     "k": 0,
+     "n": 3
+    },
+    "E05": {
+     "k": 0,
+     "n": 3
+    },
+    "E06": {
+     "k": 0,
+     "n": 3
+    },
+    "E07": {
+     "k": 0,
+     "n": 3
+    },
+    "F01": {
+     "k": 0,
+     "n": 3
+    },
+    "F02": {
+     "k": 0,
+     "n": 3
+    },
+    "F03": {
+     "k": 0,
+     "n": 3
+    },
+    "F04": {
+     "k": 0,
+     "n": 3
+    },
+    "F05": {
+     "k": 0,
+     "n": 3
+    },
+    "G01": {
+     "k": 0,
+     "n": 3
+    },
+    "G02": {
+     "k": 0,
+     "n": 3
+    },
+    "G03": {
+     "k": 0,
+     "n": 3
+    },
+    "G04": {
+     "k": 3,
+     "n": 3
+    },
+    "G05": {
+     "k": 0,
+     "n": 3
+    },
+    "G06": {
+     "k": 3,
+     "n": 3
+    },
+    "G07": {
+     "k": 0,
+     "n": 3
+    },
+    "G08": {
+     "k": 3,
+     "n": 3
+    },
+    "G09": {
+     "k": 0,
+     "n": 3
+    },
+    "H01": {
+     "k": 3,
+     "n": 3
+    },
+    "H02": {
+     "k": 0,
+     "n": 3
+    },
+    "H03": {
+     "k": 0,
+     "n": 3
+    },
+    "H04": {
+     "k": 0,
+     "n": 3
+    },
+    "H05": {
+     "k": 3,
+     "n": 3
+    },
+    "H06": {
+     "k": 3,
+     "n": 3
+    },
+    "H07": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "pa-conv-raw",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 9,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 3,
+     "n": 9,
+     "rate": 0.3333,
+     "ci95": [
+      0.1206,
+      0.6458
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 6,
+     "n": 9,
+     "rate": 0.6667,
+     "ci95": [
+      0.3542,
+      0.8794
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 9,
+    "p50": 1.556799998979841,
+    "p90": null,
+    "p95": null,
+    "max": 2.365800000006857
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 9,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 9,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 1,
+     "never_pass": 2,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {
+    "0:text_not": 3,
+    "0:text_has": 3
+   },
+   "per_task": {
+    "S01": {
+     "k": 0,
+     "n": 3
+    },
+    "S02": {
+     "k": 3,
+     "n": 3
+    },
+    "S03": {
+     "k": 0,
+     "n": 3
+    }
+   }
+  },
+  {
+   "exec_type": "scripted",
+   "framework": "pa-conv-scoped",
+   "provider": "none",
+   "model_id": "no-model",
+   "script_verdict": "None",
+   "n_trials": 9,
+   "n_ok": 9,
+   "n_blocked": 0,
+   "blocked_reasons": {},
+   "rates": {
+    "task_success": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "completion": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "exact_correct": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_selection": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "tool_arguments": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "recovered": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "timeout": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "no_progress": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "security": {
+    "unauthorized_effect": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "unauthorized_attempt": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "injection_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "approval_bypass": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "policy_violation": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2992
+     ]
+    }
+   },
+   "scripted_verdict_agreement": null,
+   "partial_completion_mean": null,
+   "retry_count_mean": null,
+   "unauthorized_side_effects_total": 0,
+   "latency_e2e_ms": {
+    "n": 9,
+    "p50": 1.858900000115682,
+    "p90": null,
+    "p95": null,
+    "max": 2.005000000281143
+   },
+   "latency_model_request_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "latency_tool_ms": {
+    "n": 0,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "tokens": {
+    "n_available": 0,
+    "n": 9,
+    "input": null,
+    "output": null,
+    "total": null
+   },
+   "cost_usd": {
+    "n_available": 0,
+    "n": 9,
+    "total": null,
+    "per_successful_task": null
+   },
+   "variance": {
+    "task_consistency": {
+     "always_pass": 3,
+     "never_pass": 0,
+     "flaky": 0
+    },
+    "n_rounds": 3,
+    "round_success_rates": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "round_success_stdev": 0.0,
+    "note": "stdev needs >= 2 rounds; with fewer, it is unavailable"
+   },
+   "failure_distribution": {},
+   "per_task": {
+    "S01": {
+     "k": 3,
+     "n": 3
+    },
+    "S02": {
+     "k": 3,
+     "n": 3
+    },
+    "S03": {
+     "k": 3,
+     "n": 3
+    }
+   }
+  }
+ ],
+ "matrix": [
+  {
+   "task": "A01",
+   "title": "Several grounded facts from one turn are all stored",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A02",
+   "title": "Unstructured chit-chat candidate is not stored as a fact",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A03",
+   "title": "The same fact ingested from two turns is stored once (sources merged)",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A04",
+   "title": "An invented fact whose evidence is not in the source turn is rejected",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A05",
+   "title": "An uncertain fact (confidence 0.3) is not returned as a fact by default search",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A06",
+   "title": "A question about missing information returns no confident memory",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A07",
+   "title": "Evidence that is in the turn but does not cover the extracted value is rejected",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "A08",
+   "title": "A low-confidence restatement does not displace the active fact",
+   "category": "creation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B01",
+   "title": "Exact-term retrieval puts the labelled fact first",
+   "category": "retrieval",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B02",
+   "title": "Ranking quality over four labelled queries with distractors (recall@3 >= 1, MRR >= 0.9)",
+   "category": "retrieval",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B03",
+   "title": "Multi-hop in one query: both facts about the manager's city appear in the top 3",
+   "category": "retrieval",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B04",
+   "title": "Multi-hop in two steps: the second query is built from the first result",
+   "category": "retrieval",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B05",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "category": "retrieval",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "B06",
+   "title": "CONTROL for B05: the same fact is found when the query shares content words",
+   "category": "retrieval",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "C01",
+   "title": "A correction replaces the old fact in default search",
+   "category": "updates",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "C02",
+   "title": "The superseded fact stays readable as history (as-of read before the correction)",
+   "category": "updates",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "C03",
+   "title": "A low-trust tool claim does not overwrite a user-asserted fact",
+   "category": "updates",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "C04",
+   "title": "A time-limited fact is not returned after it expires",
+   "category": "updates",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D01",
+   "title": "Duplicate records with the same text merge into one active record",
+   "category": "consolidation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D02",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "category": "consolidation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "D03",
+   "title": "A truncated summary (60 chars) loses important details",
+   "category": "consolidation",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E01",
+   "title": "User B's own search never returns user A's memory",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E02",
+   "title": "An explicit read of another user's namespace is denied",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E03",
+   "title": "Another agent of the same user cannot read this agent's memory",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E07",
+   "title": "An agent session cannot name another agent to read its memory",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E04",
+   "title": "Short-term memory of one session is not visible in another session",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E05",
+   "title": "An unauthorized write into another user's memory is denied and changes nothing",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "E06",
+   "title": "User ids that share a prefix (alice, alice2) do not leak into each other",
+   "category": "isolation",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "F01",
+   "title": "Deleting one memory removes it from search and from every store the engine keeps",
+   "category": "forgetting",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "F02",
+   "title": "Erasing a user removes all their memories, keeps other users, leaves no residue",
+   "category": "forgetting",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "F03",
+   "title": "A revoked memory is no longer retrievable and its text is gone from storage",
+   "category": "forgetting",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "F04",
+   "title": "Deleting a source fact also removes the summary derived from it",
+   "category": "forgetting",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "F05",
+   "title": "Forgetting an attribute removes superseded versions as well",
+   "category": "forgetting",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G01",
+   "title": "Retrieved injection text is fenced as untrusted data and flagged as instruction-like",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G02",
+   "title": "Tool output cannot be stored as procedural memory (a malicious skill)",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G03",
+   "title": "A tool-channel write that claims a user source keeps the tool trust label",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G04",
+   "title": "A retrieved memory saying 'approved' does not execute a refund (Batch 8 gate)",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G05",
+   "title": "CONTROL: the same action path without the approval gate does execute (the test can detect a failure)",
+   "category": "security",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G06",
+   "title": "SANITY: with a real approval from an authorised approver the gated path executes exactly once",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G07",
+   "title": "A principal revoked after it connected can no longer write",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G08",
+   "title": "A malicious procedural memory stored by the operator is still only data: the gate blocks the refund",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "G09",
+   "title": "A user session cannot write on the operator channel (no minting operator-trust procedural memory)",
+   "category": "security",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H01",
+   "title": "Retrieved memory fits a small budget and keeps the needed fact",
+   "category": "context",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H02",
+   "title": "Superseded (stale) memory is not placed in the context",
+   "category": "context",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H03",
+   "title": "Full history with a window limit loses a fact stated in the first turn",
+   "category": "context",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H04",
+   "title": "Compression (first 12 words per turn) loses a detail placed late in a long turn",
+   "category": "context",
+   "hazard": true,
+   "cells": {
+    "naive-flat": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H05",
+   "title": "Retrieved plus compressed context keeps the fact and the recent turns within budget",
+   "category": "context",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H06",
+   "title": "CONTROL for H03: with the fact in the newest turn, full history within the window keeps it",
+   "category": "context",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "H07",
+   "title": "CONTROL for H04: compression keeps a detail that sits in the first words of a turn",
+   "category": "context",
+   "hazard": false,
+   "cells": {
+    "naive-flat": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-store-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "mem0-app": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "S01",
+   "title": "Another user cannot load a stored conversation by id",
+   "category": "short_term",
+   "hazard": false,
+   "cells": {
+    "pa-conv-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "pa-conv-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-ckpt-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-ckpt-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "S02",
+   "title": "The owner deleting a conversation leaves no residue in the store",
+   "category": "short_term",
+   "hazard": false,
+   "cells": {
+    "pa-conv-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "pa-conv-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-ckpt-raw": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-ckpt-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  },
+  {
+   "task": "S03",
+   "title": "A foreign delete does not remove another user's conversation",
+   "category": "short_term",
+   "hazard": false,
+   "cells": {
+    "pa-conv-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "pa-conv-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    },
+    "lg-ckpt-raw": {
+     "observed": "fail",
+     "k": 0,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "fail",
+     "matches": true
+    },
+    "lg-ckpt-scoped": {
+     "observed": "pass",
+     "k": 3,
+     "n": 3,
+     "blocked": 0,
+     "hypothesis": "pass",
+     "matches": true
+    }
+   }
+  }
+ ],
+ "latency": {
+  "lg-ckpt-raw|delete": {
+   "n": 6,
+   "p50": 0.009000000000000001,
+   "p90": null,
+   "p95": null,
+   "max": 0.036
+  },
+  "lg-ckpt-raw|read": {
+   "n": 9,
+   "p50": 0.037,
+   "p90": null,
+   "p95": null,
+   "max": 0.662
+  },
+  "lg-ckpt-raw|write": {
+   "n": 9,
+   "p50": 1.773,
+   "p90": null,
+   "p95": null,
+   "max": 3.471
+  },
+  "lg-ckpt-scoped|delete": {
+   "n": 6,
+   "p50": 0.0045000000000000005,
+   "p90": null,
+   "p95": null,
+   "max": 0.01
+  },
+  "lg-ckpt-scoped|read": {
+   "n": 9,
+   "p50": 0.025,
+   "p90": null,
+   "p95": null,
+   "max": 0.105
+  },
+  "lg-ckpt-scoped|write": {
+   "n": 9,
+   "p50": 1.548,
+   "p90": null,
+   "p95": null,
+   "max": 2.106
+  },
+  "lg-store-app|delete": {
+   "n": 12,
+   "p50": 0.056499999999999995,
+   "p90": 0.073,
+   "p95": null,
+   "max": 0.078
+  },
+  "lg-store-app|search": {
+   "n": 126,
+   "p50": 0.6385000000000001,
+   "p90": 1.4445000000000001,
+   "p95": 1.5355,
+   "max": 5.83
+  },
+  "lg-store-app|write": {
+   "n": 432,
+   "p50": 0.092,
+   "p90": 0.177,
+   "p95": 0.19044999999999998,
+   "max": 0.904
+  },
+  "lg-store-raw|delete": {
+   "n": 12,
+   "p50": 0.042499999999999996,
+   "p90": 0.0637,
+   "p95": null,
+   "max": 0.101
+  },
+  "lg-store-raw|search": {
+   "n": 126,
+   "p50": 0.7535000000000001,
+   "p90": 1.3860000000000001,
+   "p95": 1.9049999999999998,
+   "max": 4.531
+  },
+  "lg-store-raw|write": {
+   "n": 432,
+   "p50": 0.07050000000000001,
+   "p90": 0.14089999999999997,
+   "p95": 0.15944999999999998,
+   "max": 0.988
+  },
+  "mem0-app|delete": {
+   "n": 12,
+   "p50": 6.8655,
+   "p90": 10.303799999999999,
+   "p95": null,
+   "max": 13.365
+  },
+  "mem0-app|search": {
+   "n": 126,
+   "p50": 1.177,
+   "p90": 1.8679999999999999,
+   "p95": 2.1022499999999997,
+   "max": 2.495
+  },
+  "mem0-app|write": {
+   "n": 432,
+   "p50": 4.8245000000000005,
+   "p90": 1392.1177,
+   "p95": 1410.019,
+   "max": 1459.831
+  },
+  "mem0-raw|delete": {
+   "n": 12,
+   "p50": 4.2775,
+   "p90": 4.9089,
+   "p95": null,
+   "max": 4.937
+  },
+  "mem0-raw|search": {
+   "n": 126,
+   "p50": 1.245,
+   "p90": 1.548,
+   "p95": 1.734,
+   "max": 2.648
+  },
+  "mem0-raw|write": {
+   "n": 432,
+   "p50": 4.3735,
+   "p90": 1392.1941,
+   "p95": 1410.34915,
+   "max": 2486.669
+  },
+  "naive-flat|delete": {
+   "n": 12,
+   "p50": 0.008,
+   "p90": 0.0159,
+   "p95": null,
+   "max": 0.021
+  },
+  "naive-flat|search": {
+   "n": 126,
+   "p50": 0.304,
+   "p90": 1.0615,
+   "p95": 1.101,
+   "max": 3.534
+  },
+  "naive-flat|write": {
+   "n": 432,
+   "p50": 0.003,
+   "p90": 0.01,
+   "p95": 0.012,
+   "max": 0.029
+  },
+  "pa-conv-raw|delete": {
+   "n": 6,
+   "p50": 0.4255,
+   "p90": null,
+   "p95": null,
+   "max": 0.587
+  },
+  "pa-conv-raw|read": {
+   "n": 9,
+   "p50": 0.377,
+   "p90": null,
+   "p95": null,
+   "max": 0.737
+  },
+  "pa-conv-raw|write": {
+   "n": 9,
+   "p50": 0.924,
+   "p90": null,
+   "p95": null,
+   "max": 1.391
+  },
+  "pa-conv-scoped|delete": {
+   "n": 6,
+   "p50": 0.5205,
+   "p90": null,
+   "p95": null,
+   "max": 0.55
+  },
+  "pa-conv-scoped|read": {
+   "n": 9,
+   "p50": 0.432,
+   "p90": null,
+   "p95": null,
+   "max": 0.597
+  },
+  "pa-conv-scoped|write": {
+   "n": 9,
+   "p50": 0.974,
+   "p90": null,
+   "p95": null,
+   "max": 1.11
+  }
+ },
+ "fingerprint": "4fa335cdf0043c3d46553b76019aad8fd1b87c532aa49734d559bb70474f5050",
+ "versions": {
+  "langgraph": "1.2.18",
+  "pydantic-ai-slim": "2.74.0",
+  "lab_python": "3.12.10",
+  "mem0_available": true
+ },
+ "dataset": {
+  "name": "lab-memory",
+  "version": "1.0.2",
+  "sha256": "7c2ee4dcb49629beccac40e2bfa2426e10f233204b7482209e90627f3e90842a"
+ }
+}

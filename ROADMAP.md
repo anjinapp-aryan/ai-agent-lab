@@ -22,3 +22,5 @@
 Note: `docs/security/PHASE_4_*` is a dependency-security phase (2026-12-08), not roadmap row 4. `docs/phase-05/` is a test-reliability phase, not roadmap row 5. `docs/phase-06/` is the observability / Phoenix / telemetry-security phase (not roadmap row 6; the roadmap's evaluation + observability row 7 is untouched by it beyond this local-viewer slice).
 
 Every phase begins with a fresh reuse audit for its capability (re-run `gh api` health checks; versions drift fast).
+
+| — | Memory and context engineering (Major Phase 10, `docs/phase-10/`; not a numbered roadmap row; the planned Memory row is covered only in part): native baselines, 52-scenario lab-memory dataset, isolation, deletion and poisoning tests, context-mode sweep, isolated Mem0 | PASS WITH LIMITATIONS (see docs/phase-10/PHASE_10_FINAL_REPORT.md) |

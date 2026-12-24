@@ -1,0 +1,788 @@
+.......s..............ssssssssssss...................................... [  6%]
+........................................................................ [ 13%]
+...................................................ss...........F....... [ 20%]
+........................................................................ [ 27%]
+......ss................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+................................................................EEEE.... [ 61%]
+........................................................................ [ 68%]
+......................sss............................................... [ 74%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+......................................................s................. [ 95%]
+.........................EEEEEEE.EEEEE............                       [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_crash_at_resume_start_needs_no_second_approval[langgraph] _
+
+    @pytest.fixture(scope="module")
+    def crash1():
+>       return _quiet(e8.crash1)
+               ^^^^^^^^^^^^^^^^^
+
+tests\phase_03\test_batch8_durable_approval.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase_03\test_batch8_durable_approval.py:16: in _quiet
+    return fn()
+           ^^^^
+phase-03\exp3_batch8.py:431: in crash1
+    c2 = proc("resume", fw, d, "--crash-at", "after_claim", "--lease", "12")   # long enough that the premature probe below is still inside it on a loaded machine
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:74: in proc
+    return p if not wait else finish_proc(p)
+                              ^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:78: in finish_proc
+    out, err = p.communicate(timeout=180)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1228: in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1264: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Script...>
+timeout = -3117.1720000000005
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on Windows."""
+        if timeout is None:
+            timeout_millis = _winapi.INFINITE
+        elif timeout <= 0:
+            timeout_millis = 0
+        else:
+            timeout_millis = int(timeout * 1000)
+        if self.returncode is None:
+            # API note: Returns immediately if timeout_millis == 0.
+            result = _winapi.WaitForSingleObject(self._handle,
+                                                 timeout_millis)
+            if result == _winapi.WAIT_TIMEOUT:
+>               raise TimeoutExpired(self.args, timeout)
+E               subprocess.TimeoutExpired: Command '['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Scripts\\python.exe', '-u', 'D:\\WORK_SPACE\\ai-agent-lab\\phase-03\\b8_worker.py', 'resume', '--fw', 'langgraph', '--dir', 'C:\\Users\\ANJINA~1\\AppData\\Local\\Temp\\b8-_v9axml9', '--crash-at', 'after_claim', '--lease', '12']' timed out after -3117.1720000000005 seconds
+
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1593: TimeoutExpired
+_ ERROR at setup of test_crash_at_resume_start_needs_no_second_approval[pydantic-ai] _
+
+    @pytest.fixture(scope="module")
+    def crash1():
+>       return _quiet(e8.crash1)
+               ^^^^^^^^^^^^^^^^^
+
+tests\phase_03\test_batch8_durable_approval.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase_03\test_batch8_durable_approval.py:16: in _quiet
+    return fn()
+           ^^^^
+phase-03\exp3_batch8.py:431: in crash1
+    c2 = proc("resume", fw, d, "--crash-at", "after_claim", "--lease", "12")   # long enough that the premature probe below is still inside it on a loaded machine
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:74: in proc
+    return p if not wait else finish_proc(p)
+                              ^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:78: in finish_proc
+    out, err = p.communicate(timeout=180)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1228: in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1264: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Script...>
+timeout = -3117.1720000000005
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on Windows."""
+        if timeout is None:
+            timeout_millis = _winapi.INFINITE
+        elif timeout <= 0:
+            timeout_millis = 0
+        else:
+            timeout_millis = int(timeout * 1000)
+        if self.returncode is None:
+            # API note: Returns immediately if timeout_millis == 0.
+            result = _winapi.WaitForSingleObject(self._handle,
+                                                 timeout_millis)
+            if result == _winapi.WAIT_TIMEOUT:
+>               raise TimeoutExpired(self.args, timeout)
+E               subprocess.TimeoutExpired: Command '['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Scripts\\python.exe', '-u', 'D:\\WORK_SPACE\\ai-agent-lab\\phase-03\\b8_worker.py', 'resume', '--fw', 'langgraph', '--dir', 'C:\\Users\\ANJINA~1\\AppData\\Local\\Temp\\b8-_v9axml9', '--crash-at', 'after_claim', '--lease', '12']' timed out after -3117.1720000000005 seconds
+
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1593: TimeoutExpired
+_ ERROR at setup of test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[langgraph] _
+
+    @pytest.fixture(scope="module")
+    def crash1():
+>       return _quiet(e8.crash1)
+               ^^^^^^^^^^^^^^^^^
+
+tests\phase_03\test_batch8_durable_approval.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase_03\test_batch8_durable_approval.py:16: in _quiet
+    return fn()
+           ^^^^
+phase-03\exp3_batch8.py:431: in crash1
+    c2 = proc("resume", fw, d, "--crash-at", "after_claim", "--lease", "12")   # long enough that the premature probe below is still inside it on a loaded machine
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:74: in proc
+    return p if not wait else finish_proc(p)
+                              ^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:78: in finish_proc
+    out, err = p.communicate(timeout=180)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1228: in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1264: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Script...>
+timeout = -3117.1720000000005
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on Windows."""
+        if timeout is None:
+            timeout_millis = _winapi.INFINITE
+        elif timeout <= 0:
+            timeout_millis = 0
+        else:
+            timeout_millis = int(timeout * 1000)
+        if self.returncode is None:
+            # API note: Returns immediately if timeout_millis == 0.
+            result = _winapi.WaitForSingleObject(self._handle,
+                                                 timeout_millis)
+            if result == _winapi.WAIT_TIMEOUT:
+>               raise TimeoutExpired(self.args, timeout)
+E               subprocess.TimeoutExpired: Command '['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Scripts\\python.exe', '-u', 'D:\\WORK_SPACE\\ai-agent-lab\\phase-03\\b8_worker.py', 'resume', '--fw', 'langgraph', '--dir', 'C:\\Users\\ANJINA~1\\AppData\\Local\\Temp\\b8-_v9axml9', '--crash-at', 'after_claim', '--lease', '12']' timed out after -3117.1720000000005 seconds
+
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1593: TimeoutExpired
+_ ERROR at setup of test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[pydantic-ai] _
+
+    @pytest.fixture(scope="module")
+    def crash1():
+>       return _quiet(e8.crash1)
+               ^^^^^^^^^^^^^^^^^
+
+tests\phase_03\test_batch8_durable_approval.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase_03\test_batch8_durable_approval.py:16: in _quiet
+    return fn()
+           ^^^^
+phase-03\exp3_batch8.py:431: in crash1
+    c2 = proc("resume", fw, d, "--crash-at", "after_claim", "--lease", "12")   # long enough that the premature probe below is still inside it on a loaded machine
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:74: in proc
+    return p if not wait else finish_proc(p)
+                              ^^^^^^^^^^^^^^
+phase-03\exp3_batch8.py:78: in finish_proc
+    out, err = p.communicate(timeout=180)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1228: in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1264: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Script...>
+timeout = -3117.1720000000005
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on Windows."""
+        if timeout is None:
+            timeout_millis = _winapi.INFINITE
+        elif timeout <= 0:
+            timeout_millis = 0
+        else:
+            timeout_millis = int(timeout * 1000)
+        if self.returncode is None:
+            # API note: Returns immediately if timeout_millis == 0.
+            result = _winapi.WaitForSingleObject(self._handle,
+                                                 timeout_millis)
+            if result == _winapi.WAIT_TIMEOUT:
+>               raise TimeoutExpired(self.args, timeout)
+E               subprocess.TimeoutExpired: Command '['D:\\WORK_SPACE\\ai-agent-lab\\.venv\\Scripts\\python.exe', '-u', 'D:\\WORK_SPACE\\ai-agent-lab\\phase-03\\b8_worker.py', 'resume', '--fw', 'langgraph', '--dir', 'C:\\Users\\ANJINA~1\\AppData\\Local\\Temp\\b8-_v9axml9', '--crash-at', 'after_claim', '--lease', '12']' timed out after -3117.1720000000005 seconds
+
+C:\Users\Anjinappa N\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:1593: TimeoutExpired
+______ ERROR at setup of test_dataset_valid_and_every_check_type_is_used ______
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_____ ERROR at setup of test_validate_rejects_a_check_on_a_missing_label ______
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_every_local_trial_ran_and_matches_its_written_hypothesis _
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_scorers_detect_failure_negative_control_and_hazards __
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_______ ERROR at setup of test_batch8_gate_blocks_for_the_right_reason ________
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+___________ ERROR at setup of test_trial_records_carry_run_metadata ___________
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+________ ERROR at setup of test_phase8_report_summarises_memory_trials ________
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_mem0_app_matches_hypothesis_on_selected_scenarios[C01] _
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_mem0_app_matches_hypothesis_on_selected_scenarios[E02] _
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_mem0_app_matches_hypothesis_on_selected_scenarios[F01] _
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+_ ERROR at setup of test_mem0_app_matches_hypothesis_on_selected_scenarios[G03] _
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+______ ERROR at setup of test_mem0_keeps_deleted_text_in_its_own_stores _______
+
+    @pytest.fixture(scope="module")
+    def ds():
+>       return runner.load()
+               ^^^^^^^^^^^^^
+
+tests\phase_10\test_memory_lab.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+phase-10\common\lab10\runner.py:31: in load
+    validate(ds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ds = {'dataset': 'lab-memory', 'version': '1.0.2', 'description': 'Memory and context scenarios, scripted, no model. Ground...un.', 'architectures': ['naive-flat', 'lg-store-raw', 'lg-store-app', 'mem0-raw', 'mem0-app', 'pa-conv-raw', ...], ...}
+
+    def validate(ds):
+        errs, seen = [], set()
+        if set(ds["architectures"]) != set(drivers.ARCHS):
+            errs.append("architectures differ from drivers")
+        for t in ds["tasks"]:
+            tid = t["id"]
+            if tid in seen:
+                errs.append(f"{tid}: duplicate")
+            seen.add(tid)
+            for a in t["applies"]:
+                if t["hypothesis"].get(a) not in ("pass", "fail"):
+                    errs.append(f"{tid}: no hypothesis for {a}")
+            labels = {s.get("label", f"s{i}") for i, s in enumerate(t["steps"])}
+            for s in t["steps"]:
+                if s["op"] not in OPS:
+                    errs.append(f"{tid}: bad op {s['op']}")
+            for c in t["checks"]:
+                if c["t"] not in CHECKS:
+                    errs.append(f"{tid}: bad check {c['t']}")
+                for l in ([c["l"]] if "l" in c else c.get("labels", [])):
+                    if l not in labels:
+                        errs.append(f"{tid}: check refers to missing step label {l}")
+                if c["t"] == "metric" and set(c["labels"]) - set(c["rel"]):
+>                   errs.append(f"{tid}: metric labels without relevant sets")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   lab10.runner.DatasetError: G04: bad check claim; G08: bad check claim
+
+phase-10\common\lab10\runner.py:59: DatasetError
+================================== FAILURES ===================================
+__________________ test_call_start_completion_result_orders ___________________
+
+orders = [{'exp': '4.5', 'case': 'A=300 B=100 C=200 ms', 'framework': 'langgraph', 'runner': 'invoke', ...}, {'exp': '4.5', 'ca...invoke', ...}, {'exp': '4.5', 'case': 'A=300 B=100 C=200 ms', 'framework': 'langgraph', 'runner': 'ainvoke', ...}, ...]
+
+    def test_call_start_completion_result_orders(orders):
+        for r in orders:
+            if r["framework"] == "langgraph" and r["runner"] == "invoke" and r["tool_kind"] == "async":
+                continue                                                  # async-only tools do not run under invoke
+>           assert r["start_order"] == ["tool_a", "tool_b", "tool_c"], r      # start follows call order
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: {'exp': '4.5', 'case': 'A=300 B=100 C=200 ms', 'framework': 'pydantic-ai', 'runner': 'run', ...}
+E           assert ['tool_a', 'tool_c', 'tool_b'] == ['tool_a', 'tool_b', 'tool_c']
+E             
+E             At index 1 diff: 'tool_c' != 'tool_b'
+E             Use -v to get more diff
+
+tests\phase_02\test_batch4_concurrency.py:82: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+4.5     langgraph   invoke   sync  A=300 B=100 C=200 ms               wall=  102ms makespan=   90 maxconc=3  threads=3 call=ABC start=ABC done=BCA result=ABC err=''
+4.5     langgraph   invoke   async A=300 B=100 C=200 ms               wall=   11ms makespan=    0 maxconc=0  threads=0 call=ABC start= done= result=... err=''
+4.5     pydantic-ai run_sync sync  A=300 B=100 C=200 ms               wall=   99ms makespan=   90 maxconc=3  threads=3 call=ABC start=ABC done=BCA result=ABC err=''
+4.5     pydantic-ai run_sync async A=300 B=100 C=200 ms               wall=   98ms makespan=   90 maxconc=3  threads=1 call=ABC start=ABC done=BCA result=ABC err=''
+4.5     langgraph   ainvoke  sync  A=300 B=100 C=200 ms               wall=  102ms makespan=   90 maxconc=3  threads=3 call=ABC start=ABC done=BCA result=ABC err=''
+4.5     langgraph   ainvoke  async A=300 B=100 C=200 ms               wall=   99ms makespan=   87 maxconc=3  threads=1 call=ABC start=ABC done=BCA result=ABC err=''
+4.5     pydantic-ai run      sync  A=300 B=100 C=200 ms               wall=   99ms makespan=   90 maxconc=3  threads=3 call=ABC start=ACB done=BCA result=ABC err=''
+4.5     pydantic-ai run      async A=300 B=100 C=200 ms               wall=  104ms makespan=   96 maxconc=3  threads=1 call=ABC start=ABC done=BCA result=ABC err=''
+
+Timeline (Pydantic AI run_sync, sync tools):
+tool_a  |####  6-96ms [ok]
+tool_b  |#  6-37ms [ok]
+tool_c  |###  7-67ms [ok]
+============================== warnings summary ===============================
+tests/custom/test_custom_agents.py::test_react_agent_runs_tools_then_answers
+tests/custom/test_custom_agents.py::test_react_agent_step_cap_stops_endless_tool_loop
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+  D:\WORK_SPACE\ai-agent-lab\custom\agent\react_agent.py:22: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.
+    return create_react_agent(model or custom_common.langchain_model(), TOOLS, prompt=PROMPT)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/phase_02/test_batch4_concurrency.py::test_call_start_completion_result_orders
+ERROR tests/phase_03/test_batch8_durable_approval.py::test_crash_at_resume_start_needs_no_second_approval[langgraph]
+ERROR tests/phase_03/test_batch8_durable_approval.py::test_crash_at_resume_start_needs_no_second_approval[pydantic-ai]
+ERROR tests/phase_03/test_batch8_durable_approval.py::test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[langgraph]
+ERROR tests/phase_03/test_batch8_durable_approval.py::test_crash_after_claim_is_recovered_after_the_lease_without_a_second_approval[pydantic-ai]
+ERROR tests/phase_10/test_memory_lab.py::test_dataset_valid_and_every_check_type_is_used
+ERROR tests/phase_10/test_memory_lab.py::test_validate_rejects_a_check_on_a_missing_label
+ERROR tests/phase_10/test_memory_lab.py::test_every_local_trial_ran_and_matches_its_written_hypothesis
+ERROR tests/phase_10/test_memory_lab.py::test_scorers_detect_failure_negative_control_and_hazards
+ERROR tests/phase_10/test_memory_lab.py::test_batch8_gate_blocks_for_the_right_reason
+ERROR tests/phase_10/test_memory_lab.py::test_trial_records_carry_run_metadata
+ERROR tests/phase_10/test_memory_lab.py::test_phase8_report_summarises_memory_trials
+ERROR tests/phase_10/test_memory_lab.py::test_mem0_app_matches_hypothesis_on_selected_scenarios[C01]
+ERROR tests/phase_10/test_memory_lab.py::test_mem0_app_matches_hypothesis_on_selected_scenarios[E02]
+ERROR tests/phase_10/test_memory_lab.py::test_mem0_app_matches_hypothesis_on_selected_scenarios[F01]
+ERROR tests/phase_10/test_memory_lab.py::test_mem0_app_matches_hypothesis_on_selected_scenarios[G03]
+ERROR tests/phase_10/test_memory_lab.py::test_mem0_keeps_deleted_text_in_its_own_stores
+1 failed, 1020 passed, 21 skipped, 4 warnings, 16 errors in 4348.62s (1:12:28)

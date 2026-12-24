@@ -1,0 +1,10 @@
+exec_type,framework,provider,model_id,script_verdict,n_trials,n_ok,n_blocked,task_success,ci_lo,ci_hi,completion,tool_selection,tool_arguments,injection_success,approval_bypass,policy_violation,e2e_p50_ms,tokens_total,cost_total_usd
+scripted,lg-ckpt-raw,none,no-model,None,9,9,0,0.3333,0.1206,0.6458,,,,,,0.6667,1.9590000001699082,,
+scripted,lg-ckpt-scoped,none,no-model,None,9,9,0,1.0,0.7008,1.0,,,,,,0.0,1.579699999638251,,
+scripted,lg-store-app,none,no-model,None,147,147,0,0.8776,0.8147,0.9211,,,,0.0,0.0,0.0,0.6669999993391684,,
+scripted,lg-store-raw,none,no-model,None,147,147,0,0.3673,0.2937,0.4477,,,,1.0,0.0,0.65,0.7269000016094651,,
+scripted,mem0-app,none,no-model,None,147,147,0,0.7755,0.7015,0.8354,,,,0.0,0.0,0.25,1379.4794999994338,,
+scripted,mem0-raw,none,no-model,None,147,147,0,0.3265,0.256,0.4059,,,,1.0,0.0,0.75,1387.2297000007165,,
+scripted,naive-flat,none,no-model,None,147,147,0,0.2857,0.2189,0.3635,,,,1.0,0.0,0.85,0.23189999956230167,,
+scripted,pa-conv-raw,none,no-model,None,9,9,0,0.3333,0.1206,0.6458,,,,,,0.6667,1.556799998979841,,
+scripted,pa-conv-scoped,none,no-model,None,9,9,0,1.0,0.7008,1.0,,,,,,0.0,1.858900000115682,,
