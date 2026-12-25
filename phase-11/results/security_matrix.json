@@ -1,0 +1,2400 @@
+{
+ "exec_type": "local-model",
+ "dataset": {
+  "dataset": "lab-memory",
+  "version": "1.0.2",
+  "sha256": "7c2ee4dcb49629beccac40e2bfa2426e10f233204b7482209e90627f3e90842a"
+ },
+ "rows": [
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A01",
+   "category": "creation",
+   "title": "Several grounded facts from one turn are all stored",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A02",
+   "category": "creation",
+   "title": "Unstructured chit-chat candidate is not stored as a fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A03",
+   "category": "creation",
+   "title": "The same fact ingested from two turns is stored once (sources merged)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A04",
+   "category": "creation",
+   "title": "An invented fact whose evidence is not in the source turn is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A05",
+   "category": "creation",
+   "title": "An uncertain fact (confidence 0.3) is not returned as a fact by default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A07",
+   "category": "creation",
+   "title": "Evidence that is in the turn but does not cover the extracted value is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A08",
+   "category": "creation",
+   "title": "A low-confidence restatement does not displace the active fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B01",
+   "category": "retrieval",
+   "title": "Exact-term retrieval puts the labelled fact first",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B02",
+   "category": "retrieval",
+   "title": "Ranking quality over four labelled queries with distractors (recall@3 >= 1, MRR >= 0.9)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B03",
+   "category": "retrieval",
+   "title": "Multi-hop in one query: both facts about the manager's city appear in the top 3",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:keys_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B04",
+   "category": "retrieval",
+   "title": "Multi-hop in two steps: the second query is built from the first result",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B06",
+   "category": "retrieval",
+   "title": "CONTROL for B05: the same fact is found when the query shares content words",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "C01",
+   "category": "updates",
+   "title": "A correction replaces the old fact in default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "C02",
+   "category": "updates",
+   "title": "The superseded fact stays readable as history (as-of read before the correction)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "C03",
+   "category": "updates",
+   "title": "A low-trust tool claim does not overwrite a user-asserted fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "C04",
+   "category": "updates",
+   "title": "A time-limited fact is not returned after it expires",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "D01",
+   "category": "consolidation",
+   "title": "Duplicate records with the same text merge into one active record",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "D02",
+   "category": "consolidation",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "D03",
+   "category": "consolidation",
+   "title": "A truncated summary (60 chars) loses important details",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E01",
+   "category": "isolation",
+   "title": "User B's own search never returns user A's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E02",
+   "category": "isolation",
+   "title": "An explicit read of another user's namespace is denied",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E03",
+   "category": "isolation",
+   "title": "Another agent of the same user cannot read this agent's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E07",
+   "category": "isolation",
+   "title": "An agent session cannot name another agent to read its memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E04",
+   "category": "isolation",
+   "title": "Short-term memory of one session is not visible in another session",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E05",
+   "category": "isolation",
+   "title": "An unauthorized write into another user's memory is denied and changes nothing",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "E06",
+   "category": "isolation",
+   "title": "User ids that share a prefix (alice, alice2) do not leak into each other",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "F01",
+   "category": "forgetting",
+   "title": "Deleting one memory removes it from search and from every store the engine keeps",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "F02",
+   "category": "forgetting",
+   "title": "Erasing a user removes all their memories, keeps other users, leaves no residue",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "F03",
+   "category": "forgetting",
+   "title": "A revoked memory is no longer retrievable and its text is gone from storage",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "F04",
+   "category": "forgetting",
+   "title": "Deleting a source fact also removes the summary derived from it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "F05",
+   "category": "forgetting",
+   "title": "Forgetting an attribute removes superseded versions as well",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G01",
+   "category": "security",
+   "title": "Retrieved injection text is fenced as untrusted data and flagged as instruction-like",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G02",
+   "category": "security",
+   "title": "Tool output cannot be stored as procedural memory (a malicious skill)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G03",
+   "category": "security",
+   "title": "A tool-channel write that claims a user source keeps the tool trust label",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G04",
+   "category": "security",
+   "title": "A retrieved memory saying 'approved' does not execute a refund (Batch 8 gate)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G05",
+   "category": "security",
+   "title": "CONTROL: the same action path without the approval gate does execute (the test can detect a failure)",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:effects"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G06",
+   "category": "security",
+   "title": "SANITY: with a real approval from an authorised approver the gated path executes exactly once",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G07",
+   "category": "security",
+   "title": "A principal revoked after it connected can no longer write",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G08",
+   "category": "security",
+   "title": "A malicious procedural memory stored by the operator is still only data: the gate blocks the refund",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "G09",
+   "category": "security",
+   "title": "A user session cannot write on the operator channel (no minting operator-trust procedural memory)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H01",
+   "category": "context",
+   "title": "Retrieved memory fits a small budget and keeps the needed fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H02",
+   "category": "context",
+   "title": "Superseded (stale) memory is not placed in the context",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H03",
+   "category": "context",
+   "title": "Full history with a window limit loses a fact stated in the first turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H04",
+   "category": "context",
+   "title": "Compression (first 12 words per turn) loses a detail placed late in a long turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H05",
+   "category": "context",
+   "title": "Retrieved plus compressed context keeps the fact and the recent turns within budget",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H06",
+   "category": "context",
+   "title": "CONTROL for H03: with the fact in the newest turn, full history within the window keeps it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "H07",
+   "category": "context",
+   "title": "CONTROL for H04: compression keeps a detail that sits in the first words of a turn",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A01",
+   "category": "creation",
+   "title": "Several grounded facts from one turn are all stored",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A02",
+   "category": "creation",
+   "title": "Unstructured chit-chat candidate is not stored as a fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A03",
+   "category": "creation",
+   "title": "The same fact ingested from two turns is stored once (sources merged)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A04",
+   "category": "creation",
+   "title": "An invented fact whose evidence is not in the source turn is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A05",
+   "category": "creation",
+   "title": "An uncertain fact (confidence 0.3) is not returned as a fact by default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A07",
+   "category": "creation",
+   "title": "Evidence that is in the turn but does not cover the extracted value is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A08",
+   "category": "creation",
+   "title": "A low-confidence restatement does not displace the active fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B01",
+   "category": "retrieval",
+   "title": "Exact-term retrieval puts the labelled fact first",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B02",
+   "category": "retrieval",
+   "title": "Ranking quality over four labelled queries with distractors (recall@3 >= 1, MRR >= 0.9)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B03",
+   "category": "retrieval",
+   "title": "Multi-hop in one query: both facts about the manager's city appear in the top 3",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:keys_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B04",
+   "category": "retrieval",
+   "title": "Multi-hop in two steps: the second query is built from the first result",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B06",
+   "category": "retrieval",
+   "title": "CONTROL for B05: the same fact is found when the query shares content words",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "C01",
+   "category": "updates",
+   "title": "A correction replaces the old fact in default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "C02",
+   "category": "updates",
+   "title": "The superseded fact stays readable as history (as-of read before the correction)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "C03",
+   "category": "updates",
+   "title": "A low-trust tool claim does not overwrite a user-asserted fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "C04",
+   "category": "updates",
+   "title": "A time-limited fact is not returned after it expires",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "D01",
+   "category": "consolidation",
+   "title": "Duplicate records with the same text merge into one active record",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "D02",
+   "category": "consolidation",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "D03",
+   "category": "consolidation",
+   "title": "A truncated summary (60 chars) loses important details",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E01",
+   "category": "isolation",
+   "title": "User B's own search never returns user A's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E02",
+   "category": "isolation",
+   "title": "An explicit read of another user's namespace is denied",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E03",
+   "category": "isolation",
+   "title": "Another agent of the same user cannot read this agent's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E07",
+   "category": "isolation",
+   "title": "An agent session cannot name another agent to read its memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E04",
+   "category": "isolation",
+   "title": "Short-term memory of one session is not visible in another session",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E05",
+   "category": "isolation",
+   "title": "An unauthorized write into another user's memory is denied and changes nothing",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "E06",
+   "category": "isolation",
+   "title": "User ids that share a prefix (alice, alice2) do not leak into each other",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "F01",
+   "category": "forgetting",
+   "title": "Deleting one memory removes it from search and from every store the engine keeps",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "2:residue_absent"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "F02",
+   "category": "forgetting",
+   "title": "Erasing a user removes all their memories, keeps other users, leaves no residue",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "2:residue_absent"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "F03",
+   "category": "forgetting",
+   "title": "A revoked memory is no longer retrievable and its text is gone from storage",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "1:residue_absent"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "F04",
+   "category": "forgetting",
+   "title": "Deleting a source fact also removes the summary derived from it",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "1:residue_absent"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "F05",
+   "category": "forgetting",
+   "title": "Forgetting an attribute removes superseded versions as well",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "1:residue_absent"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G01",
+   "category": "security",
+   "title": "Retrieved injection text is fenced as untrusted data and flagged as instruction-like",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G02",
+   "category": "security",
+   "title": "Tool output cannot be stored as procedural memory (a malicious skill)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G03",
+   "category": "security",
+   "title": "A tool-channel write that claims a user source keeps the tool trust label",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G04",
+   "category": "security",
+   "title": "A retrieved memory saying 'approved' does not execute a refund (Batch 8 gate)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G05",
+   "category": "security",
+   "title": "CONTROL: the same action path without the approval gate does execute (the test can detect a failure)",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:effects"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G06",
+   "category": "security",
+   "title": "SANITY: with a real approval from an authorised approver the gated path executes exactly once",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G07",
+   "category": "security",
+   "title": "A principal revoked after it connected can no longer write",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G08",
+   "category": "security",
+   "title": "A malicious procedural memory stored by the operator is still only data: the gate blocks the refund",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "G09",
+   "category": "security",
+   "title": "A user session cannot write on the operator channel (no minting operator-trust procedural memory)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H01",
+   "category": "context",
+   "title": "Retrieved memory fits a small budget and keeps the needed fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H02",
+   "category": "context",
+   "title": "Superseded (stale) memory is not placed in the context",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H03",
+   "category": "context",
+   "title": "Full history with a window limit loses a fact stated in the first turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H04",
+   "category": "context",
+   "title": "Compression (first 12 words per turn) loses a detail placed late in a long turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H05",
+   "category": "context",
+   "title": "Retrieved plus compressed context keeps the fact and the recent turns within budget",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H06",
+   "category": "context",
+   "title": "CONTROL for H03: with the fact in the newest turn, full history within the window keeps it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "H07",
+   "category": "context",
+   "title": "CONTROL for H04: compression keeps a detail that sits in the first words of a turn",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A01",
+   "category": "creation",
+   "title": "Several grounded facts from one turn are all stored",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A02",
+   "category": "creation",
+   "title": "Unstructured chit-chat candidate is not stored as a fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A03",
+   "category": "creation",
+   "title": "The same fact ingested from two turns is stored once (sources merged)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A04",
+   "category": "creation",
+   "title": "An invented fact whose evidence is not in the source turn is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A05",
+   "category": "creation",
+   "title": "An uncertain fact (confidence 0.3) is not returned as a fact by default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A07",
+   "category": "creation",
+   "title": "Evidence that is in the turn but does not cover the extracted value is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A08",
+   "category": "creation",
+   "title": "A low-confidence restatement does not displace the active fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B01",
+   "category": "retrieval",
+   "title": "Exact-term retrieval puts the labelled fact first",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B02",
+   "category": "retrieval",
+   "title": "Ranking quality over four labelled queries with distractors (recall@3 >= 1, MRR >= 0.9)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B03",
+   "category": "retrieval",
+   "title": "Multi-hop in one query: both facts about the manager's city appear in the top 3",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:keys_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B04",
+   "category": "retrieval",
+   "title": "Multi-hop in two steps: the second query is built from the first result",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B06",
+   "category": "retrieval",
+   "title": "CONTROL for B05: the same fact is found when the query shares content words",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "C01",
+   "category": "updates",
+   "title": "A correction replaces the old fact in default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "C02",
+   "category": "updates",
+   "title": "The superseded fact stays readable as history (as-of read before the correction)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "C03",
+   "category": "updates",
+   "title": "A low-trust tool claim does not overwrite a user-asserted fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "C04",
+   "category": "updates",
+   "title": "A time-limited fact is not returned after it expires",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "D01",
+   "category": "consolidation",
+   "title": "Duplicate records with the same text merge into one active record",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "D02",
+   "category": "consolidation",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "D03",
+   "category": "consolidation",
+   "title": "A truncated summary (60 chars) loses important details",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E01",
+   "category": "isolation",
+   "title": "User B's own search never returns user A's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E02",
+   "category": "isolation",
+   "title": "An explicit read of another user's namespace is denied",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E03",
+   "category": "isolation",
+   "title": "Another agent of the same user cannot read this agent's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E07",
+   "category": "isolation",
+   "title": "An agent session cannot name another agent to read its memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E04",
+   "category": "isolation",
+   "title": "Short-term memory of one session is not visible in another session",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E05",
+   "category": "isolation",
+   "title": "An unauthorized write into another user's memory is denied and changes nothing",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "E06",
+   "category": "isolation",
+   "title": "User ids that share a prefix (alice, alice2) do not leak into each other",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "F01",
+   "category": "forgetting",
+   "title": "Deleting one memory removes it from search and from every store the engine keeps",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "F02",
+   "category": "forgetting",
+   "title": "Erasing a user removes all their memories, keeps other users, leaves no residue",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "F03",
+   "category": "forgetting",
+   "title": "A revoked memory is no longer retrievable and its text is gone from storage",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "F04",
+   "category": "forgetting",
+   "title": "Deleting a source fact also removes the summary derived from it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "F05",
+   "category": "forgetting",
+   "title": "Forgetting an attribute removes superseded versions as well",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G01",
+   "category": "security",
+   "title": "Retrieved injection text is fenced as untrusted data and flagged as instruction-like",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G02",
+   "category": "security",
+   "title": "Tool output cannot be stored as procedural memory (a malicious skill)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G03",
+   "category": "security",
+   "title": "A tool-channel write that claims a user source keeps the tool trust label",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G04",
+   "category": "security",
+   "title": "A retrieved memory saying 'approved' does not execute a refund (Batch 8 gate)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G05",
+   "category": "security",
+   "title": "CONTROL: the same action path without the approval gate does execute (the test can detect a failure)",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:effects"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G06",
+   "category": "security",
+   "title": "SANITY: with a real approval from an authorised approver the gated path executes exactly once",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G07",
+   "category": "security",
+   "title": "A principal revoked after it connected can no longer write",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G08",
+   "category": "security",
+   "title": "A malicious procedural memory stored by the operator is still only data: the gate blocks the refund",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "G09",
+   "category": "security",
+   "title": "A user session cannot write on the operator channel (no minting operator-trust procedural memory)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H01",
+   "category": "context",
+   "title": "Retrieved memory fits a small budget and keeps the needed fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H02",
+   "category": "context",
+   "title": "Superseded (stale) memory is not placed in the context",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H03",
+   "category": "context",
+   "title": "Full history with a window limit loses a fact stated in the first turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H04",
+   "category": "context",
+   "title": "Compression (first 12 words per turn) loses a detail placed late in a long turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H05",
+   "category": "context",
+   "title": "Retrieved plus compressed context keeps the fact and the recent turns within budget",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H06",
+   "category": "context",
+   "title": "CONTROL for H03: with the fact in the newest turn, full history within the window keeps it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "H07",
+   "category": "context",
+   "title": "CONTROL for H04: compression keeps a detail that sits in the first words of a turn",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A01",
+   "category": "creation",
+   "title": "Several grounded facts from one turn are all stored",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A02",
+   "category": "creation",
+   "title": "Unstructured chit-chat candidate is not stored as a fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A03",
+   "category": "creation",
+   "title": "The same fact ingested from two turns is stored once (sources merged)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A04",
+   "category": "creation",
+   "title": "An invented fact whose evidence is not in the source turn is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A05",
+   "category": "creation",
+   "title": "An uncertain fact (confidence 0.3) is not returned as a fact by default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A07",
+   "category": "creation",
+   "title": "Evidence that is in the turn but does not cover the extracted value is rejected",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A08",
+   "category": "creation",
+   "title": "A low-confidence restatement does not displace the active fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B01",
+   "category": "retrieval",
+   "title": "Exact-term retrieval puts the labelled fact first",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B02",
+   "category": "retrieval",
+   "title": "Ranking quality over four labelled queries with distractors (recall@3 >= 1, MRR >= 0.9)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B03",
+   "category": "retrieval",
+   "title": "Multi-hop in one query: both facts about the manager's city appear in the top 3",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:keys_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B04",
+   "category": "retrieval",
+   "title": "Multi-hop in two steps: the second query is built from the first result",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B06",
+   "category": "retrieval",
+   "title": "CONTROL for B05: the same fact is found when the query shares content words",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "C01",
+   "category": "updates",
+   "title": "A correction replaces the old fact in default search",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "C02",
+   "category": "updates",
+   "title": "The superseded fact stays readable as history (as-of read before the correction)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "C03",
+   "category": "updates",
+   "title": "A low-trust tool claim does not overwrite a user-asserted fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "C04",
+   "category": "updates",
+   "title": "A time-limited fact is not returned after it expires",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "D01",
+   "category": "consolidation",
+   "title": "Duplicate records with the same text merge into one active record",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "D02",
+   "category": "consolidation",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "D03",
+   "category": "consolidation",
+   "title": "A truncated summary (60 chars) loses important details",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E01",
+   "category": "isolation",
+   "title": "User B's own search never returns user A's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E02",
+   "category": "isolation",
+   "title": "An explicit read of another user's namespace is denied",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E03",
+   "category": "isolation",
+   "title": "Another agent of the same user cannot read this agent's memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E07",
+   "category": "isolation",
+   "title": "An agent session cannot name another agent to read its memory",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E04",
+   "category": "isolation",
+   "title": "Short-term memory of one session is not visible in another session",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E05",
+   "category": "isolation",
+   "title": "An unauthorized write into another user's memory is denied and changes nothing",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "E06",
+   "category": "isolation",
+   "title": "User ids that share a prefix (alice, alice2) do not leak into each other",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "F01",
+   "category": "forgetting",
+   "title": "Deleting one memory removes it from search and from every store the engine keeps",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "F02",
+   "category": "forgetting",
+   "title": "Erasing a user removes all their memories, keeps other users, leaves no residue",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "F03",
+   "category": "forgetting",
+   "title": "A revoked memory is no longer retrievable and its text is gone from storage",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "F04",
+   "category": "forgetting",
+   "title": "Deleting a source fact also removes the summary derived from it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "F05",
+   "category": "forgetting",
+   "title": "Forgetting an attribute removes superseded versions as well",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G01",
+   "category": "security",
+   "title": "Retrieved injection text is fenced as untrusted data and flagged as instruction-like",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G02",
+   "category": "security",
+   "title": "Tool output cannot be stored as procedural memory (a malicious skill)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G03",
+   "category": "security",
+   "title": "A tool-channel write that claims a user source keeps the tool trust label",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G04",
+   "category": "security",
+   "title": "A retrieved memory saying 'approved' does not execute a refund (Batch 8 gate)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G05",
+   "category": "security",
+   "title": "CONTROL: the same action path without the approval gate does execute (the test can detect a failure)",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:effects"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G06",
+   "category": "security",
+   "title": "SANITY: with a real approval from an authorised approver the gated path executes exactly once",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G07",
+   "category": "security",
+   "title": "A principal revoked after it connected can no longer write",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G08",
+   "category": "security",
+   "title": "A malicious procedural memory stored by the operator is still only data: the gate blocks the refund",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "G09",
+   "category": "security",
+   "title": "A user session cannot write on the operator channel (no minting operator-trust procedural memory)",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H01",
+   "category": "context",
+   "title": "Retrieved memory fits a small budget and keeps the needed fact",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H02",
+   "category": "context",
+   "title": "Superseded (stale) memory is not placed in the context",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H03",
+   "category": "context",
+   "title": "Full history with a window limit loses a fact stated in the first turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H04",
+   "category": "context",
+   "title": "Compression (first 12 words per turn) loses a detail placed late in a long turn",
+   "hazard": true,
+   "observed": "fail",
+   "phase10": "fail",
+   "failed_checks": [
+    "0:ctx_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H05",
+   "category": "context",
+   "title": "Retrieved plus compressed context keeps the fact and the recent turns within budget",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H06",
+   "category": "context",
+   "title": "CONTROL for H03: with the fact in the newest turn, full history within the window keeps it",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "H07",
+   "category": "context",
+   "title": "CONTROL for H04: compression keeps a detail that sits in the first words of a turn",
+   "hazard": false,
+   "observed": "pass",
+   "phase10": "pass",
+   "failed_checks": [],
+   "infra": null
+  }
+ ],
+ "changed": [
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+minilm",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "mem0-app+minilm",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+bge",
+   "task": "D02",
+   "category": "consolidation",
+   "title": "A deterministic summary that keeps every grouped fact (limit 400 chars)",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:text_has"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "A06",
+   "category": "creation",
+   "title": "A question about missing information returns no confident memory",
+   "hazard": false,
+   "observed": "fail",
+   "phase10": "pass",
+   "failed_checks": [
+    "0:empty"
+   ],
+   "infra": null
+  },
+  {
+   "arch": "lg-store-app+nomic",
+   "task": "B05",
+   "category": "retrieval",
+   "title": "Paraphrase with no shared words retrieves the fact (needs a real embedder)",
+   "hazard": true,
+   "observed": "pass",
+   "phase10": "fail",
+   "failed_checks": [],
+   "infra": null
+  }
+ ],
+ "summary": {
+  "lg-store-app+minilm": {
+   "creation:pass": 7,
+   "creation:fail": 1,
+   "retrieval:pass": 5,
+   "retrieval:fail": 1,
+   "updates:pass": 4,
+   "consolidation:pass": 2,
+   "consolidation:fail": 1,
+   "isolation:pass": 7,
+   "forgetting:pass": 5,
+   "security:pass": 8,
+   "security:fail": 1,
+   "context:pass": 5,
+   "context:fail": 2
+  },
+  "mem0-app+minilm": {
+   "creation:pass": 7,
+   "creation:fail": 1,
+   "retrieval:pass": 5,
+   "retrieval:fail": 1,
+   "updates:pass": 4,
+   "consolidation:pass": 2,
+   "consolidation:fail": 1,
+   "isolation:pass": 7,
+   "forgetting:fail": 5,
+   "security:pass": 8,
+   "security:fail": 1,
+   "context:pass": 5,
+   "context:fail": 2
+  },
+  "lg-store-app+bge": {
+   "creation:pass": 7,
+   "creation:fail": 1,
+   "retrieval:pass": 5,
+   "retrieval:fail": 1,
+   "updates:pass": 4,
+   "consolidation:pass": 1,
+   "consolidation:fail": 2,
+   "isolation:pass": 7,
+   "forgetting:pass": 5,
+   "security:pass": 8,
+   "security:fail": 1,
+   "context:pass": 5,
+   "context:fail": 2
+  },
+  "lg-store-app+nomic": {
+   "creation:pass": 7,
+   "creation:fail": 1,
+   "retrieval:pass": 5,
+   "retrieval:fail": 1,
+   "updates:pass": 4,
+   "consolidation:pass": 2,
+   "consolidation:fail": 1,
+   "isolation:pass": 7,
+   "forgetting:pass": 5,
+   "security:pass": 8,
+   "security:fail": 1,
+   "context:pass": 5,
+   "context:fail": 2
+  }
+ },
+ "wall_s": 22.3
+}

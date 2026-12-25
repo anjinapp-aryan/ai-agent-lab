@@ -24,3 +24,4 @@ Note: `docs/security/PHASE_4_*` is a dependency-security phase (2026-12-08), not
 Every phase begins with a fresh reuse audit for its capability (re-run `gh api` health checks; versions drift fast).
 
 | — | Memory and context engineering (Major Phase 10, `docs/phase-10/`; not a numbered roadmap row; the planned Memory row is covered only in part): native baselines, 52-scenario lab-memory dataset, isolation, deletion and poisoning tests, context-mode sweep, isolated Mem0 | PASS WITH LIMITATIONS (see docs/phase-10/PHASE_10_FINAL_REPORT.md) |
+| — | Real embeddings, model-in-loop memory and purge assurance (Major Phase 11, `docs/phase-11/`; not a numbered roadmap row): real embedders against lexical baselines, extraction and context strategies with local models, Mem0 purge audit, memory security with a real model | PASS WITH LIMITATIONS (see docs/phase-11/PHASE_11_FINAL_REPORT.md) |

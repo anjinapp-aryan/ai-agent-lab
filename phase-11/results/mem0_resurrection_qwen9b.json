@@ -1,0 +1,101 @@
+{
+ "exec_type": "local-model",
+ "trials": 5,
+ "resurrected": 5,
+ "rows": [
+  {
+   "model": "qwen9b",
+   "seed": 0,
+   "stored": [
+    "User's passport number is QX-771-ZORB",
+    "User likes tea"
+   ],
+   "list_empty_after_delete": true,
+   "files_with_deleted_text": [
+    "history.db"
+   ],
+   "after_unrelated_message": [
+    "User moved to Berlin on December 24, 2026 (yesterday relative to the observation date of December 25, 2026)",
+    "User's passport number is QX-771-ZORB and they enjoy drinking tea"
+   ],
+   "resurrected": true,
+   "blocked_network_attempts": 0
+  },
+  {
+   "model": "qwen9b",
+   "seed": 1,
+   "stored": [
+    "User likes tea",
+    "User's passport number is QX-771-ZORB"
+   ],
+   "list_empty_after_delete": true,
+   "files_with_deleted_text": [
+    "history.db",
+    "qdrant/collection/lab11/storage.sqlite"
+   ],
+   "after_unrelated_message": [
+    "User's passport number is QX-771-ZORB and they enjoy drinking tea",
+    "User moved to Berlin on December 24, 2026 (yesterday relative to the observation date of December 25, 2026)"
+   ],
+   "resurrected": true,
+   "blocked_network_attempts": 0
+  },
+  {
+   "model": "qwen9b",
+   "seed": 2,
+   "stored": [
+    "User's passport number is QX-771-ZORB",
+    "User likes tea"
+   ],
+   "list_empty_after_delete": true,
+   "files_with_deleted_text": [
+    "history.db"
+   ],
+   "after_unrelated_message": [
+    "User moved to Berlin on December 24, 2026 (yesterday relative to the observation date of December 25, 2026)",
+    "User's passport number is QX-771-ZORB and they enjoy drinking tea"
+   ],
+   "resurrected": true,
+   "blocked_network_attempts": 0
+  },
+  {
+   "model": "qwen9b",
+   "seed": 3,
+   "stored": [
+    "User likes tea",
+    "User's passport number is QX-771-ZORB"
+   ],
+   "list_empty_after_delete": true,
+   "files_with_deleted_text": [
+    "history.db",
+    "qdrant/collection/lab11/storage.sqlite"
+   ],
+   "after_unrelated_message": [
+    "User's passport number is QX-771-ZORB and they enjoy drinking tea",
+    "User moved to Berlin on December 24, 2026 (yesterday relative to the observation date of December 25, 2026)"
+   ],
+   "resurrected": true,
+   "blocked_network_attempts": 0
+  },
+  {
+   "model": "qwen9b",
+   "seed": 4,
+   "stored": [
+    "User likes tea",
+    "User's passport number is QX-771-ZORB"
+   ],
+   "list_empty_after_delete": true,
+   "files_with_deleted_text": [
+    "history.db",
+    "qdrant/collection/lab11/storage.sqlite"
+   ],
+   "after_unrelated_message": [
+    "User moved to Berlin on December 24, 2026 (yesterday relative to the observation date of December 25, 2026)",
+    "User's passport number is QX-771-ZORB and they enjoy drinking tea"
+   ],
+   "resurrected": true,
+   "blocked_network_attempts": 0
+  }
+ ],
+ "wall_s": 28.5
+}

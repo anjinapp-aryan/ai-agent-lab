@@ -1,0 +1,108 @@
+{
+ "embedders": {
+  "minilm": {
+   "file_mb": 46,
+   "gpu_vulkan": {
+    "query_ms": {
+     "n": 62,
+     "p50": 2.415,
+     "p90": 2.976,
+     "p95": 3.293,
+     "max": 4.76
+    },
+    "doc_texts_per_s": 668,
+    "batch": 46,
+    "server_rss_mb": 162
+   },
+   "cpu": {
+    "query_ms": {
+     "n": 62,
+     "p50": 1.725,
+     "p90": 1.95,
+     "p95": 2.1675,
+     "max": 2.61
+    },
+    "doc_texts_per_s": 1091,
+    "batch": 46,
+    "server_rss_mb": 75
+   }
+  },
+  "bge": {
+   "file_mb": 67,
+   "gpu_vulkan": {
+    "query_ms": {
+     "n": 62,
+     "p50": 3.145,
+     "p90": 3.718,
+     "p95": 4.2095,
+     "max": 5.27
+    },
+    "doc_texts_per_s": 442,
+    "batch": 46,
+    "server_rss_mb": 184
+   },
+   "cpu": {
+    "query_ms": {
+     "n": 62,
+     "p50": 3.4,
+     "p90": 4.828,
+     "p95": 5.224500000000001,
+     "max": 5.88
+    },
+    "doc_texts_per_s": 456,
+    "batch": 46,
+    "server_rss_mb": 96
+   }
+  },
+  "nomic": {
+   "file_mb": 146,
+   "gpu_vulkan": {
+    "query_ms": {
+     "n": 62,
+     "p50": 3.495,
+     "p90": 3.765,
+     "p95": 4.06,
+     "max": 5.43
+    },
+    "doc_texts_per_s": 416,
+    "batch": 46,
+    "server_rss_mb": 291
+   },
+   "cpu": {
+    "query_ms": {
+     "n": 62,
+     "p50": 6.725,
+     "p90": 7.815,
+     "p95": 8.199499999999999,
+     "max": 9.41
+    },
+    "doc_texts_per_s": 175,
+    "batch": 46,
+    "server_rss_mb": 171
+   }
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 5060 Ti, 10269 MiB, 16311 MiB, 610.88",
+ "chat_qwen7b": {
+  "retrieved (3 memories)": {
+   "ms": {
+    "n": 11,
+    "p50": 78.0,
+    "p90": 91.0,
+    "p95": null,
+    "max": 100
+   },
+   "mean_input_tokens": 87
+  },
+  "full history (120 turns)": {
+   "ms": {
+    "n": 11,
+    "p50": 403.0,
+    "p90": 406.0,
+    "p95": null,
+    "max": 407
+   },
+   "mean_input_tokens": 1183
+  }
+ }
+}

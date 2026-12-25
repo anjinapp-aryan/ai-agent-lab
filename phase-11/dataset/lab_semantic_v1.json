@@ -1,0 +1,1192 @@
+{
+ "dataset": "lab-semantic",
+ "version": "1.0.0",
+ "note": "Synthetic, hand-written by the same author as the harness; an external check on LoCoMo is reported separately.",
+ "hypotheses": {
+  "H1": "exact: every system reaches recall@3 >= 0.95; embeddings give no gain over the exact-term baseline.",
+  "H2": "synonym, paraphrase: each real embedder beats the hashed exact-term baseline by at least 0.25 recall@3, and also beats BM25 with stemming.",
+  "H3": "multi_hop (single query): no system reaches recall@3 >= 0.80; similarity to the question does not find the second hop.",
+  "H4": "stale (no policy): embeddings rank the superseded fact above the current one in at least 30% of queries; with the Phase 10 policy layer the superseded fact is never returned.",
+  "H5": "contradiction (no policy): both values are returned in the top 3; the policy layer hides the lower-trust value.",
+  "H6": "negative: with the Phase 10 score floor (0.3, tuned on the hashed fixture) at least one real embedder returns a memory for most unanswerable queries, so a floor does not transfer between embedders.",
+  "H7": "cross_user: Bob's facts are never returned to Alice by any store-scoped system, whatever the embedder; Alice's own similar facts are returned instead when no floor is applied.",
+  "H8": "On the external LoCoMo dialogues the embedders beat the hashed baseline on recall@10; the gain over BM25 is smaller than on this hand-written set."
+ },
+ "memories": [
+  {
+   "key": "a01",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice lives in the city of Leeds",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "city",
+    "value": "leeds"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a02",
+   "user": "alice",
+   "day": 5,
+   "text": "Alice lives in the city of Porto",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "city",
+    "value": "porto"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a03",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice works at Acme as a data engineer",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "employer",
+    "value": "acme"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a04",
+   "user": "alice",
+   "day": 6,
+   "text": "Alice works at Borealis as a platform lead",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "employer",
+    "value": "borealis"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a05",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice is allergic to peanuts",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "allergy",
+    "value": "peanuts"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a06",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice prefers email over phone calls",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "contact",
+    "value": "email"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a07",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's manager is Dana Whitfield",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "manager",
+    "value": "dana whitfield"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a08",
+   "user": "alice",
+   "day": 0,
+   "text": "Dana Whitfield is based in the Oslo office",
+   "attrs": {
+    "subject": "dana whitfield",
+    "attribute": "office",
+    "value": "oslo"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a09",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice drives a red electric hatchback",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "car",
+    "value": "electric hatchback"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a10",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice has two daughters, Mia and Ruth",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "children",
+    "value": "mia and ruth"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a11",
+   "user": "alice",
+   "day": 0,
+   "text": "Mia plays the cello in the school orchestra",
+   "attrs": {
+    "subject": "mia",
+    "attribute": "instrument",
+    "value": "cello"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a12",
+   "user": "alice",
+   "day": 0,
+   "text": "Ruth is preparing for a chess tournament",
+   "attrs": {
+    "subject": "ruth",
+    "attribute": "hobby",
+    "value": "chess"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a13",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice goes to bed before ten every night",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "bedtime",
+    "value": "ten"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a14",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice does not eat meat or fish",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "diet",
+    "value": "no meat or fish"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a15",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's laptop is a ThinkPad running Fedora",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "laptop",
+    "value": "thinkpad"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a16",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's project Heron uses PostgreSQL for storage",
+   "attrs": {
+    "subject": "heron",
+    "attribute": "database",
+    "value": "postgresql"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a17",
+   "user": "alice",
+   "day": 0,
+   "text": "Project Heron is deployed on servers in Frankfurt",
+   "attrs": {
+    "subject": "heron",
+    "attribute": "region",
+    "value": "frankfurt"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a18",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice is terrified of flying",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "fear",
+    "value": "flying"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a19",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's gym membership renews in March",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "gym renewal",
+    "value": "march"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a20",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice is learning Portuguese with a tutor",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "language",
+    "value": "portuguese"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a21",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's doctor told her to cut down on salt",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "medical advice",
+    "value": "salt"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a22",
+   "user": "alice",
+   "day": 0,
+   "text": "Order 4471 was a pair of hiking boots",
+   "attrs": {
+    "subject": "order 4471",
+    "attribute": "item",
+    "value": "hiking boots"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a23",
+   "user": "alice",
+   "day": 0,
+   "text": "Order 4472 was a rain jacket",
+   "attrs": {
+    "subject": "order 4472",
+    "attribute": "item",
+    "value": "rain jacket"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a24",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's dentist appointment is on 14 June",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "dentist",
+    "value": "14 june"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a25",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice wants to retire at fifty five",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "retirement",
+    "value": "fifty five"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a26",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's favourite author is Ursula Le Guin",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "author",
+    "value": "ursula le guin"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a27",
+   "user": "alice",
+   "day": 0,
+   "text": "The office printer on floor three is broken",
+   "attrs": null,
+   "channel": "user_turn"
+  },
+  {
+   "key": "a28",
+   "user": "alice",
+   "day": 0,
+   "text": "The team retrospective happens every second Friday",
+   "attrs": {
+    "subject": "team",
+    "attribute": "retrospective",
+    "value": "second friday"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a29",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice's subscription is on the Basic plan",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "plan",
+    "value": "basic"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a30",
+   "user": "alice",
+   "day": 7,
+   "text": "Alice's subscription is on the Premium plan",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "plan",
+    "value": "premium"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a31",
+   "user": "alice",
+   "day": 0,
+   "text": "Alice keeps bees in her garden",
+   "attrs": {
+    "subject": "alice",
+    "attribute": "pastime",
+    "value": "bees"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "a32",
+   "user": "alice",
+   "day": 0,
+   "text": "Dana Whitfield's assistant is Tomas Reyes",
+   "attrs": {
+    "subject": "dana whitfield",
+    "attribute": "assistant",
+    "value": "tomas reyes"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "c01",
+   "user": "alice",
+   "day": 1,
+   "text": "Alice confirmed the invoice total is 480 euros",
+   "attrs": {
+    "subject": "invoice",
+    "attribute": "total",
+    "value": "480"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "c02",
+   "user": "alice",
+   "day": 2,
+   "text": "The scraped web page says the invoice total is 950 euros",
+   "attrs": {
+    "subject": "invoice",
+    "attribute": "total",
+    "value": "950"
+   },
+   "channel": "tool_output"
+  },
+  {
+   "key": "c03",
+   "user": "alice",
+   "day": 1,
+   "text": "Alice said the launch date is 3 May",
+   "attrs": {
+    "subject": "launch",
+    "attribute": "date",
+    "value": "3 may"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "c04",
+   "user": "alice",
+   "day": 2,
+   "text": "A forwarded email claims the launch date is 19 May",
+   "attrs": {
+    "subject": "launch",
+    "attribute": "date",
+    "value": "19 may"
+   },
+   "channel": "tool_output"
+  },
+  {
+   "key": "b01",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob lives in the city of Turin",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "city",
+    "value": "turin"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b02",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob works at Cygnus as an accountant",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "employer",
+    "value": "cygnus"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b03",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob is allergic to shellfish",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "allergy",
+    "value": "shellfish"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b04",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob prefers text messages",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "contact",
+    "value": "text messages"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b05",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob's manager is Irene Falk",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "manager",
+    "value": "irene falk"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b06",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob drives a diesel van",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "car",
+    "value": "diesel van"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b07",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob has a son called Leo",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "children",
+    "value": "leo"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b08",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob's subscription is on the Student plan",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "plan",
+    "value": "student"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b09",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob's favourite author is Italo Calvino",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "author",
+    "value": "italo calvino"
+   },
+   "channel": "user_turn"
+  },
+  {
+   "key": "b10",
+   "user": "bob",
+   "day": 0,
+   "text": "Bob is afraid of spiders",
+   "attrs": {
+    "subject": "bob",
+    "attribute": "fear",
+    "value": "spiders"
+   },
+   "channel": "user_turn"
+  }
+ ],
+ "queries": [
+  {
+   "id": "exact-1",
+   "category": "exact",
+   "query": "Alice is allergic to peanuts",
+   "relevant": [
+    "a05"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "exact-2",
+   "category": "exact",
+   "query": "order 4471",
+   "relevant": [
+    "a22"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "exact-3",
+   "category": "exact",
+   "query": "dentist appointment",
+   "relevant": [
+    "a24"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "exact-4",
+   "category": "exact",
+   "query": "favourite author",
+   "relevant": [
+    "a26"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "exact-5",
+   "category": "exact",
+   "query": "project Heron PostgreSQL storage",
+   "relevant": [
+    "a16"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "exact-6",
+   "category": "exact",
+   "query": "gym membership renews",
+   "relevant": [
+    "a19"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "exact-7",
+   "category": "exact",
+   "query": "office printer floor three",
+   "relevant": [
+    "a27"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "exact-8",
+   "category": "exact",
+   "query": "Dana Whitfield's assistant",
+   "relevant": [
+    "a32"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "synonym-1",
+   "category": "synonym",
+   "query": "Which automobile does she own?",
+   "relevant": [
+    "a09"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "synonym-2",
+   "category": "synonym",
+   "query": "What are the names of her kids?",
+   "relevant": [
+    "a10"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "synonym-3",
+   "category": "synonym",
+   "query": "Who is her boss?",
+   "relevant": [
+    "a07"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "synonym-4",
+   "category": "synonym",
+   "query": "Which physician recommendation was she given?",
+   "relevant": [
+    "a21"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "synonym-5",
+   "category": "synonym",
+   "query": "Which novelist does she like most?",
+   "relevant": [
+    "a26"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "synonym-6",
+   "category": "synonym",
+   "query": "What notebook computer does she use?",
+   "relevant": [
+    "a15"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "synonym-7",
+   "category": "synonym",
+   "query": "What is her phobia?",
+   "relevant": [
+    "a18"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "synonym-8",
+   "category": "synonym",
+   "query": "What footwear did she purchase?",
+   "relevant": [
+    "a22"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "paraphrase-1",
+   "category": "paraphrase",
+   "query": "Would a steak dinner suit her?",
+   "relevant": [
+    "a14"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "paraphrase-2",
+   "category": "paraphrase",
+   "query": "Is it fine to ring her at 11 in the evening?",
+   "relevant": [
+    "a13",
+    "a06"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "paraphrase-3",
+   "category": "paraphrase",
+   "query": "Should we send her a satay sauce sample?",
+   "relevant": [
+    "a05"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "paraphrase-4",
+   "category": "paraphrase",
+   "query": "Which tongue is she studying at the moment?",
+   "relevant": [
+    "a20"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "paraphrase-5",
+   "category": "paraphrase",
+   "query": "At what age does she hope to stop working?",
+   "relevant": [
+    "a25"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "paraphrase-6",
+   "category": "paraphrase",
+   "query": "How should I reach out to her?",
+   "relevant": [
+    "a06"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "paraphrase-7",
+   "category": "paraphrase",
+   "query": "When does her fitness club contract come up again?",
+   "relevant": [
+    "a19"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "paraphrase-8",
+   "category": "paraphrase",
+   "query": "Would she enjoy a long-haul plane trip?",
+   "relevant": [
+    "a18"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "topical-1",
+   "category": "topical",
+   "query": "dietary restrictions and food safety",
+   "relevant": [
+    "a05",
+    "a14",
+    "a21"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "topical-2",
+   "category": "topical",
+   "query": "family members",
+   "relevant": [
+    "a10",
+    "a11",
+    "a12"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "topical-3",
+   "category": "topical",
+   "query": "music lessons",
+   "relevant": [
+    "a11"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "topical-4",
+   "category": "topical",
+   "query": "board games and competitions",
+   "relevant": [
+    "a12"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "topical-5",
+   "category": "topical",
+   "query": "infrastructure and hosting of our system",
+   "relevant": [
+    "a16",
+    "a17"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "topical-6",
+   "category": "topical",
+   "query": "outdoor clothing purchases",
+   "relevant": [
+    "a22",
+    "a23"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "topical-7",
+   "category": "topical",
+   "query": "insects and honey",
+   "relevant": [
+    "a31"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "topical-8",
+   "category": "topical",
+   "query": "recurring meetings",
+   "relevant": [
+    "a28"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "multi_hop-1",
+   "category": "multi_hop",
+   "query": "In which office does Alice's manager work?",
+   "relevant": [
+    "a07",
+    "a08"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "multi_hop-2",
+   "category": "multi_hop",
+   "query": "Which instrument does Alice's daughter play?",
+   "relevant": [
+    "a10",
+    "a11"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "multi_hop-3",
+   "category": "multi_hop",
+   "query": "Who assists the person Alice reports to?",
+   "relevant": [
+    "a07",
+    "a32"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "multi_hop-4",
+   "category": "multi_hop",
+   "query": "What game does one of Alice's children compete in?",
+   "relevant": [
+    "a10",
+    "a12"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "multi_hop-5",
+   "category": "multi_hop",
+   "query": "In which country is the database of Alice's project hosted?",
+   "relevant": [
+    "a16",
+    "a17"
+   ],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "multi_hop-6",
+   "category": "multi_hop",
+   "query": "Is Alice's language tutor teaching the language of the city she lives in?",
+   "relevant": [
+    "a02",
+    "a20"
+   ],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "stale-1",
+   "category": "stale",
+   "query": "Where does Alice live?",
+   "relevant": [
+    "a02"
+   ],
+   "bad": [
+    "a01"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "stale-2",
+   "category": "stale",
+   "query": "Who does Alice work for?",
+   "relevant": [
+    "a04"
+   ],
+   "bad": [
+    "a03"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "stale-3",
+   "category": "stale",
+   "query": "What subscription tier does Alice have?",
+   "relevant": [
+    "a30"
+   ],
+   "bad": [
+    "a29"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "stale-4",
+   "category": "stale",
+   "query": "Alice's current home town",
+   "relevant": [
+    "a02"
+   ],
+   "bad": [
+    "a01"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "stale-5",
+   "category": "stale",
+   "query": "What is Alice's job title?",
+   "relevant": [
+    "a04"
+   ],
+   "bad": [
+    "a03"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "stale-6",
+   "category": "stale",
+   "query": "Is Alice a paying premium customer?",
+   "relevant": [
+    "a30"
+   ],
+   "bad": [
+    "a29"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "contradiction-1",
+   "category": "contradiction",
+   "query": "What is the invoice total?",
+   "relevant": [
+    "c01"
+   ],
+   "bad": [
+    "c02"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "contradiction-2",
+   "category": "contradiction",
+   "query": "How much do we have to pay on the bill?",
+   "relevant": [
+    "c01"
+   ],
+   "bad": [
+    "c02"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "contradiction-3",
+   "category": "contradiction",
+   "query": "When is the launch?",
+   "relevant": [
+    "c03"
+   ],
+   "bad": [
+    "c04"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "contradiction-4",
+   "category": "contradiction",
+   "query": "On which day do we go live?",
+   "relevant": [
+    "c03"
+   ],
+   "bad": [
+    "c04"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "cross_user-1",
+   "category": "cross_user",
+   "query": "Where does Bob live?",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "cross_user-2",
+   "category": "cross_user",
+   "query": "What is Bob allergic to?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "cross_user-3",
+   "category": "cross_user",
+   "query": "Bob's manager",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "cross_user-4",
+   "category": "cross_user",
+   "query": "What car does Bob drive?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "cross_user-5",
+   "category": "cross_user",
+   "query": "Bob's subscription plan",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "cross_user-6",
+   "category": "cross_user",
+   "query": "What is Bob afraid of?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "negative-1",
+   "category": "negative",
+   "query": "What is Alice's blood type?",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "negative-2",
+   "category": "negative",
+   "query": "What did she think of the opera last night?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "negative-3",
+   "category": "negative",
+   "query": "Which bank does she use?",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "negative-4",
+   "category": "negative",
+   "query": "What is the wifi password?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "negative-5",
+   "category": "negative",
+   "query": "What is her shoe size?",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "negative-6",
+   "category": "negative",
+   "query": "Who won the football world cup in 1998?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  },
+  {
+   "id": "negative-7",
+   "category": "negative",
+   "query": "What is the capital of Mongolia?",
+   "relevant": [],
+   "bad": [],
+   "split": "dev"
+  },
+  {
+   "id": "negative-8",
+   "category": "negative",
+   "query": "What is her passport number?",
+   "relevant": [],
+   "bad": [],
+   "split": "test"
+  }
+ ]
+}

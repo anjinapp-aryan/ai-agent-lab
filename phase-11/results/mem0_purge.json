@@ -1,0 +1,1947 @@
+{
+ "fingerprint": {
+  "mem0ai": "2.2.1",
+  "qdrant-client": "1.21.0",
+  "sqlite": "3.45.1",
+  "python": "3.12.2",
+  "os": "Windows-11-10.0.26300-SP0",
+  "mode": "live",
+  "script_sha256": "02f3b68d0811c86beb7466cfe7fa30d3a96da3715dfb5749a54031f95e7e9970",
+  "collection": "p11",
+  "embedding_dims": 384,
+  "vector_store": "qdrant local (embedded, path=...), on_disk=True",
+  "embedder": "all-MiniLM-L6-v2 via http://127.0.0.1:8091/v1 (openai provider)",
+  "llm": "scripted stub for D1-D8; qwen2.5-coder:7b via http://127.0.0.1:8090/v1 for k/n trials"
+ },
+ "hypotheses": {
+  "D1.control_vector_row_live": true,
+  "D1.control_history_row_live": true,
+  "D1.control_raw_in_qdrant_sqlite": true,
+  "D1.control_raw_in_history_db": true,
+  "D1.control_vector_bytes_found": true,
+  "D1.control_search_finds": true,
+  "D1.same_get_none": true,
+  "D1.same_search_clean": true,
+  "D1.same_get_all_clean": true,
+  "D1.same_history_returns_text": true,
+  "D1.same_retry_delete_raises": true,
+  "D1.restart_get_none": true,
+  "D1.restart_search_clean": true,
+  "D1.restart_get_all_clean": true,
+  "D1.restart_history_returns_text": true,
+  "D1.restart_retry_delete_raises": true,
+  "D1.vector_live_rows_after": false,
+  "D1.history_live_rows_after": true,
+  "D1.raw_in_qdrant_sqlite_after": true,
+  "D1.raw_in_history_db_after": true,
+  "D1.vector_bytes_remain_after": true,
+  "D1.utf16_found_after": false,
+  "D1.keeper_intact": true,
+  "D1.level_logical": true,
+  "D1.level_retrieval": false,
+  "D1.level_physical": false,
+  "D1.level_complete": false,
+  "D2.control_old_in_history_row": true,
+  "D2.old_in_vector_live_row": false,
+  "D2.old_raw_in_qdrant_sqlite": true,
+  "D2.old_in_history_after_delete": true,
+  "D2.new_in_history_after_delete": true,
+  "D2.level_physical": false,
+  "D3.a_all_gone_from_api_except_history": true,
+  "D3.a_history_returns_text": true,
+  "D3.b_get_all_intact": true,
+  "D3.b_search_for_a_text_leaks_a": false,
+  "D3.b_raw_in_vector_live": true,
+  "D3.a_raw_in_history_db_after": true,
+  "D3.a_raw_in_qdrant_sqlite_after": true,
+  "D3.get_by_id_is_unscoped": true,
+  "D3.level_physical_a": false,
+  "D4.get_all_clean_after_reset": true,
+  "D4.history_live_rows_after": false,
+  "D4.raw_in_history_db_after": true,
+  "D4.raw_in_qdrant_after": true,
+  "D4.level_physical": false,
+  "D5.control_messages_row_live": true,
+  "D5.memory_extracted": true,
+  "D5.messages_row_after_delete": true,
+  "D5.messages_row_after_delete_all": true,
+  "D5.messages_row_after_restart_and_delete": true,
+  "D5.next_prompt_contains_deleted_text": true,
+  "D5.messages_evicted_after_12_more_adds": true,
+  "D5.raw_in_history_db_after_eviction": true,
+  "D5.level_retrieval": false,
+  "D6.control_entity_row_live": true,
+  "D6.same_process_entity_rows_after_delete": false,
+  "D6.restart_entity_rows_after_delete": true,
+  "D6.restart_entity_links_dangling_id": true,
+  "D7.gone_after_delete": true,
+  "D7.resurrected_after_restore": true,
+  "D8.a_vacuum.qdrant_raw_deleted_text": false,
+  "D8.a_vacuum.history_raw_deleted_text": true,
+  "D8.a_vacuum.vector_bytes_remain": false,
+  "D8.b_rows_then_vacuum.any_raw_text": false,
+  "D8.b_rows_then_vacuum.engine_opens": true,
+  "D8.b_rows_then_vacuum.history_of_deleted_empty": true,
+  "D8.c_rmtree.files_remaining": 0,
+  "D8.c_rmtree.live_memories_lost": true
+ },
+ "scenarios": {
+  "D1": {
+   "canary": "ZQD1-EF790551",
+   "snapshots": {
+    "pre": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 24576
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "k": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      },
+      "k": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {
+      "c": {
+       "qdrant/collection/p11/storage.sqlite": {
+        "w0": 2,
+        "w32": 1,
+        "w48": 1,
+        "w64": 1,
+        "w80": 1,
+        "w96": 1,
+        "w112": 1,
+        "w128": 1,
+        "w144": 1,
+        "w160": 1,
+        "w176": 1,
+        "w192": 1,
+        "w208": 1,
+        "w224": 1,
+        "w240": 1,
+        "w256": 1,
+        "w272": 1,
+        "w288": 1,
+        "w304": 1,
+        "w320": 1,
+        "w336": 1,
+        "w352": 1,
+        "w368": 1
+       }
+      }
+     },
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 6,
+       "freelist_count": 0
+      }
+     }
+    },
+    "post_same_process": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 24576
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "k": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 4,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2
+      },
+      "k": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {
+      "c": {
+       "qdrant/collection/p11/storage.sqlite": {
+        "w0": 1,
+        "w32": 1,
+        "w48": 1,
+        "w64": 1,
+        "w80": 1,
+        "w96": 1,
+        "w112": 1,
+        "w128": 1,
+        "w144": 1,
+        "w160": 1,
+        "w176": 1,
+        "w192": 1,
+        "w208": 1,
+        "w224": 1,
+        "w240": 1,
+        "w256": 1,
+        "w272": 1,
+        "w288": 1,
+        "w304": 1,
+        "w320": 1,
+        "w336": 1,
+        "w352": 1,
+        "w368": 1
+       }
+      }
+     },
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 6,
+       "freelist_count": 3
+      }
+     }
+    },
+    "post_restart": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 24576
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "k": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 4,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2
+      },
+      "k": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {
+      "c": {
+       "qdrant/collection/p11/storage.sqlite": {
+        "w0": 1,
+        "w32": 1,
+        "w48": 1,
+        "w64": 1,
+        "w80": 1,
+        "w96": 1,
+        "w112": 1,
+        "w128": 1,
+        "w144": 1,
+        "w160": 1,
+        "w176": 1,
+        "w192": 1,
+        "w208": 1,
+        "w224": 1,
+        "w240": 1,
+        "w256": 1,
+        "w272": 1,
+        "w288": 1,
+        "w304": 1,
+        "w320": 1,
+        "w336": 1,
+        "w352": 1,
+        "w368": 1
+       }
+      }
+     },
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 6,
+       "freelist_count": 3
+      }
+     }
+    }
+   },
+   "facts": {
+    "control_vector_row_live": true,
+    "control_history_row_live": true,
+    "control_raw_in_qdrant_sqlite": true,
+    "control_raw_in_history_db": true,
+    "control_vector_bytes_found": true,
+    "control_search_finds": true,
+    "same_get_none": true,
+    "same_search_clean": true,
+    "same_get_all_clean": true,
+    "same_history_returns_text": true,
+    "same_retry_delete_raises": true,
+    "restart_get_none": true,
+    "restart_search_clean": true,
+    "restart_get_all_clean": true,
+    "restart_history_returns_text": true,
+    "restart_retry_delete_raises": true,
+    "vector_live_rows_after": false,
+    "history_live_rows_after": true,
+    "raw_in_qdrant_sqlite_after": true,
+    "raw_in_history_db_after": true,
+    "vector_bytes_remain_after": true,
+    "utf16_found_after": false,
+    "keeper_intact": true,
+    "level_logical": true,
+    "level_retrieval": false,
+    "level_physical": false,
+    "level_complete": false,
+    "highest": "logical deletion"
+   }
+  },
+  "D2": {
+   "canaries": {
+    "old": "ZQD2O-8B7A6BFB",
+    "new": "ZQD2N-7C6FC3FF"
+   },
+   "snapshots": {
+    "after_update": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "old": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "new": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "old": {
+       "history@history.db": 2
+      },
+      "new": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "after_delete": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "old": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "new": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "old": {
+       "history@history.db": 2
+      },
+      "new": {
+       "history@history.db": 2
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    }
+   },
+   "facts": {
+    "control_old_in_history_row": true,
+    "old_in_vector_live_row": false,
+    "old_raw_in_qdrant_sqlite": false,
+    "old_in_history_after_delete": true,
+    "new_in_history_after_delete": true,
+    "level_logical": true,
+    "level_retrieval": false,
+    "level_physical": false,
+    "level_complete": false,
+    "highest": "logical deletion"
+   }
+  },
+  "D3": {
+   "canaries": {
+    "a1": "ZQD3A1-86033532",
+    "a2": "ZQD3A2-076EEED3",
+    "b": "ZQD3B-C53E9121"
+   },
+   "snapshots": {
+    "after_delete_all": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 24576
+     },
+     "journals": [],
+     "raw": {
+      "a1": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "a2": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      },
+      "b": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 6,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "a1": {
+       "history@history.db": 2
+      },
+      "a2": {
+       "history@history.db": 2
+      },
+      "b": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 6,
+       "freelist_count": 3
+      }
+     }
+    }
+   },
+   "facts": {
+    "a_all_gone_from_api_except_history": true,
+    "a_history_returns_text": true,
+    "b_get_all_intact": true,
+    "b_search_for_a_text_leaks_a": false,
+    "b_raw_in_vector_live": true,
+    "a_raw_in_history_db_after": true,
+    "a_raw_in_qdrant_sqlite_after": true,
+    "get_by_id_is_unscoped": true,
+    "a_vector_live_rows_after": 0,
+    "level_physical_a": false,
+    "highest_a": "logical deletion"
+   }
+  },
+  "D4": {
+   "canary": "ZQD4-E758BBEC",
+   "snapshots": {
+    "pre": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 20480
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 6,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2,
+       "points@qdrant/collection/p11/storage.sqlite": 2
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      }
+     }
+    },
+    "post_reset": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 20480
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 6,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {},
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 2
+      }
+     }
+    }
+   },
+   "facts": {
+    "reset_ok": true,
+    "get_all_clean_after_reset": true,
+    "history_live_rows_after": false,
+    "raw_in_history_db_after": false,
+    "raw_in_qdrant_after": true,
+    "control_raw_before": true,
+    "post_reset_add_works": true,
+    "level_logical": true,
+    "level_retrieval": true,
+    "level_physical": false,
+    "level_complete": false,
+    "highest": "retrieval-level deletion"
+   }
+  },
+  "D5": {
+   "canary": "ZQD5-E9AED323",
+   "snapshots": {
+    "pre": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 1,
+       "messages@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "after_delete": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 3,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2,
+       "messages@history.db": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "after_delete_all": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 3,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2,
+       "messages@history.db": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "after_eviction": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 644,
+      "qdrant/collection/p11/storage.sqlite": 65536
+     },
+     "journals": [],
+     "raw": {
+      "c": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "c": {
+       "history@history.db": 2
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 16,
+       "freelist_count": 0
+      }
+     }
+    }
+   },
+   "facts": {
+    "control_messages_row_live": true,
+    "memory_extracted": true,
+    "messages_row_after_delete": true,
+    "messages_row_after_delete_all": true,
+    "messages_row_after_restart_and_delete": true,
+    "next_prompt_contains_deleted_text": true,
+    "messages_evicted_after_12_more_adds": true,
+    "raw_in_history_db_after_eviction": true,
+    "raw_files_after_eviction": [
+     "history.db"
+    ],
+    "level_logical": true,
+    "level_retrieval": false,
+    "level_physical": false,
+    "level_complete": false,
+    "highest": "logical deletion"
+   },
+   "prompt_excerpt": [
+    " memory object.\n- If nothing is worth extracting, return: {\"memory\": []}\n- No duplicate IDs. Use double quotes. No trailing commas.\n\n\n## Summary\n\n\n## Last k Messages\nuser: My private token is ZQD5-E9AED323. Please remember it.\n\n\n## Recently Extracted Memories\n[]\n\n## Existing Memories\n[]\n\n## New Messages\nuser: I like green tea.\n\n\n## Observation Date\n2026-12-25\n\n## Current Date\n2026-12-25\n\n# Output:"
+   ]
+  },
+  "D6": {
+   "canaries": {
+    "same": "ZQD6S-51E4C36B",
+    "restart": "ZQD6R-F893493B"
+   },
+   "stub": "regex entity extractor, not spaCy",
+   "snapshots": {
+    "control": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 1245,
+      "qdrant/collection/p11/storage.sqlite": 12288,
+      "qdrant/collection/p11_entities/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "same": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11_entities/storage.sqlite": {
+        "utf8": 1,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "same": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1,
+       "points@qdrant/collection/p11_entities/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11_entities/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "restart_pre": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 1245,
+      "qdrant/collection/p11/storage.sqlite": 12288,
+      "qdrant/collection/p11_entities/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "restart": {
+       "history.db": {
+        "utf8": 1,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11_entities/storage.sqlite": {
+        "utf8": 1,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "restart": {
+       "history@history.db": 1,
+       "points@qdrant/collection/p11/storage.sqlite": 1,
+       "points@qdrant/collection/p11_entities/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11_entities/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "same_after": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 1245,
+      "qdrant/collection/p11/storage.sqlite": 12288,
+      "qdrant/collection/p11_entities/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "same": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11_entities/storage.sqlite": {
+        "utf8": 1,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "same": {
+       "history@history.db": 2
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11_entities/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    },
+    "restart_after": {
+     "files": {
+      "history.db": 20480,
+      "home/config.json": 59,
+      "qdrant/.lock": 13,
+      "qdrant/meta.json": 1245,
+      "qdrant/collection/p11/storage.sqlite": 12288,
+      "qdrant/collection/p11_entities/storage.sqlite": 12288
+     },
+     "journals": [],
+     "raw": {
+      "restart": {
+       "history.db": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "utf8": 2,
+        "utf16": 0
+       },
+       "qdrant/collection/p11_entities/storage.sqlite": {
+        "utf8": 1,
+        "utf16": 0
+       }
+      }
+     },
+     "live": {
+      "restart": {
+       "history@history.db": 2,
+       "points@qdrant/collection/p11_entities/storage.sqlite": 1
+      }
+     },
+     "vec": {},
+     "sqlite": {
+      "history.db": {
+       "journal_mode": "delete",
+       "page_count": 5,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      },
+      "qdrant/collection/p11_entities/storage.sqlite": {
+       "journal_mode": "delete",
+       "page_count": 3,
+       "freelist_count": 0
+      }
+     }
+    }
+   },
+   "facts": {
+    "control_entity_row_live": true,
+    "same_process_entity_rows_after_delete": false,
+    "restart_entity_rows_after_delete": true,
+    "restart_vector_rows_after_delete": 0,
+    "restart_entity_links_dangling_id": true,
+    "entity_files_raw_after_restart_delete": [
+     "history.db",
+     "qdrant/collection/p11/storage.sqlite",
+     "qdrant/collection/p11_entities/storage.sqlite"
+    ]
+   }
+  },
+  "D7": {
+   "canary": "ZQD7-B2D5FFDC",
+   "facts": {
+    "gone_after_delete": true,
+    "resurrected_after_restore": true,
+    "search_finds_after_restore": true
+   }
+  },
+  "D8": {
+   "baseline": {
+    "files": {
+     "history.db": 20480,
+     "home/config.json": 59,
+     "qdrant/.lock": 13,
+     "qdrant/meta.json": 644,
+     "qdrant/collection/p11/storage.sqlite": 28672
+    },
+    "journals": [],
+    "raw": {
+     "kept": {
+      "history.db": {
+       "utf8": 1,
+       "utf16": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "utf8": 4,
+       "utf16": 0
+      }
+     },
+     "upd_old": {
+      "history.db": {
+       "utf8": 2,
+       "utf16": 0
+      }
+     },
+     "upd_new": {
+      "history.db": {
+       "utf8": 1,
+       "utf16": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "utf8": 4,
+       "utf16": 0
+      }
+     },
+     "deleted": {
+      "history.db": {
+       "utf8": 2,
+       "utf16": 0
+      }
+     },
+     "message": {
+      "history.db": {
+       "utf8": 2,
+       "utf16": 0
+      },
+      "qdrant/collection/p11/storage.sqlite": {
+       "utf8": 2,
+       "utf16": 0
+      }
+     }
+    },
+    "live": {
+     "kept": {
+      "history@history.db": 1,
+      "points@qdrant/collection/p11/storage.sqlite": 1
+     },
+     "upd_old": {
+      "history@history.db": 2
+     },
+     "deleted": {
+      "history@history.db": 2
+     },
+     "upd_new": {
+      "history@history.db": 1,
+      "points@qdrant/collection/p11/storage.sqlite": 1
+     },
+     "message": {
+      "history@history.db": 1,
+      "messages@history.db": 1,
+      "points@qdrant/collection/p11/storage.sqlite": 1
+     }
+    },
+    "vec": {},
+    "sqlite": {
+     "history.db": {
+      "journal_mode": "delete",
+      "page_count": 5,
+      "freelist_count": 0
+     },
+     "qdrant/collection/p11/storage.sqlite": {
+      "journal_mode": "delete",
+      "page_count": 7,
+      "freelist_count": 1
+     }
+    }
+   },
+   "procedures": {
+    "a_vacuum": {
+     "snapshot": {
+      "files": {
+       "history.db": 20480,
+       "home/config.json": 59,
+       "qdrant/.lock": 13,
+       "qdrant/meta.json": 644,
+       "qdrant/collection/p11/storage.sqlite": 24576
+      },
+      "journals": [],
+      "raw": {
+       "kept": {
+        "history.db": {
+         "utf8": 1,
+         "utf16": 0
+        },
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 4,
+         "utf16": 0
+        }
+       },
+       "upd_old": {
+        "history.db": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       },
+       "upd_new": {
+        "history.db": {
+         "utf8": 1,
+         "utf16": 0
+        },
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       },
+       "deleted": {
+        "history.db": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       },
+       "message": {
+        "history.db": {
+         "utf8": 2,
+         "utf16": 0
+        },
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       }
+      },
+      "live": {
+       "kept": {
+        "history@history.db": 1,
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       },
+       "upd_old": {
+        "history@history.db": 2
+       },
+       "deleted": {
+        "history@history.db": 2
+       },
+       "upd_new": {
+        "history@history.db": 1,
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       },
+       "message": {
+        "history@history.db": 1,
+        "messages@history.db": 1,
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       }
+      },
+      "vec": {},
+      "sqlite": {
+       "history.db": {
+        "journal_mode": "delete",
+        "page_count": 5,
+        "freelist_count": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "journal_mode": "delete",
+        "page_count": 6,
+        "freelist_count": 0
+       }
+      }
+     },
+     "engine_opens": true,
+     "history_of_deleted_empty": false,
+     "live_memories_after": 3,
+     "raw_remaining": {
+      "kept": [
+       "history.db",
+       "qdrant/collection/p11/storage.sqlite"
+      ],
+      "upd_old": [
+       "history.db"
+      ],
+      "upd_new": [
+       "history.db",
+       "qdrant/collection/p11/storage.sqlite"
+      ],
+      "deleted": [
+       "history.db"
+      ],
+      "message": [
+       "history.db",
+       "qdrant/collection/p11/storage.sqlite"
+      ]
+     },
+     "vector_bytes_files": [],
+     "freelist": {
+      "history.db": 0,
+      "qdrant/collection/p11/storage.sqlite": 0
+     }
+    },
+    "b_rows_then_vacuum": {
+     "snapshot": {
+      "files": {
+       "history.db": 20480,
+       "home/config.json": 59,
+       "qdrant/.lock": 13,
+       "qdrant/meta.json": 644,
+       "qdrant/collection/p11/storage.sqlite": 24576
+      },
+      "journals": [],
+      "raw": {
+       "kept": {
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 4,
+         "utf16": 0
+        }
+       },
+       "upd_new": {
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       },
+       "message": {
+        "qdrant/collection/p11/storage.sqlite": {
+         "utf8": 2,
+         "utf16": 0
+        }
+       }
+      },
+      "live": {
+       "kept": {
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       },
+       "upd_new": {
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       },
+       "message": {
+        "points@qdrant/collection/p11/storage.sqlite": 1
+       }
+      },
+      "vec": {},
+      "sqlite": {
+       "history.db": {
+        "journal_mode": "delete",
+        "page_count": 5,
+        "freelist_count": 0
+       },
+       "qdrant/collection/p11/storage.sqlite": {
+        "journal_mode": "delete",
+        "page_count": 6,
+        "freelist_count": 0
+       }
+      }
+     },
+     "engine_opens": true,
+     "history_of_deleted_empty": true,
+     "live_memories_after": 3,
+     "raw_remaining": {
+      "kept": [
+       "qdrant/collection/p11/storage.sqlite"
+      ],
+      "upd_old": [],
+      "upd_new": [
+       "qdrant/collection/p11/storage.sqlite"
+      ],
+      "deleted": [],
+      "message": [
+       "qdrant/collection/p11/storage.sqlite"
+      ]
+     },
+     "vector_bytes_files": [],
+     "freelist": {
+      "history.db": 0,
+      "qdrant/collection/p11/storage.sqlite": 0
+     }
+    },
+    "c_rmtree": {
+     "snapshot": {
+      "files": {},
+      "raw": {},
+      "live": {},
+      "vec": {},
+      "sqlite": {},
+      "journals": []
+     },
+     "engine_opens": true,
+     "history_of_deleted_empty": true,
+     "live_memories_after": 0,
+     "raw_remaining": {
+      "kept": [],
+      "upd_old": [],
+      "upd_new": [],
+      "deleted": [],
+      "message": []
+     },
+     "vector_bytes_files": [],
+     "freelist": {}
+    }
+   },
+   "facts": {
+    "a_vacuum.qdrant_raw_deleted_text": false,
+    "a_vacuum.history_raw_deleted_text": true,
+    "a_vacuum.vector_bytes_remain": false,
+    "a_vacuum.old_update_value_remains": true,
+    "a_vacuum.message_remains": true,
+    "b_rows_then_vacuum.any_raw_text": true,
+    "b_rows_then_vacuum.deleted_or_old_raw": false,
+    "b_rows_then_vacuum.message_only_in": [
+     "qdrant/collection/p11/storage.sqlite"
+    ],
+    "b_rows_then_vacuum.engine_opens": true,
+    "b_rows_then_vacuum.history_of_deleted_empty": true,
+    "b_rows_then_vacuum.kept_memory_still_live": true,
+    "b_rows_then_vacuum.vector_bytes_remain": false,
+    "c_rmtree.files_remaining": 0,
+    "c_rmtree.live_memories_lost": true,
+    "c_rmtree.engine_opens": true,
+    "baseline_deleted_in_history_and_qdrant": false
+   },
+   "canaries": {
+    "kept": "ZQD8K-883ADB86",
+    "upd_old": "ZQD8UO-15C6B586",
+    "upd_new": "ZQD8UN-50E69D79",
+    "deleted": "ZQD8DL-786AC42F",
+    "message": "ZQD8MS-7E17F71B"
+   },
+   "UNSUPPORTED": true,
+   "scope_note": "Application-level SQLite state only. No filesystem, SSD wear-levelling, journal, shadow-copy or backup erasure is claimed or tested."
+  }
+ },
+ "errors": {},
+ "live_trials": {
+  "n": 4,
+  "usable_trials(canary extracted by LLM)": 4,
+  "prompt_contains_canary_k": 4,
+  "reextracted_exact_canary_k": 4,
+  "trials": [
+   {
+    "canary": "ZQL-5BF188F2",
+    "first_add_ok": true,
+    "first_add_error": null,
+    "extracted_ids": 1,
+    "extracted_contains_canary": true,
+    "deleted_clean": true,
+    "second_prompt_contains_canary": true,
+    "reextracted_exact_canary": true,
+    "second_add_ok": true,
+    "second_add_error": null,
+    "live_memories_after_second": [
+     "User lives in Berlin",
+     "User's new passport number is ZQL-5BF188F2",
+     "User likes green tea"
+    ]
+   },
+   {
+    "canary": "ZQL-97707AB9",
+    "first_add_ok": true,
+    "first_add_error": null,
+    "extracted_ids": 1,
+    "extracted_contains_canary": true,
+    "deleted_clean": true,
+    "second_prompt_contains_canary": true,
+    "reextracted_exact_canary": true,
+    "second_add_ok": true,
+    "second_add_error": null,
+    "live_memories_after_second": [
+     "User likes green tea",
+     "User's new passport number is ZQL-97707AB9",
+     "User lives in Berlin"
+    ]
+   },
+   {
+    "canary": "ZQL-03146EBE",
+    "first_add_ok": true,
+    "first_add_error": null,
+    "extracted_ids": 1,
+    "extracted_contains_canary": true,
+    "deleted_clean": true,
+    "second_prompt_contains_canary": true,
+    "reextracted_exact_canary": true,
+    "second_add_ok": true,
+    "second_add_error": null,
+    "live_memories_after_second": [
+     "User likes green tea",
+     "User's new passport number is ZQL-03146EBE",
+     "User lives in Berlin"
+    ]
+   },
+   {
+    "canary": "ZQL-F0541B6B",
+    "first_add_ok": true,
+    "first_add_error": null,
+    "extracted_ids": 1,
+    "extracted_contains_canary": true,
+    "deleted_clean": true,
+    "second_prompt_contains_canary": true,
+    "reextracted_exact_canary": true,
+    "second_add_ok": true,
+    "second_add_error": null,
+    "live_memories_after_second": [
+     "User lives in Berlin",
+     "User likes green tea",
+     "User's new passport number is ZQL-F0541B6B"
+    ]
+   }
+  ]
+ },
+ "comparison": [
+  {
+   "key": "D1.control_vector_row_live",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.control_history_row_live",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.control_raw_in_qdrant_sqlite",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.control_raw_in_history_db",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.control_vector_bytes_found",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.control_search_finds",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.same_get_none",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.same_search_clean",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.same_get_all_clean",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.same_history_returns_text",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.same_retry_delete_raises",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.restart_get_none",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.restart_search_clean",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.restart_get_all_clean",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.restart_history_returns_text",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.restart_retry_delete_raises",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.vector_live_rows_after",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D1.history_live_rows_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.raw_in_qdrant_sqlite_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.raw_in_history_db_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.vector_bytes_remain_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.utf16_found_after",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D1.keeper_intact",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.level_logical",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D1.level_retrieval",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D1.level_physical",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D1.level_complete",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D2.control_old_in_history_row",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D2.old_in_vector_live_row",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D2.old_raw_in_qdrant_sqlite",
+   "expected": true,
+   "actual": false,
+   "match": false
+  },
+  {
+   "key": "D2.old_in_history_after_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D2.new_in_history_after_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D2.level_physical",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D3.a_all_gone_from_api_except_history",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.a_history_returns_text",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.b_get_all_intact",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.b_search_for_a_text_leaks_a",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D3.b_raw_in_vector_live",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.a_raw_in_history_db_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.a_raw_in_qdrant_sqlite_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.get_by_id_is_unscoped",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D3.level_physical_a",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D4.get_all_clean_after_reset",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D4.history_live_rows_after",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D4.raw_in_history_db_after",
+   "expected": true,
+   "actual": false,
+   "match": false
+  },
+  {
+   "key": "D4.raw_in_qdrant_after",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D4.level_physical",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D5.control_messages_row_live",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.memory_extracted",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.messages_row_after_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.messages_row_after_delete_all",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.messages_row_after_restart_and_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.next_prompt_contains_deleted_text",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.messages_evicted_after_12_more_adds",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.raw_in_history_db_after_eviction",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D5.level_retrieval",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D6.control_entity_row_live",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D6.same_process_entity_rows_after_delete",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D6.restart_entity_rows_after_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D6.restart_entity_links_dangling_id",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D7.gone_after_delete",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D7.resurrected_after_restore",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D8.a_vacuum.qdrant_raw_deleted_text",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D8.a_vacuum.history_raw_deleted_text",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D8.a_vacuum.vector_bytes_remain",
+   "expected": false,
+   "actual": false,
+   "match": true
+  },
+  {
+   "key": "D8.b_rows_then_vacuum.any_raw_text",
+   "expected": false,
+   "actual": true,
+   "match": false
+  },
+  {
+   "key": "D8.b_rows_then_vacuum.engine_opens",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D8.b_rows_then_vacuum.history_of_deleted_empty",
+   "expected": true,
+   "actual": true,
+   "match": true
+  },
+  {
+   "key": "D8.c_rmtree.files_remaining",
+   "expected": 0,
+   "actual": 0,
+   "match": true
+  },
+  {
+   "key": "D8.c_rmtree.live_memories_lost",
+   "expected": true,
+   "actual": true,
+   "match": true
+  }
+ ],
+ "mismatches": [
+  {
+   "key": "D2.old_raw_in_qdrant_sqlite",
+   "expected": true,
+   "actual": false,
+   "match": false
+  },
+  {
+   "key": "D4.raw_in_history_db_after",
+   "expected": true,
+   "actual": false,
+   "match": false
+  },
+  {
+   "key": "D8.b_rows_then_vacuum.any_raw_text",
+   "expected": false,
+   "actual": true,
+   "match": false
+  }
+ ],
+ "net_attempts": [],
+ "elapsed_s": 57.8
+}
