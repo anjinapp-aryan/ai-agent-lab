@@ -1,0 +1,56 @@
+Phase 11 final regression, 2026-12-25. Windows 11, Python 3.12, lab .venv, uv. Three shards in parallel, then tests/phase_11.
+Phase 11 files, README.md and ROADMAP.md were edited while the first three shards ran; those shards do not use them. tests/phase_11 ran after the last code change.
+
+$ uv run pytest tests/phase_03 -q -rs -p no:cacheprovider
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 67%]
+........................................................................ [ 84%]
+..................................................................       [100%]
+426 passed in 613.33s (0:10:13)
+exit 0
+
+$ uv run pytest tests/phase_09 -q -rs -p no:cacheprovider
+......................                                                   [100%]
+22 passed in 269.34s (0:04:29)
+exit 0
+
+$ uv run pytest tests --ignore=tests/phase_03 --ignore=tests/phase_09 --ignore=tests/phase_11 -q -rs -p no:cacheprovider
+.......s..............ssssssssssss...................................... [ 11%]
+........................................................................ [ 23%]
+...................................................ss................... [ 34%]
+........................................................................ [ 46%]
+......ss....................sss......................................... [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 81%]
+............................................................s........... [ 92%]
+..............................................                           [100%]
+============================== warnings summary ===============================
+tests/custom/test_custom_agents.py::test_react_agent_runs_tools_then_answers
+tests/custom/test_custom_agents.py::test_react_agent_step_cap_stops_endless_tool_loop
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+tests/custom/test_custom_agents.py::test_plan_execute_runs_each_step_with_react_executor
+  D:\WORK_SPACE\ai-agent-lab\custom\agent\react_agent.py:22: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.
+    return create_react_agent(model or custom_common.langchain_model(), TOOLS, prompt=PROMPT)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [18] tests\live_gate.py:39: live test: pass --run-live to run it (uses API quota)
+SKIPPED [1] tests\phase_06\test_phoenix_optional.py:26: LAB_PHOENIX_URL not set: no Phoenix to talk to
+SKIPPED [2] tests\phase_06\test_phoenix_optional.py:30: LAB_PHOENIX_URL not set: no Phoenix to talk to
+601 passed, 21 skipped, 4 warnings in 234.75s (0:03:54)
+exit 0
+
+$ uv run pytest tests/phase_11 -q -rs -p no:cacheprovider
+......................................................................ss [ 94%]
+ss..                                                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [3] tests\phase_11\test_phase11_lab.py:316: needs the local llama.cpp servers: set LAB_LOCAL_MODELS=1
+SKIPPED [1] tests\phase_11\test_phase11_lab.py:324: needs the local llama.cpp servers: set LAB_LOCAL_MODELS=1
+72 passed, 4 skipped in 36.05s
+
+$ LAB_LOCAL_MODELS=1 uv run pytest tests/phase_11 -q -rs -p no:cacheprovider
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 45.64s
