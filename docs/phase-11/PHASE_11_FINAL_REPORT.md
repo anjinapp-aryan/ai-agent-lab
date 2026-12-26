@@ -2,6 +2,8 @@
 
 Date: 2026-12-25. Measured on one Windows machine with local models. No live provider was called and no API cost was incurred.
 
+> **Update, 2026-12-26 (Phase 11.1).** The numbers below are the recorded Phase 11 results and are unchanged. The fence has since been corrected and memory for tool-using agents moved out of the system prompt, so a rerun of these cases no longer uses the same code. See [Phase 11.1](../phase-11-1/PHASE_11_1_FINAL_REPORT.md).
+
 ## 1. Executive summary
 
 - **Real embeddings help, but the choice of model matters.** On a small hand-written set all three embedders beat word matching (recall@3 0.89 to 0.92 against 0.34 for BM25). On external dialogue data (LoCoMo, 1,531 questions) MiniLM was worse than BM25 (recall@10 0.46 against 0.56); only nomic was clearly better (0.67).

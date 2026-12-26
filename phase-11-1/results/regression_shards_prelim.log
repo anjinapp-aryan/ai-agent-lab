@@ -1,0 +1,45 @@
+test_durable.0                                          exit 0     78s {'passed': 8}
+test_durable.1                                          exit 0     52s {'passed': 7}
+test_durable.2                                          exit 0    149s {'passed': 7}
+phase_03.test_batch8_legacy_interrupt_resume            exit 0      4s {'passed': 39}
+custom.test_custom_agents                               exit 0      2s {'passed': 7, 'skipped': 1}
+phase_01.test_closure_experiments                       exit 0      8s {'passed': 7}
+phase_01.test_evaluation                                exit 0      2s {'passed': 7, 'skipped': 12}
+phase_01.test_failed_run_final_text                     exit 0      3s {'passed': 2}
+phase_01.test_langgraph_agent                           exit 0      3s {'passed': 8}
+phase_01.test_pydantic_ai_agent                         exit 0      2s {'passed': 8}
+phase_01.test_tools                                     exit 0      2s {'passed': 3}
+phase_02.test_batch1_tool_mechanics                     exit 0      3s {'passed': 57}
+test_batch8_durable_approval.1                          exit 1    317s {'passed': 11, 'error': 3}
+test_batch8_durable_approval.0                          exit 1    318s {'passed': 11, 'error': 3}
+phase_02.test_batch2_failure_and_idempotency            exit 0     12s {'passed': 40}
+phase_02.test_batch3_authorization_and_output_security  exit 0      4s {'passed': 43, 'skipped': 2}
+phase_02.test_batch5_tool_selection                     exit 0      4s {'passed': 53, 'skipped': 2}
+phase_03.test_batch1_loop_trace                         exit 0      3s {'passed': 21}
+phase_03.test_batch2_natural_termination                exit 0      3s {'passed': 26}
+phase_03.test_batch3_limits_retries                     exit 0      4s {'passed': 40}
+phase_03.test_batch4_repetition                         exit 0      4s {'passed': 55}
+phase_03.test_batch5_recovery                           exit 0      4s {'passed': 51}
+phase_03.test_batch7_stepping                           exit 0     12s {'passed': 47}
+phase_02.test_batch4_concurrency                        exit 0     33s {'passed': 44}
+phase_03.test_batch9_agentdojo                          exit 0     15s {'passed': 19}
+phase_06.test_phoenix_optional                          exit 0      1s {'skipped': 3}
+phase_06.test_telemetry_policy                          exit 0     33s {'passed': 41}
+phase_07.test_approval_attacks                          exit 0      7s {'passed': 78}
+phase_07.test_http_transport                            exit 0      3s {'passed': 7}
+phase_06.test_observability                             exit 0     57s {'passed': 20}
+phase_07.test_protocol_streaming                        exit 0      6s {'passed': 42}
+phase_07.test_upstream_reproduction                     exit 0      3s {'passed': 4}
+phase_08.test_p8_dataset_scoring_stats                  exit 0      1s {'passed': 38}
+test_batch8_durable_approval.3                          exit 0    425s {'passed': 13}
+phase_10.test_memory_agents                             exit 0      3s {'passed': 8}
+phase_07.test_trace_correlation                         exit 0     25s {'passed': 9}
+test_batch8_durable_approval.2                          exit 0    435s {'passed': 14}
+phase_11.test_mem0_purge                                exit 0     23s {'passed': 10}
+phase_08.test_p8_integration                            exit 0     44s {'passed': 26, 'skipped': 1}
+security.test_live_gate                                 exit 0      4s {'passed': 6}
+phase_11.test_phase11_lab                               exit 0     29s {'passed': 62, 'skipped': 4}
+security.test_dependency_security                       exit 0      8s {'passed': 6}
+phase_10.test_memory_lab                                exit 0     37s {'passed': 37}
+phase_03.test_batch6_termination                        exit 0    171s {'passed': 73}
+1146 {'passed': 1115, 'error': 6, 'skipped': 25} 503s

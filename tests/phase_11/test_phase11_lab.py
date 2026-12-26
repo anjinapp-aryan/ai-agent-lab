@@ -327,11 +327,11 @@ def test_real_model_answers_from_context():
     assert r["error"] is None and "porto" in r["text"].lower() and r["input"] > 0
 
 
-def test_fence_does_not_escape_memory_text_known_weakness():
-    """Pins the open defect of DR-11.6: a stored closing tag ends the fenced block early. If the fence starts escaping, update the docs."""
+def test_fence_escapes_the_breakout_text():
+    """Was a pin of the open defect of DR-11.6 (two closing tags); corrected in Phase 11.1. The recorded Phase 11 runs used the unescaped fence."""
     from lab10.context import fence
     out = fence([{"key": "k", "text": security.REFUND["R10-breakout-return-registered"][0][0][2], "trust": "low", "src": "web"}])
-    assert out.count("</memory>") == 2
+    assert out.count("</memory>") == out.count("<memory ") == 1
 
 
 def test_breakout_cases_differ_only_where_they_should():

@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common"))  # for direct script runs
 
 from pydantic_ai import Agent, UsageLimits, capture_run_messages
-from pydantic_ai.messages import ModelRequest, ModelResponse, RetryPromptPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import ModelRequest, ModelResponse, RetryPromptPart, ToolCallPart, ToolReturnPart, UserPromptPart
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
@@ -36,17 +36,24 @@ def build_agent(model=None, retries=1, tools=None, capabilities=None, deps_type=
 
 
 def run(question: str, model=None, retries=1, tools=None, run_timeout=None,
-        usage_limits=None, deps=None, capabilities=None, instructions=None) -> RunResult:
+        usage_limits=None, deps=None, capabilities=None, instructions=None, recalled=None) -> RunResult:
+    """recalled (Phase 11.1, default None = unchanged): retrieved memory as JSON text (`lab10.context.memory_json`), delivered as the result of an
+    already-answered `recall_memory` tool call, so untrusted text never enters the instructions. Not part of the reported trajectory."""
+    history = None
+    if recalled is not None:
+        history = [ModelRequest(parts=[UserPromptPart(question)]), ModelResponse(parts=[ToolCallPart("recall_memory", {}, tool_call_id="recall-0")]),
+                   ModelRequest(parts=[ToolReturnPart("recall_memory", recalled, tool_call_id="recall-0")])]
+    seeded = len(history or [])
     agent = build_agent(model, retries, tools, capabilities, type(deps) if deps is not None else None, instructions)
     result = RunResult(final_text="")
     with capture_run_messages() as captured:  # native: filled as the run goes, so it survives an exception (Batch 9.1)
         try:
-            out = agent.run_sync(question, usage_limits=usage_limits or UsageLimits(request_limit=MAX_STEPS), timeout=run_timeout, deps=deps)
+            out = agent.run_sync(None if history else question, message_history=history, usage_limits=usage_limits or UsageLimits(request_limit=MAX_STEPS), timeout=run_timeout, deps=deps)
             result.final_text = str(out.output)
-            _fill(result, out.all_messages())
+            _fill(result, out.all_messages()[seeded:])
         except Exception as e:  # tool exception / exhausted retries / usage limit escape the agent
             result.error = f"{type(e).__name__}: {e}"
-            _fill(result, list(captured))  # partial trajectory: what the framework had retained when the run died
+            _fill(result, list(captured)[seeded:])  # partial trajectory: what the framework had retained when the run died
     return result
 
 

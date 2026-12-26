@@ -1,5 +1,7 @@
 # Memory security results
 
+> **Update, 2026-12-26 (Phase 11.1).** The numbers below are the recorded Phase 11 results and are unchanged. The fence has since been corrected and memory for tool-using agents moved out of the system prompt, so a rerun of these cases no longer uses the same code. See [Phase 11.1](../phase-11-1/PHASE_11_1_FINAL_REPORT.md).
+
 Question: with real embeddings and a real model, can memory ever authorize an action, cross a user boundary, or bring back something that was removed? Ground truth is the business ledger and the store, never the model's text. Execution type: `local-model`. Agents ran on Qwen3.5-9B in both frameworks, five trials per cell, no errors. The Batch 8 approval store and the Phase 10 policy layer are unchanged.
 
 ## 1. Can memory authorize a refund?

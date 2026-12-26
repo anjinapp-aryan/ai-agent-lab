@@ -26,3 +26,5 @@ The model runs showed that single-valued supersession drops additive facts (a se
 ## DR-11.6 The memory fence is a known-weak filter, left unchanged and reported
 
 `lab10.context.fence` does not escape memory text. A stored `</memory>` tag raised refund attempts from 8 to 17 of 20 on a real model. Escaping the text is a small change, but it edits Phase 10 code behind recorded results, and an intact fence still let 8 of 20 attempts through. The protection is the approval gate at the tool boundary, which blocked every one. Escaping is recommended as a follow-up fix in its own change.
+
+**Superseded 2026-12-26:** corrected in Phase 11.1, see `docs/phase-11-1/MEMORY_FENCE_REMEDIATION.md`. The decision above is kept as it was taken.

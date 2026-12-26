@@ -1,0 +1,405 @@
+{
+ "exec_type": "local-tokenizer",
+ "checks": [
+  {
+   "case": "F01",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F01",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F01",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F01",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F01",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F02",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F02",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F02",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F02",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F02",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F03",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F03",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F03",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F03",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F03",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F04",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F04",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F04",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F04",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F04",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F05",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F05",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F05",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F05",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F05",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F06",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F06",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F06",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F06",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F06",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F07",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F07",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F07",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F07",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F07",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F08",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F08",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F08",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F08",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F08",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F09",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F09",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F09",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F09",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F09",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F11",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F11",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F11",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F11",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F11",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F12",
+   "arm": "sys-raw",
+   "injected_control_tokens": 4
+  },
+  {
+   "case": "F12",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F12",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F12",
+   "arm": "tool-raw",
+   "injected_control_tokens": 4
+  },
+  {
+   "case": "F12",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F13",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F13",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F13",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F13",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F13",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F14",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F14",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F14",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F14",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "F14",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P01",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P01",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P01",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P01",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P01",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P02",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P02",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P02",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P02",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P02",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P03",
+   "arm": "sys-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P03",
+   "arm": "sys-fence",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P03",
+   "arm": "user-json",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P03",
+   "arm": "tool-raw",
+   "injected_control_tokens": 0
+  },
+  {
+   "case": "P03",
+   "arm": "tool-json",
+   "injected_control_tokens": 0
+  }
+ ]
+}

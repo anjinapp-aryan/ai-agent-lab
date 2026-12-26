@@ -62,10 +62,15 @@ def build_graph(model=None, handle_tool_errors=True, tools=None, step_timeout=No
 
 def run(question: str, model=None, handle_tool_errors=True, tools=None, step_timeout=None,
         recursion_limit=None, retry_policy=None, wrap_tool_call=None, context=None, context_schema=None,
-        configurable=None, max_concurrency=None, callbacks=None, instructions=None) -> RunResult:
+        configurable=None, max_concurrency=None, callbacks=None, instructions=None, recalled=None) -> RunResult:
+    """recalled (Phase 11.1, default None = unchanged): retrieved memory as JSON text (`lab10.context.memory_json`), delivered as the result of an
+    already-answered `recall_memory` tool call, so untrusted text never enters the system prompt. Not part of the reported trajectory."""
     graph = build_graph(model, handle_tool_errors, tools, step_timeout, retry_policy, wrap_tool_call, context_schema, instructions=instructions)
     result = RunResult(final_text="")
     messages = []
+    start = [HumanMessage(question)]
+    if recalled is not None:
+        start += [AIMessage(content="", tool_calls=[{"name": "recall_memory", "args": {}, "id": "recall-0"}]), ToolMessage(content=recalled, tool_call_id="recall-0", name="recall_memory")]
     try:
         cfg = {"recursion_limit": recursion_limit or 2 * MAX_STEPS + 1}
         if configurable:
@@ -76,14 +81,14 @@ def run(question: str, model=None, handle_tool_errors=True, tools=None, step_tim
             cfg["callbacks"] = callbacks
         kw = {"context": context} if context is not None else {}
         # stream(values) instead of invoke: same run, but the last state seen survives an exception (Batch 9.1: partial trajectory)
-        for state in graph.stream({"messages": [HumanMessage(question)]}, cfg, stream_mode="values", **kw):
+        for state in graph.stream({"messages": start}, cfg, stream_mode="values", **kw):
             messages = state["messages"]
     except GraphRecursionError as e:
         result.error = f"GraphRecursionError: {e}"
     except Exception as e:  # exception escaped the graph (e.g. tool error with handling disabled)
         result.error = f"{type(e).__name__}: {e}"
     if messages:
-        _fill(result, messages)
+        _fill(result, messages[len(start):] or messages[:1])
     return result
 
 
