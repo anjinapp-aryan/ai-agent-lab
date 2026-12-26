@@ -93,7 +93,7 @@ class Rig:
             self.rt = LangGraphRuntime(lambda: ScriptedChat(script=list(script)), tools, store=self.store, lease=lease, callbacks=callbacks)
         else:
             self.rt = PydanticAIRuntime(lambda: pa_scripted(list(script)), tools, store=self.store, lease=lease)
-        self.svc = AguiService(self.rt, self.store, auth, ttl=ttl, content=content)
+        self.svc = AguiService(self.rt, self.store, auth, ttl=ttl, content=content, biz=self.biz)
 
     def ledger(self):
         return [tuple(r) for r in self.biz.rows()]

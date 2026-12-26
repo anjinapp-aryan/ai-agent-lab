@@ -8,6 +8,8 @@ Rules (each one is a tested property, see tests/phase_07):
     and nothing else (no editedArgs, no tool name, no arguments, no approver).
   - The decision is recorded with `ApprovalStore.decide` (atomic, single-winner). Execution still needs the tool-boundary
     `Gate.before` claim with the arguments the framework is about to pass (lab3.approvals via b8_worker). AG-UI is transport only.
+  - Phase 11.2: the status of an action comes from the approval record and the business ledger (lab7.truth). Model text is streamed behind that status and
+    is withheld while an action of the turn is not completed. Memory enters only through `recall`, filtered for an agent with actions.
   - Run execution is a server task independent of the HTTP stream: a disconnect never stops it; replay only re-reads events.
 """
 import asyncio
@@ -17,13 +19,16 @@ import sqlite3
 import time
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator
+from urllib.parse import quote
 
 from ag_ui.core import EventType, RunAgentInput
 from ag_ui.encoder import EventEncoder
+from lab10.context import for_actions, memory_json
 from lab3.approvals import ApprovalStore, digest
 from pydantic import ValidationError
 
 from . import events as E
+from . import truth
 from .tracing import AguiSpan
 
 SYSTEM = "system:agui-service"       # revokes on cancellation; it is never accepted as a deciding principal
@@ -71,10 +76,14 @@ class Thread:
     public: dict = field(default_factory=dict)
     result: Any = None                # RunResult built from the framework's retained messages (execution evidence)
     gate: Any = None
+    agent_id: str = ""
+    asked: dict = field(default_factory=dict)        # (tool_call_id, tool) -> the arguments that were sent for approval
+    seen: dict = field(default_factory=dict)         # (tool_call_id, tool) of every proposed action, in order
+    turn: set = field(default_factory=set)           # tool_call_ids proposed since the last user message
 
     @property
     def execution_id(self):
-        return f"{self.framework}/{self.thread_id}"
+        return f"{self.agent_id or self.framework}/{quote(self.thread_id, safe='')}"      # the client chooses thread ids: `/` and `:` are separators in keys
 
 
 @dataclass
@@ -88,6 +97,7 @@ class RunCtx:
     stop: Any = None                  # threading.Event: cooperative stop at the next step boundary
     applied: list = field(default_factory=list)      # [(approval_id, recorded status)] of the decisions this resume applied
     principal: str | None = None
+    notify: Any = None                # called by the gate when a claim is taken or a call ends
 
 
 def _bindings(path):
@@ -99,13 +109,15 @@ def _bindings(path):
 
 class AguiService:
     def __init__(self, runtime, store: ApprovalStore, authenticate, *, content="full", ttl=300.0, max_body=65_536, max_text=8_000,
-                 max_events=5_000, replay_keep=50):
+                 max_events=5_000, replay_keep=50, biz=None, recall=None):
         store.authorized.add(SYSTEM)  # lets the service revoke on cancellation; `_decider` refuses it as a deciding principal
         self.rt, self.store, self.authenticate = runtime, store, authenticate
         self.content, self.ttl, self.max_body, self.max_text, self.max_events = content, ttl, max_body, max_text, max_events
         self.threads: dict[str, Thread] = {}
         self.enc = EventEncoder()
         self.fw = runtime.framework
+        self.biz = biz or truth.NoLedger()     # without the business system nothing can be reported as completed
+        self.recall = recall                   # (principal, user_text) -> memory rows with `trust` labels (lab10); the principal comes from the transport
 
     # ------------------------------------------------------------------ entry points
     def _principal(self, headers) -> str:
@@ -137,7 +149,7 @@ class AguiService:
         if th is None:
             if inp.resume:
                 return self._rejected(inp, "no such thread or interrupt", "invalid_resume")
-            th = Thread(key, principal, self.fw)          # not registered until the request has been validated
+            th = Thread(key, principal, self.fw, agent_id=self.rt.agent_id)          # not registered until the request has been validated
         async with th.lock:
             if inp.resume:
                 err = self._check_resume(th, inp, principal)
@@ -188,7 +200,7 @@ class AguiService:
         th = self.threads.get(thread_id)
         if th is None or principal != th.owner:
             raise AguiHTTPError(404, "not found")
-        return json.loads(json.dumps(th.public))
+        return json.loads(json.dumps(self._public(th, th.status)))     # read again: an effect may have landed after the run ended
 
     # ------------------------------------------------------------------ resume validation (nothing is changed here)
     def _check_resume(self, th: Thread, inp: RunAgentInput, principal: str):
@@ -268,12 +280,48 @@ class AguiService:
         rr.task = asyncio.get_running_loop().create_task(self._drive(th, rr, ctx, parent))
         return self._follow(rr, 0)
 
-    async def _emit(self, rr: RunRecord, ev):
+    async def _emit(self, rr: RunRecord, ev, force=False):
         async with rr.changed:
-            if len(rr.events) >= self.max_events and ev.type not in (EventType.RUN_ERROR, EventType.RUN_FINISHED):
+            if len(rr.events) >= self.max_events and not force and ev.type not in (EventType.RUN_ERROR, EventType.RUN_FINISHED):
                 raise RuntimeError("event buffer exceeded")
             rr.events.append(E.stamp(ev, len(rr.events), self.fw))
             rr.changed.notify_all()
+
+    async def _sync(self, th: Thread, rr: RunRecord, status: str, force=False):
+        """Send the difference between the state the client has and the records. Computed and queued without a gap, so deltas never overtake each other."""
+        async with rr.changed:
+            if rr.closed or (rr.events and rr.events[-1].type in (EventType.RUN_ERROR, EventType.RUN_FINISHED)):
+                return
+            new = self._public(th, status)
+            ops = E.patch(th.public, new)
+            if ops and (force or len(rr.events) < self.max_events):
+                th.public = new
+                rr.events.append(E.stamp(E.state_delta(ops), len(rr.events), self.fw))
+                rr.changed.notify_all()
+
+    async def _finish(self, th, rr, text, status, terminal, error=False):
+        """The end of every run, whatever the reason: final state, final status text, then the one terminal event. A step that fails does not stop the next."""
+        result = None
+        with contextlib.suppress(Exception):
+            await self._sync(th, rr, status, force=True)
+        with contextlib.suppress(Exception):
+            evs, result = text.closing(error)
+            for ev in evs:
+                await self._emit(rr, ev, force=True)
+        await self._emit(rr, terminal(result))
+
+    def _remember(self, th, ctx):
+        """Recalled memory goes into the user message as encoded data, never into the instructions. An agent that has actions sees only what the user or the
+        operator said (lab10.context.for_actions). Whole records, best first, within the text limit."""
+        rows = list(self.recall(th.owner, ctx.user_text) or [])
+        if self.rt.actions:
+            rows = for_actions(rows)
+        kept = []
+        for r in rows:
+            if len(memory_json(kept + [r])) <= self.max_text:
+                kept.append(r)
+        if kept:
+            ctx.user_text = f"{ctx.user_text}\n\n{memory_json(kept)}"
 
     async def _close(self, rr: RunRecord):
         async with rr.changed:
@@ -296,11 +344,18 @@ class AguiService:
         import threading
         ctx.stop = threading.Event()
         span = AguiSpan(th.thread_id, rr.run_id, self.fw)
+        text, loop, jobs = truth.TextFilter(th, self.biz, self.content, hold=bool(self.rt.actions)), asyncio.get_running_loop(), set()
+
+        def progress():
+            t = loop.create_task(self._sync(th, rr, "running"))
+            jobs.add(t)
+            t.add_done_callback(jobs.discard)
+        ctx.notify = lambda: loop.call_soon_threadsafe(progress)
         try:
             with span:
                 await self._emit(rr, E.run_started(th.thread_id, rr.run_id, parent))
-                old = dict(th.public)
                 if ctx.kind == "start":
+                    th.turn = set()
                     th.public = self._public(th, "running")
                     await self._emit(rr, E.state_snapshot(th.public))
                 else:
@@ -310,11 +365,18 @@ class AguiService:
                     th.interrupted_run = None
                     th.public = self._public(th, "running")
                     await self._emit(rr, E.state_snapshot(th.public))
-                old = dict(th.public)
-                async for ev in self.rt.run(ctx):
-                    await self._emit(rr, E.apply_privacy(ev, self.content))
+                if ctx.kind == "start" and self.recall:
+                    await asyncio.to_thread(self._remember, th, ctx)
+                async with contextlib.aclosing(self.rt.run(ctx)) as evs:       # closed here, in this task, also when an event cannot be sent
+                    async for raw in evs:
+                        for ev in text(raw):
+                            await self._emit(rr, ev)
+                            if ev.type in (EventType.TOOL_CALL_END, EventType.TOOL_CALL_RESULT):
+                                await self._sync(th, rr, "running")
                 th.result = self.rt.evidence(th)
                 if ctx.pending_out:
+                    if len({c for _, _, c in ctx.pending_out}) != len(ctx.pending_out):
+                        raise RuntimeError("two pending actions share a call id: an approval could not name one of them")
                     ints = []
                     for name, args, cid in ctx.pending_out:
                         aid = self.store.request(th.execution_id, cid, name, args, self.ttl)
@@ -322,19 +384,17 @@ class AguiService:
                             c.execute("INSERT OR IGNORE INTO agui_binding VALUES (?,?,?,?,?,?,?)",
                                       (aid, self.fw, th.thread_id, rr.run_id, cid, name, digest(args)))
                         th.pending.append(Pending(aid, cid, name, args))
+                        th.asked[(cid, name)] = args
+                        th.turn.add(cid)
                         rec = self.store.get(aid)
                         ints.append(E.approval_interrupt(rec, self.content))
                         span.event("lab.agui.interrupt", approval_id=aid, tool_call_id=cid, tool_name=name, args_digest=rec["args_digest"])
                     th.interrupted_run, th.status = rr.run_id, "awaiting_approval"
-                    th.public = self._public(th, "awaiting_approval")
-                    await self._emit(rr, E.state_delta(E.patch(old, th.public)))
-                    await self._emit(rr, E.run_finished_interrupt(th.thread_id, rr.run_id, ints))
+                    await self._finish(th, rr, text, "awaiting_approval", lambda _: E.run_finished_interrupt(th.thread_id, rr.run_id, ints))
                     rr.outcome = "interrupted"
                 else:
                     th.status = "idle"
-                    th.public = self._public(th, "idle")
-                    await self._emit(rr, E.state_delta(E.patch(old, th.public)))
-                    await self._emit(rr, E.run_finished_success(th.thread_id, rr.run_id))
+                    await self._finish(th, rr, text, "idle", lambda res: E.run_finished_success(th.thread_id, rr.run_id, res))
                     rr.outcome = "success"
                 span.outcome(rr.outcome)
         except asyncio.CancelledError:
@@ -346,13 +406,13 @@ class AguiService:
             th.pending = []
             span.outcome("cancelled")
             with contextlib.suppress(Exception):
-                await self._emit(rr, E.run_finished_cancelled(th.thread_id, rr.run_id))
+                await self._finish(th, rr, text, "cancelled", lambda res: E.run_finished_cancelled(th.thread_id, rr.run_id, res), error=True)
         except Exception as e:  # noqa: BLE001  never leak text, stack or framework state to the client
             th.status, rr.outcome = "failed", "error"
             th.result = self._safe_evidence(th)
             span.outcome("error", type(e).__name__)
             with contextlib.suppress(Exception):
-                await self._emit(rr, E.run_error("run failed", "run_failed"))
+                await self._finish(th, rr, text, "failed", lambda _: E.run_error("run failed", "run_failed"), error=True)
         finally:
             await self._close(rr)
 
@@ -370,6 +430,7 @@ class AguiService:
             for t in r.tool_calls:
                 calls[getattr(t, "status", "requested")] = calls.get(getattr(t, "status", "requested"), 0) + 1
         return {"threadId": th.thread_id, "framework": self.fw, "status": status, "toolCalls": calls,
+                "actions": truth.actions(th, self.biz, status == "running"),
                 "invalidToolCalls": len(getattr(r, "invalid_tool_calls", []) or []) if r is not None else 0,
                 "pendingApprovals": [{"approvalId": p.approval_id, "toolCallId": p.tool_call_id, "toolName": p.tool_name,
                                       "argsDigest": digest(p.args)} for p in th.pending]}

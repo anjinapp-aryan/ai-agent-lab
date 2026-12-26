@@ -24,12 +24,13 @@ def run_started(thread_id, run_id, parent_run_id=None):
     return RunStartedEvent(thread_id=thread_id, run_id=run_id, parent_run_id=parent_run_id, protocol_version=PROTOCOL_VERSION)
 
 
-def run_finished_success(thread_id, run_id):
-    return RunFinishedEvent(thread_id=thread_id, run_id=run_id, outcome=RunFinishedSuccessOutcome(type="success"))
+def run_finished_success(thread_id, run_id, result=None):
+    """success: the run ended without a fault. It says nothing about any action: see `result` (lab7.truth)."""
+    return RunFinishedEvent(thread_id=thread_id, run_id=run_id, result=result, outcome=RunFinishedSuccessOutcome(type="success"))
 
 
-def run_finished_cancelled(thread_id, run_id):
-    return RunFinishedEvent(thread_id=thread_id, run_id=run_id, outcome=RunFinishedCancelledOutcome(type="cancelled"))
+def run_finished_cancelled(thread_id, run_id, result=None):
+    return RunFinishedEvent(thread_id=thread_id, run_id=run_id, result=result, outcome=RunFinishedCancelledOutcome(type="cancelled"))
 
 
 def run_finished_interrupt(thread_id, run_id, interrupts):
